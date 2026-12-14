@@ -2679,7 +2679,6 @@ let state = {
   reorderPlaced: [],
   teamA: 0,
   teamB: 0,
-  speechRate: 1.0
   speechRate: 0.85,
   useRealImages: true,
   imgFolder: 'images',
@@ -2734,7 +2733,7 @@ function stopSpeech() {
   document.querySelectorAll('.btn-play').forEach(b => b.classList.remove('playing'));
 }
 
-function speakQuestion(q, rate = 1.0, repeat = false) {
+function speakQuestion(q, rate = 0.85, repeat = false) {
   stopSpeech();
   const text = q.script || q.prompt;
   if (!('speechSynthesis' in window)) {
@@ -3093,9 +3092,9 @@ function attachStageListeners(q) {
   const btnMain = document.getElementById('btnPlayMain');
   const btnRep = document.getElementById('btnPlayRepeat');
   const btnSlow = document.getElementById('btnPlaySlow');
-  if (btnMain) btnMain.addEventListener('click', () => speakQuestion(q, 1.0, false));
-  if (btnRep) btnRep.addEventListener('click', () => speakQuestion(q, 1.0, true));
-  if (btnSlow) btnSlow.addEventListener('click', () => speakQuestion(q, 0.72, false));
+  if (btnMain) btnMain.addEventListener('click', () => speakQuestion(q, 0.85, false));
+  if (btnRep) btnRep.addEventListener('click', () => speakQuestion(q, 0.85, true));
+  if (btnSlow) btnSlow.addEventListener('click', () => speakQuestion(q, 0.65, false));
 
   // MCQ & TF cards
   document.querySelectorAll('[data-opt-idx]').forEach(card => {
