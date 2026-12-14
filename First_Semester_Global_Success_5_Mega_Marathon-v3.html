@@ -621,6 +621,7 @@
                 <button class="menu-item-btn active-toggle" id="btnAutoScore" style="display:none;">⚡ Tự cộng điểm (+10): ON</button>
                 <button class="menu-item-btn active-toggle" id="btnAutoNext" style="display:none;">⏭️ Tự chuyển câu mới: ON</button>
                 <button class="menu-item-btn" id="btnSwitchTurn" style="display:none;">🔄 Đổi lượt Đội A / B</button>
+                <button class="menu-item-btn" id="btnFullScreen">🖥️ Full Screen: OFF</button>
                 <button class="menu-item-btn" id="btnShuffle">🔀 Shuffle Questions: OFF</button>
                 <button class="menu-item-btn" id="btnShowKey">👁️ Show Key &amp; Script: OFF</button>
                 <button class="menu-item-btn" id="btnLoadAudio">🎵 Load External MP3 / M4A</button>
@@ -2805,6 +2806,22 @@ function toggleTeamTurn() {
 if (btnSwitchTurn) btnSwitchTurn.addEventListener('click', toggleTeamTurn);
 if (turnBadgeStrip) turnBadgeStrip.addEventListener('click', toggleTeamTurn);
 
+const btnFullScreen = document.getElementById('btnFullScreen');
+if (btnFullScreen) {
+  btnFullScreen.addEventListener('click', () => {
+    if (!document.fullscreenElement) {
+      document.documentElement.requestFullscreen().catch(() => {});
+    } else {
+      document.exitFullscreen().catch(() => {});
+    }
+    dropdownPanel.classList.remove('open');
+  });
+  document.addEventListener('fullscreenchange', () => {
+    const isFs = !!document.fullscreenElement;
+    btnFullScreen.classList.toggle('active-toggle', isFs);
+    btnFullScreen.textContent = isFs ? '🖥️ Exit Full Screen: ON' : '🖥️ Full Screen: OFF';
+  });
+}
 
 // Initial render
 updateTurnUI();
