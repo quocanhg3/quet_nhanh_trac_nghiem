@@ -40,13 +40,60 @@
             justify-content: space-between;
             align-items: center;
             box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            gap: 20px;
+            flex-wrap: wrap;
         }
 
         .logo h1 { font-size: 2.5rem; margin-bottom: 8px; }
         .logo p { font-size: 1.2rem; opacity: 0.9; }
 
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .account-badge {
+            background: rgba(255, 255, 255, 0.2);
+            border: 2px solid rgba(255, 255, 255, 0.65);
+            border-radius: 18px;
+            padding: 12px 20px;
+            text-align: right;
+            backdrop-filter: blur(4px);
+        }
+
+        .account-badge .role-tag {
+            display: inline-block;
+            background: #f59e0b;
+            color: #0f172a;
+            font-weight: 700;
+            font-size: 0.85rem;
+            padding: 3px 10px;
+            border-radius: 999px;
+            margin-bottom: 6px;
+        }
+
+        .account-badge .login-prompt-btn {
+            display: block;
+            background: #ffffff;
+            color: var(--dark);
+            border: none;
+            border-radius: 12px;
+            padding: 8px 14px;
+            font-family: 'Quicksand', sans-serif;
+            font-weight: 700;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .account-badge .login-prompt-btn:hover {
+            background: #fef08a;
+            transform: translateY(-1px);
+        }
+
         #calendar-widget {
-            width: 12.5%; min-width: 150px;
+            min-width: 140px;
             background: var(--white);
             border-radius: 24px;
             overflow: hidden;
@@ -55,9 +102,9 @@
             border: 4px solid var(--white);
         }
 
-        .cal-header { background: var(--danger); color: white; padding: 10px; font-weight: 700; }
-        .cal-date { font-size: 3rem; font-weight: 800; color: var(--dark); }
-        .cal-year { font-size: 1rem; color: #999; }
+        .cal-header { background: var(--danger); color: white; padding: 8px; font-weight: 700; }
+        .cal-date { font-size: 2.6rem; font-weight: 800; color: var(--dark); display: block; line-height: 1.1; padding-top: 4px; }
+        .cal-year { font-size: 0.95rem; color: #999; display: block; padding-bottom: 6px; }
 
         nav {
             background: var(--white);
@@ -85,6 +132,9 @@
             border: 2px solid var(--primary);
             border-radius: 50px;
             transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
         }
 
         .nav-links li a:hover, .nav-links li a.active {
@@ -92,7 +142,48 @@
             color: white;
         }
 
+        .nav-links li a.locked-grade {
+            border-color: #cbd5e1;
+            color: #64748b;
+            background: #f8fafc;
+        }
+
+        .nav-links li a.locked-grade:hover {
+            border-color: #f59e0b;
+            background: #fffbeb;
+            color: #92400e;
+        }
+
         main { max-width: 1400px; margin: 50px auto; padding: 0 30px; }
+
+        .guest-notice-banner {
+            background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+            border: 2.5px solid #f59e0b;
+            border-radius: 22px;
+            padding: 18px 26px;
+            margin-bottom: 32px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            box-shadow: 0 8px 22px rgba(245, 158, 11, 0.14);
+        }
+
+        .guest-notice-banner p {
+            font-size: 1.12rem;
+            font-weight: 700;
+            color: #78350f;
+        }
+
+        .guest-notice-banner span.free-pill {
+            background: #10b981;
+            color: #fff;
+            padding: 4px 12px;
+            border-radius: 999px;
+            font-size: 0.92rem;
+            margin-right: 8px;
+        }
 
         .unit-grid {
             display: grid;
@@ -105,29 +196,57 @@
             border-radius: 30px;
             padding: 30px;
             box-shadow: 0 10px 30px rgba(0,0,0,0.04);
-            border-bottom: 8px solid var(--primary);
+            border-bottom: 8px solid #cbd5e1;
             transition: var(--transition);
             display: flex;
             flex-direction: column;
             justify-content: space-between;
+            position: relative;
         }
 
-        .unit-card:hover { transform: translateY(-12px); box-shadow: 0 20px 40px rgba(0,0,0,0.08); }
+        .unit-card:hover { transform: translateY(-8px); box-shadow: 0 18px 36px rgba(0,0,0,0.08); }
+
+        .unit-card.locked-unit {
+            opacity: 0.92;
+        }
 
         .unit-card h3 {
             font-size: 1.5rem;
             margin-bottom: 15px;
             color: var(--dark);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .vip-tag {
+            font-size: 0.85rem;
+            background: #fee2e2;
+            color: #b91c1c;
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-weight: 700;
+        }
+
+        .free-tag {
+            font-size: 0.85rem;
+            background: #d1fae5;
+            color: #065f46;
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-weight: 700;
         }
 
         .unit-card.semester-card {
             border-bottom: 8px solid #f59e0b;
             background: linear-gradient(180deg, #ffffff 0%, #fffbeb 100%);
+            box-shadow: 0 14px 34px rgba(245, 158, 11, 0.16);
         }
 
         .topic-btn {
             display: flex;
             align-items: center;
+            justify-content: space-between;
             background: #f8f9fa;
             padding: 15px;
             border-radius: 15px;
@@ -138,7 +257,7 @@
             transition: var(--transition);
         }
 
-        .topic-btn:hover { background: white; border-color: var(--primary); color: var(--primary); }
+        .topic-btn:hover { background: #fffbeb; border-color: #f59e0b; color: #92400e; }
 
         .card-btn {
             padding: 12px;
@@ -152,21 +271,22 @@
             transition: var(--transition);
         }
 
-        .card-btn:hover { opacity: 0.9; transform: translateY(-2px); }
+        .card-btn:hover { opacity: 0.92; transform: translateY(-2px); }
 
-        /* Modal chọn 3 bản Marathon */
-        #marathon-selector-modal {
+        /* Modal chung (Chọn Marathon & Thông báo Yêu cầu Đăng nhập / Mua tài khoản) */
+        .custom-modal {
             display: none;
             position: fixed;
             inset: 0;
-            background: rgba(15, 23, 42, 0.72);
+            background: rgba(15, 23, 42, 0.76);
             z-index: 9500;
             align-items: center;
             justify-content: center;
             padding: 20px;
+            backdrop-filter: blur(3px);
         }
 
-        #marathon-selector-modal.open {
+        .custom-modal.open {
             display: flex;
         }
 
@@ -176,9 +296,99 @@
             max-width: 820px;
             border-radius: 28px;
             padding: 32px;
-            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.3);
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.35);
             border: 4px solid #f59e0b;
             animation: popIn 0.25s ease;
+        }
+
+        .paywall-box {
+            background: #ffffff;
+            width: 100%;
+            max-width: 560px;
+            border-radius: 28px;
+            padding: 34px 30px;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.38);
+            border: 4px solid #ef4444;
+            text-align: center;
+            animation: popIn 0.25s ease;
+        }
+
+        .paywall-icon {
+            width: 78px;
+            height: 78px;
+            margin: 0 auto 16px auto;
+            border-radius: 50%;
+            background: #fee2e2;
+            color: #dc2626;
+            font-size: 38px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .paywall-box h2 {
+            font-size: 1.7rem;
+            color: #0f172a;
+            margin-bottom: 12px;
+        }
+
+        .paywall-box p {
+            font-size: 1.12rem;
+            color: #475569;
+            line-height: 1.55;
+            margin-bottom: 22px;
+        }
+
+        .paywall-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .btn-paywall-primary {
+            padding: 14px 20px;
+            border-radius: 14px;
+            border: none;
+            background: linear-gradient(135deg, #2563eb, #1d4ed8);
+            color: #fff;
+            font-family: 'Quicksand', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn-paywall-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(37, 99, 235, 0.35);
+        }
+
+        .btn-paywall-free {
+            padding: 13px 20px;
+            border-radius: 14px;
+            border: 2px solid #f59e0b;
+            background: #fffbeb;
+            color: #92400e;
+            font-family: 'Quicksand', sans-serif;
+            font-size: 1.05rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn-paywall-free:hover {
+            background: #fef3c7;
+        }
+
+        .btn-paywall-close {
+            padding: 10px;
+            border: none;
+            background: transparent;
+            color: #64748b;
+            font-family: 'Quicksand', sans-serif;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
         }
 
         @keyframes popIn {
@@ -247,6 +457,17 @@
             border-color: #f59e0b;
         }
 
+        .marathon-item.locked-version {
+            background: #f1f5f9;
+            border-color: #cbd5e1;
+            opacity: 0.85;
+        }
+
+        .marathon-item.locked-version:hover {
+            background: #fff1f2;
+            border-color: #f87171;
+        }
+
         .marathon-item h4 {
             font-size: 1.3rem;
             color: #0f172a;
@@ -273,6 +494,11 @@
         .marathon-item.v3-item .marathon-launch-btn {
             background: #f59e0b;
             color: #0f172a;
+        }
+
+        .marathon-item.locked-version .marathon-launch-btn {
+            background: #64748b;
+            color: #ffffff;
         }
 
         #exercise-overlay {
@@ -341,41 +567,62 @@
             <h1>Global Success Online</h1>
             <p>Học tập thông minh - Kết nối thành công</p>
         </div>
-        <div id="calendar-widget">
-            <div class="cal-header" id="cal-month">THÁNG ...</div>
-            <div class="cal-body">
-                <span class="cal-date" id="cal-day">00</span>
-                <span class="cal-year" id="cal-year">2026</span>
+        <div class="header-right">
+            <div class="account-badge">
+                <span class="role-tag">👤 Chế độ Khách (Guest)</span>
+                <button class="login-prompt-btn" onclick="showPaywall('Tài khoản VIP & Toàn bộ kho bài tập')">🔑 Đăng nhập / Mua tài khoản</button>
+            </div>
+            <div id="calendar-widget">
+                <div class="cal-header" id="cal-month">THÁNG ...</div>
+                <div class="cal-body">
+                    <span class="cal-date" id="cal-day">00</span>
+                    <span class="cal-year" id="cal-year">2026</span>
+                </div>
             </div>
         </div>
     </header>
 
     <nav>
         <ul class="nav-links">
-            <li><a href="javascript:void(0)" onclick="loadGrade(1, this)">Lớp 1</a></li>
-            <li><a href="javascript:void(0)" onclick="loadGrade(2, this)">Lớp 2</a></li>
-            <li><a href="javascript:void(0)" onclick="loadGrade(3, this)">Lớp 3</a></li>
-            <li><a href="javascript:void(0)" onclick="loadGrade(4, this)">Lớp 4</a></li>
-            <li><a href="javascript:void(0)" onclick="loadGrade(5, this)">Lớp 5</a></li>
+            <li><a href="javascript:void(0)" class="locked-grade" onclick="showPaywall('Chương trình Tiếng Anh Lớp 1')">🔒 Lớp 1</a></li>
+            <li><a href="javascript:void(0)" class="locked-grade" onclick="showPaywall('Chương trình Tiếng Anh Lớp 2')">🔒 Lớp 2</a></li>
+            <li><a href="javascript:void(0)" class="locked-grade" onclick="showPaywall('Chương trình Tiếng Anh Lớp 3')">🔒 Lớp 3</a></li>
+            <li><a href="javascript:void(0)" class="locked-grade" onclick="showPaywall('Chương trình Tiếng Anh Lớp 4')">🔒 Lớp 4</a></li>
+            <li><a href="javascript:void(0)" id="nav-grade-5" onclick="loadGrade5(this)">Lớp 5</a></li>
         </ul>
     </nav>
 
-    <main id="app-content">
-        <div style="text-align: center; padding: 100px 0;">
-            <div style="font-size: 80px;">🎒</div>
-            <h2 style="font-size: 2.5rem; margin-top: 20px;">Chào mừng bạn đến với thư viện bài tập!</h2>
-            <p style="font-size: 1.3rem; color: #777;">Hãy chọn khối lớp phía trên để bắt đầu bài học.</p>
-        </div>
-    </main>
+    <main id="app-content"></main>
 
-    <!-- POPUP CHỌN 3 BẢN MARATHON KHI NHẤN "ÔN TẬP" Ở FIRST SEMESTER REVIEW -->
-    <div id="marathon-selector-modal" onclick="closeMarathonSelector(event)">
+    <!-- POPUP CHỌN BẢN MARATHON KHI NHẤN "ÔN TẬP" Ở FIRST SEMESTER REVIEW -->
+    <div id="marathon-selector-modal" class="custom-modal" onclick="closeMarathonSelector()">
         <div class="selector-box" onclick="event.stopPropagation()">
             <div class="selector-header">
                 <h2>🏆 First Semester Review — Chọn Đề Ôn Tập</h2>
                 <button class="selector-close" onclick="closeMarathonSelector()" title="Đóng">×</button>
             </div>
             <div class="marathon-list" id="marathon-list-container"></div>
+        </div>
+    </div>
+
+    <!-- POPUP THÔNG BÁO YÊU CẦU ĐĂNG NHẬP & MUA TÀI KHOẢN -->
+    <div id="paywall-modal" class="custom-modal" onclick="closePaywall()">
+        <div class="paywall-box" onclick="event.stopPropagation()">
+            <div class="paywall-icon">🔒</div>
+            <h2>Yêu Cầu Đăng Nhập &amp; Mua Tài Khoản</h2>
+            <p id="paywall-message">
+                Nội dung này chỉ dành cho thành viên đã đăng ký.<br>
+                Vui lòng <strong>đăng nhập và mua tài khoản</strong> để mở khóa toàn bộ các Unit, bài học và đề thi!
+            </p>
+            <div class="paywall-actions">
+                <button class="btn-paywall-primary" onclick="alert('Vui lòng liên hệ Giáo viên hoặc Quản trị viên để được cấp tài khoản đăng nhập VIP!')">
+                    💳 Đăng nhập / Mua tài khoản ngay
+                </button>
+                <button class="btn-paywall-free" onclick="goToFreeMarathon()">
+                    🎁 Dùng thử miễn phí: First Semester Review (Bản V2 &amp; V3)
+                </button>
+                <button class="btn-paywall-close" onclick="closePaywall()">Đóng thông báo</button>
+            </div>
         </div>
     </div>
 
@@ -392,21 +639,24 @@
     <script>
         const GRADE_5_MARATHON_VERSIONS = [
             {
-                title: "🔥 Global Success 5 - Mega Marathon (Bản 1)",
-                desc: "93 câu hỏi 4 kỹ năng (Listening, Reading, Writing, Speaking) + Random Test 30 câu.",
+                title: "🔒 Global Success 5 - Mega Marathon (Bản 1)",
+                desc: "Nội dung dành riêng cho tài khoản thành viên VIP.",
                 url: "First_Semester_Global_Success_5_Mega_Marathon.html",
+                allowedForGuest: false,
                 isV3: false
             },
             {
-                title: "⚡ Global Success 5 - Mega Marathon (Bản 2)",
+                title: "⚡ Global Success 5 - Mega Marathon (Bản 2 - Miễn phí cho Khách)",
                 desc: "93 câu hỏi soạn mới hoàn toàn 4 kỹ năng (Listening, Reading, Writing, Speaking) + Random Test 30 câu.",
                 url: "First_Semester_Global_Success_5_Mega_Marathon_v2.html",
+                allowedForGuest: true,
                 isV3: false
             },
             {
-                title: "🚀 Global Success 5 - Mega Marathon (Bản 3 - V3 Nâng cấp)",
+                title: "🚀 Global Success 5 - Mega Marathon (Bản 3 - V3 Nâng cấp • Miễn phí)",
                 desc: "93 câu hỏi 4 kỹ năng tích hợp hình ảnh PNG sắc nét (thư mục images) + Chế độ Đấu đôi 2 Đội + Random Test 30 câu.",
                 url: "First_Semester_Global_Success_5_Mega_Marathon-v3.html",
+                allowedForGuest: true,
                 isV3: true
             }
         ];
@@ -424,54 +674,58 @@
             else if (month >= 5 && month <= 7) body.className = 'summer';
             else if (month >= 8 && month <= 10) body.className = 'autumn';
             else body.className = 'winter';
+
+            // Tự động mở sẵn Lớp 5 để khách thấy ngay các Unit và mục First Semester Review
+            const btn5 = document.getElementById('nav-grade-5');
+            if (btn5) loadGrade5(btn5);
         }
 
-        function loadGrade(grade, btn) {
+        function loadGrade5(btn) {
             document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
-            btn.classList.add('active');
+            if (btn) btn.classList.add('active');
 
             const app = document.getElementById('app-content');
-            let html = `<h2 style="text-align:center; margin-bottom:40px; font-size:2.5rem;">Chương trình Lớp ${grade}</h2>`;
+            let html = `
+                <h2 style="text-align:center; margin-bottom:24px; font-size:2.5rem;">Chương trình Lớp 5</h2>
+                <div class="guest-notice-banner">
+                    <p><span class="free-pill">MIỄN PHÍ TRẢI NGHIỆM</span> Tài khoản Khách hiện được mở khóa mục <strong>First Semester Review (Bản V2 &amp; Bản V3)</strong> ở cuối trang. Các mục khác yêu cầu đăng nhập và mua tài khoản.</p>
+                    <button class="login-prompt-btn" style="background:#f59e0b; color:#0f172a; border:none; padding:10px 18px; border-radius:12px; font-weight:700; cursor:pointer;" onclick="openMarathonSelector()">▶ Vào ôn tập ngay (V2 &amp; V3)</button>
+                </div>
+            `;
             html += `<div class="unit-grid">`;
 
             for (let i = 1; i <= 10; i++) {
-                const path = `exercises/lop${grade}/u${i}`;
                 html += `
-                    <div class="unit-card">
+                    <div class="unit-card locked-unit">
                         <div>
-                            <h3>Unit ${i}</h3>
+                            <h3><span>Unit ${i}</span> <span class="vip-tag">🔒 Tài khoản VIP</span></h3>
                             <div class="topic-list">
-                                <div class="topic-btn" onclick="openExercise('${path}-vocab.html')">📖 Từ vựng</div>
-                                <div class="topic-btn" onclick="openExercise('${path}-grammar.html')">💡 Ngữ pháp</div>
-                                <div class="topic-btn" onclick="openExercise('${path}-lesson.html')">📝 Bài học</div>
+                                <div class="topic-btn" onclick="showPaywall('Unit ${i} - Từ vựng')"><span>📖 Từ vựng</span><span>🔒</span></div>
+                                <div class="topic-btn" onclick="showPaywall('Unit ${i} - Ngữ pháp')"><span>💡 Ngữ pháp</span><span>🔒</span></div>
+                                <div class="topic-btn" onclick="showPaywall('Unit ${i} - Bài học')"><span>📝 Bài học</span><span>🔒</span></div>
                             </div>
                         </div>
                         <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:15px;">
-                            <button class="card-btn" onclick="openExercise('${path}-review.html')" style="background:#4cd137;">Ôn tập</button>
-                            <button class="card-btn" onclick="openExercise('${path}-hard.html')" style="background:#2f3640;">Thử thách</button>
+                            <button class="card-btn" onclick="showPaywall('Unit ${i} - Ôn tập')" style="background:#94a3b8;">🔒 Ôn tập</button>
+                            <button class="card-btn" onclick="showPaywall('Unit ${i} - Thử thách')" style="background:#475569;">🔒 Thử thách</button>
                         </div>
                     </div>`;
             }
 
             // Card First Semester Review nằm tiếp theo ngay sau Unit 10
-            const semPath = `exercises/lop${grade}/first-semester`;
-            const reviewAction = (grade === 5)
-                ? `openMarathonSelector()`
-                : `openExercise('${semPath}-review.html')`;
-
             html += `
-                <div class="unit-card semester-card">
+                <div class="unit-card semester-card" id="first-semester-card">
                     <div>
-                        <h3>🏆 First Semester Review</h3>
+                        <h3><span>🏆 First Semester Review</span> <span class="free-tag">✅ Mở khóa V2 &amp; V3</span></h3>
                         <div class="topic-list">
-                            <div class="topic-btn" onclick="openExercise('${semPath}-vocab.html')">📖 Từ vựng Học kỳ 1</div>
-                            <div class="topic-btn" onclick="openExercise('${semPath}-grammar.html')">💡 Ngữ pháp Học kỳ 1</div>
-                            <div class="topic-btn" onclick="openExercise('${semPath}-lesson.html')">📝 Tổng hợp kiến thức</div>
+                            <div class="topic-btn" onclick="showPaywall('First Semester - Từ vựng Học kỳ 1')"><span>📖 Từ vựng Học kỳ 1</span><span>🔒</span></div>
+                            <div class="topic-btn" onclick="showPaywall('First Semester - Ngữ pháp Học kỳ 1')"><span>💡 Ngữ pháp Học kỳ 1</span><span>🔒</span></div>
+                            <div class="topic-btn" onclick="showPaywall('First Semester - Tổng hợp kiến thức')"><span>📝 Tổng hợp kiến thức</span><span>🔒</span></div>
                         </div>
                     </div>
                     <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:15px;">
-                        <button class="card-btn" onclick="${reviewAction}" style="background:#f59e0b; color:#0f172a;">Ôn tập</button>
-                        <button class="card-btn" onclick="openExercise('${semPath}-hard.html')" style="background:#2f3640;">Thử thách</button>
+                        <button class="card-btn" onclick="openMarathonSelector()" style="background:#f59e0b; color:#0f172a;">▶ Ôn tập (V2 &amp; V3)</button>
+                        <button class="card-btn" onclick="showPaywall('First Semester - Thử thách')" style="background:#2f3640;">🔒 Thử thách</button>
                     </div>
                 </div>
             `;
@@ -480,17 +734,48 @@
             app.innerHTML = html;
         }
 
+        function showPaywall(featureName) {
+            const msg = document.getElementById('paywall-message');
+            if (msg) {
+                msg.innerHTML = `Bạn đang truy cập mục <strong>"${featureName}"</strong>.<br>Tài khoản Khách chưa được phép truy cập mục này. Vui lòng <strong>đăng nhập và mua tài khoản</strong> để tiếp tục!`;
+            }
+            document.getElementById('paywall-modal').classList.add('open');
+        }
+
+        function closePaywall() {
+            document.getElementById('paywall-modal').classList.remove('open');
+        }
+
+        function goToFreeMarathon() {
+            closePaywall();
+            openMarathonSelector();
+        }
+
         function openMarathonSelector() {
             const container = document.getElementById('marathon-list-container');
-            container.innerHTML = GRADE_5_MARATHON_VERSIONS.map(item => `
-                <div class="marathon-item ${item.isV3 ? 'v3-item' : ''}">
-                    <div style="flex:1; min-width:260px;">
-                        <h4>${item.title}</h4>
-                        <p>${item.desc}</p>
-                    </div>
-                    <button class="marathon-launch-btn" onclick="launchMarathon('${item.url}')">▶ Bắt đầu</button>
-                </div>
-            `).join('');
+            container.innerHTML = GRADE_5_MARATHON_VERSIONS.map(item => {
+                if (item.allowedForGuest) {
+                    return `
+                        <div class="marathon-item ${item.isV3 ? 'v3-item' : ''}">
+                            <div style="flex:1; min-width:260px;">
+                                <h4>${item.title}</h4>
+                                <p>${item.desc}</p>
+                            </div>
+                            <button class="marathon-launch-btn" onclick="launchMarathon('${item.url}')">▶ Bắt đầu</button>
+                        </div>
+                    `;
+                } else {
+                    return `
+                        <div class="marathon-item locked-version">
+                            <div style="flex:1; min-width:260px;">
+                                <h4>${item.title}</h4>
+                                <p>${item.desc}</p>
+                            </div>
+                            <button class="marathon-launch-btn" onclick="closeMarathonSelector(); showPaywall('Global Success 5 - Mega Marathon (Bản 1)');">🔒 Yêu cầu tài khoản</button>
+                        </div>
+                    `;
+                }
+            }).join('');
             document.getElementById('marathon-selector-modal').classList.add('open');
         }
 
