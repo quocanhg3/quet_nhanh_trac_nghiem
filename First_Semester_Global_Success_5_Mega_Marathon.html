@@ -1181,6 +1181,96 @@
     color: #ffffff;
   }
 
+  /* Team Battle Mode (Chế độ Đấu đôi 2 đội) Indicators */
+  .team-box {
+    position: relative;
+    transition: all 0.22s ease;
+  }
+  .team-box.active-turn-a {
+    background: #2563eb !important;
+    border-color: #fde047 !important;
+    box-shadow: 0 0 0 3px #fde047, 0 6px 18px rgba(37, 99, 235, 0.5);
+    transform: scale(1.06);
+  }
+  .team-box.active-turn-b {
+    background: #ea580c !important;
+    border-color: #fde047 !important;
+    box-shadow: 0 0 0 3px #fde047, 0 6px 18px rgba(234, 88, 12, 0.5);
+    transform: scale(1.06);
+  }
+  .turn-badge-strip {
+    display: none;
+    align-items: center;
+    gap: 8px;
+    background: rgba(15, 23, 42, 0.45);
+    border: 2px solid #fde047;
+    padding: 4px 12px;
+    border-radius: 999px;
+    color: #fef08a;
+    font-size: 17px;
+    font-weight: 900;
+    cursor: pointer;
+  }
+  .turn-badge-strip.show {
+    display: inline-flex;
+  }
+
+  /* Correct Answer / Writing Celebration FX */
+  @keyframes correctPop {
+    0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+    45% { transform: scale(1.03); box-shadow: 0 0 0 18px rgba(16, 185, 129, 0); }
+    100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+  }
+  @keyframes inputGlowOk {
+    0% { transform: scale(0.98); background-color: #ecfdf5; border-color: #10b981; }
+    50% { transform: scale(1.02); background-color: #d1fae5; border-color: #059669; box-shadow: 0 0 25px rgba(16, 185, 129, 0.55); }
+    100% { transform: scale(1); background-color: #d1fae5; border-color: #059669; }
+  }
+  .fx-correct-pop {
+    animation: correctPop 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .fx-writing-ok {
+    animation: inputGlowOk 0.65s ease forwards !important;
+    background-color: #d1fae5 !important;
+    border-color: #059669 !important;
+    color: #064e3b !important;
+  }
+  .fx-toast {
+    position: fixed;
+    top: 84px;
+    left: 50%;
+    transform: translateX(-50%) translateY(-20px);
+    background: linear-gradient(135deg, #059669 0%, #10b981 100%);
+    color: #ffffff;
+    border: 3px solid #fef08a;
+    padding: 12px 28px;
+    border-radius: 999px;
+    font-size: 26px;
+    font-weight: 900;
+    box-shadow: 0 16px 38px rgba(5, 150, 105, 0.45);
+    z-index: 10001;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .fx-toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+  .confetti-piece {
+    position: fixed;
+    width: 12px;
+    height: 12px;
+    border-radius: 3px;
+    pointer-events: none;
+    z-index: 10002;
+    animation: confettiFall 1.35s ease-out forwards;
+  }
+  @keyframes confettiFall {
+    0% { opacity: 1; transform: translate(0, 0) rotate(0deg) scale(1); }
+    100% { opacity: 0; transform: translate(var(--dx), var(--dy)) rotate(720deg) scale(0.6); }
+  }
+
 </style>
 
 
@@ -1199,11 +1289,14 @@
     </div>
 
     <div class="scoreboard-strip">
-      <div class="team-box" id="btnTeamA" title="Click +10 Team A">
+      <div class="turn-badge-strip" id="turnBadgeStrip" title="Nhấn để đổi lượt đội A / B">
+        ⚔️ Lượt: <span id="currentTurnLabel">🔵 Đội A</span>
+      </div>
+      <div class="team-box" id="btnTeamA" title="Click +10 Team A (hoặc chọn lượt Đội A)">
         <span class="lbl">🔵 A</span>
         <span class="pts" id="scoreTeamA">0</span>
       </div>
-      <div class="team-box" id="btnTeamB" title="Click +10 Team B">
+      <div class="team-box" id="btnTeamB" title="Click +10 Team B (hoặc chọn lượt Đội B)">
         <span class="lbl">🟠 B</span>
         <span class="pts" id="scoreTeamB">0</span>
       </div>
@@ -1250,6 +1343,22 @@
                 <button class="menu-item-btn test-pill" data-test="3">Test 3</button>
               </div>
             </div>
+          </div>
+
+          <!-- MỤC LỚN 3: CHẾ ĐỘ ĐẤU ĐÔI 2 ĐỘI -->
+          <div class="menu-group" id="grpBattle">
+            <div class="menu-group-header">
+              <span>⚔️ Chế độ Đấu đôi (2 Đội)</span>
+              <span class="arrow-ind">▶</span>
+            </div>
+            <div class="menu-group-body">
+              <button class="menu-item-btn" id="btnBattleMode">⚔️ Đấu đôi 2 Đội: OFF</button>
+              <button class="menu-item-btn active-toggle" id="btnAutoScore" style="display:none;">⚡ Tự cộng điểm (+10): ON</button>
+              <button class="menu-item-btn active-toggle" id="btnAutoNext" style="display:none;">⏭️ Tự chuyển câu mới: ON</button>
+              <button class="menu-item-btn" id="btnSwitchTurn" style="display:none;">🔄 Đổi lượt Đội A / B</button>
+              <button class="menu-item-btn" id="btnResetScores" style="color:#dc2626; border-color:#fecaca;">↺ Reset điểm 2 Đội</button>
+            </div>
+          </div>
 
           <!-- MỤC LỚN 4: CÀI ĐẶT & HÌNH ẢNH -->
           <div class="menu-group" id="grpTools">
@@ -1298,6 +1407,8 @@
   </div>
 </div>
 
+
+<div class="fx-toast" id="fxToast">🎉 Chính xác! +10 điểm!</div>
 <!-- LIGHTBOX MODAL FOR ZOOMING IMAGES ON 43" CLASSROOM TV -->
 <div class="img-lightbox" id="imgLightbox">
   <img id="imgLightboxTarget" src="" alt="Zoomed visual" />
@@ -2682,7 +2793,136 @@ let state = {
   speechRate: 0.85,
   useRealImages: true,
   imgFolder: 'images',
+  battleMode: false,
+  currentTurn: 'A',     // 'A' or 'B'
+  autoScore: true,
+  autoNext: true
 };
+
+let autoNextTimer = null;
+
+function playSuccessChime() {
+  try {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) return;
+    const ctx = new AudioCtx();
+    const notes = [523.25, 659.25, 783.99, 1046.50]; // C5 - E5 - G5 - C6
+    notes.forEach((freq, idx) => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(freq, ctx.currentTime + idx * 0.08);
+      gain.gain.setValueAtTime(0.18, ctx.currentTime + idx * 0.08);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + idx * 0.08 + 0.35);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(ctx.currentTime + idx * 0.08);
+      osc.stop(ctx.currentTime + idx * 0.08 + 0.36);
+    });
+  } catch (e) {}
+}
+
+function triggerConfettiBurst() {
+  const colors = ['#10b981', '#f59e0b', '#3b82f6', '#ec4899', '#8b5cf6', '#ef4444'];
+  const cx = window.innerWidth / 2;
+  const cy = window.innerHeight / 2;
+  for (let i = 0; i < 38; i++) {
+    const el = document.createElement('div');
+    el.className = 'confetti-piece';
+    el.style.left = cx + 'px';
+    el.style.top = cy + 'px';
+    el.style.backgroundColor = colors[i % colors.length];
+    const angle = (Math.PI * 2 * i) / 38 + (Math.random() - 0.5) * 0.3;
+    const dist = 120 + Math.random() * 260;
+    el.style.setProperty('--dx', Math.cos(angle) * dist + 'px');
+    el.style.setProperty('--dy', (Math.sin(angle) * dist + 90) + 'px');
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 1400);
+  }
+}
+
+function showFxToast(msg) {
+  const toast = document.getElementById('fxToast');
+  if (!toast) return;
+  toast.textContent = msg;
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 1700);
+}
+
+function updateTurnUI() {
+  const strip = document.getElementById('turnBadgeStrip');
+  const lbl = document.getElementById('currentTurnLabel');
+  const boxA = document.getElementById('btnTeamA');
+  const boxB = document.getElementById('btnTeamB');
+  if (!strip || !lbl || !boxA || !boxB) return;
+
+  boxA.classList.remove('active-turn-a');
+  boxB.classList.remove('active-turn-b');
+
+  if (state.battleMode) {
+    strip.classList.add('show');
+    if (state.currentTurn === 'A') {
+      lbl.textContent = '🔵 Đội A';
+      boxA.classList.add('active-turn-a');
+    } else {
+      lbl.textContent = '🟠 Đội B';
+      boxB.classList.add('active-turn-b');
+    }
+  } else {
+    strip.classList.remove('show');
+  }
+}
+
+function handleQuestionOutcome(q, isCorrect, isWriting = false) {
+  if (autoNextTimer) {
+    clearTimeout(autoNextTimer);
+    autoNextTimer = null;
+  }
+
+  if (isCorrect) {
+    playSuccessChime();
+    triggerConfettiBurst();
+
+    if (isWriting) {
+      const inp = document.getElementById('writeWordInput') || document.getElementById('writeQaInput');
+      const dz = document.getElementById('dropzone');
+      if (inp) inp.classList.add('fx-writing-ok');
+      if (dz) dz.classList.add('fx-writing-ok');
+    }
+
+    if (state.battleMode && state.autoScore) {
+      if (state.currentTurn === 'A') {
+        state.teamA += 10;
+        showFxToast('🎉 Chính xác! +10 điểm cho 🔵 Đội A!');
+      } else {
+        state.teamB += 10;
+        showFxToast('🎉 Chính xác! +10 điểm cho 🟠 Đội B!');
+      }
+      updateScoreHeader();
+    } else {
+      showFxToast(isWriting ? '✨ Viết chính xác tuyệt vời!' : '🎉 Chính xác!');
+    }
+  } else {
+    if (state.battleMode) {
+      showFxToast(`❌ Chưa đúng! Chuyển lượt sang ${state.currentTurn === 'A' ? '🟠 Đội B' : '🔵 Đội A'}`);
+    }
+  }
+
+  // In Battle Mode: switch turn after every attempt, and auto-advance to next question if enabled
+  if (state.battleMode) {
+    state.currentTurn = state.currentTurn === 'A' ? 'B' : 'A';
+    updateTurnUI();
+
+    if (state.autoNext && state.currentIndex < state.filteredList.length - 1) {
+      autoNextTimer = setTimeout(() => {
+        stopSpeech();
+        state.currentIndex++;
+        state.reorderPlaced = [];
+        renderAll();
+      }, isCorrect ? 1850 : 2100);
+    }
+  }
+}
 
 function pickRandomN(arr, n) {
   const copy = [...arr];
@@ -3100,8 +3340,14 @@ function attachStageListeners(q) {
   document.querySelectorAll('[data-opt-idx]').forEach(card => {
     card.addEventListener('click', () => {
       const idx = Number(card.getAttribute('data-opt-idx'));
-      state.results[q.id] = { correct: idx === q.answer, userChoice: idx };
+      const isOk = idx === q.answer;
+      state.results[q.id] = { correct: isOk, userChoice: idx };
       renderAll();
+      if (isOk) {
+        const chosen = document.querySelector(`[data-opt-idx="${idx}"]`);
+        if (chosen) chosen.classList.add('fx-correct-pop');
+      }
+      handleQuestionOutcome(q, isOk, false);
     });
   });
 
@@ -3113,12 +3359,15 @@ function attachStageListeners(q) {
         inp.value = btn.getAttribute('data-bank-word');
       });
     });
-    document.getElementById('btnCheckWrite').addEventListener('click', () => {
+    const submitWriteWord = () => {
       const val = inp.value;
       const isOk = q.accepted.includes(normalizeStr(val));
       state.results[q.id] = { correct: isOk, userChoice: val };
       renderAll();
-    });
+      handleQuestionOutcome(q, isOk, true);
+    };
+    document.getElementById('btnCheckWrite').addEventListener('click', submitWriteWord);
+    inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') submitWriteWord(); });
   }
 
   // Reorder words
@@ -3149,18 +3398,22 @@ function attachStageListeners(q) {
       const isOk = q.accepted.includes(normalizeStr(built));
       state.results[q.id] = { correct: isOk, userChoice: built, placedIndices: [...state.reorderPlaced] };
       renderAll();
+      handleQuestionOutcome(q, isOk, true);
     });
   }
 
   // Write Q&A
   if (q.type === 'write_qa') {
     const inp = document.getElementById('writeQaInput');
-    document.getElementById('btnCheckQa').addEventListener('click', () => {
+    const submitWriteQa = () => {
       const val = inp.value;
       const isOk = q.accepted.includes(normalizeStr(val));
       state.results[q.id] = { correct: isOk, userChoice: val };
       renderAll();
-    });
+      handleQuestionOutcome(q, isOk, true);
+    };
+    document.getElementById('btnCheckQa').addEventListener('click', submitWriteQa);
+    inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') submitWriteQa(); });
   }
 
   // Speaking
@@ -3168,6 +3421,7 @@ function attachStageListeners(q) {
     document.getElementById('btnSpeakPass').addEventListener('click', () => {
       state.results[q.id] = { correct: true, userChoice: 'Completed' };
       renderAll();
+      handleQuestionOutcome(q, true, false);
     });
     document.getElementById('btnSpeakToggleSample').addEventListener('click', () => {
       const drawer = document.getElementById('scriptDrawer');
@@ -3260,6 +3514,7 @@ document.getElementById('audioFileInput').addEventListener('change', (e) => {
 });
 
 document.getElementById('btnPrev').addEventListener('click', () => {
+  if (autoNextTimer) { clearTimeout(autoNextTimer); autoNextTimer = null; }
   if (state.currentIndex > 0) {
     stopSpeech();
     state.currentIndex--;
@@ -3269,6 +3524,7 @@ document.getElementById('btnPrev').addEventListener('click', () => {
 });
 
 document.getElementById('btnNext').addEventListener('click', () => {
+  if (autoNextTimer) { clearTimeout(autoNextTimer); autoNextTimer = null; }
   if (state.currentIndex < state.filteredList.length - 1) {
     stopSpeech();
     state.currentIndex++;
@@ -3372,6 +3628,51 @@ if (imgLightbox) {
 }
 
 
+// Battle Mode (Đấu đôi 2 đội) & Full Screen Controls
+const btnBattleMode = document.getElementById('btnBattleMode');
+const btnAutoScore = document.getElementById('btnAutoScore');
+const btnAutoNext = document.getElementById('btnAutoNext');
+const btnSwitchTurn = document.getElementById('btnSwitchTurn');
+const turnBadgeStrip = document.getElementById('turnBadgeStrip');
+
+if (btnBattleMode) {
+  btnBattleMode.addEventListener('click', () => {
+    state.battleMode = !state.battleMode;
+    btnBattleMode.classList.toggle('active-toggle', state.battleMode);
+    btnBattleMode.textContent = `⚔️ Đấu đôi 2 Đội: ${state.battleMode ? 'ON' : 'OFF'}`;
+    btnAutoScore.style.display = state.battleMode ? 'flex' : 'none';
+    btnAutoNext.style.display = state.battleMode ? 'flex' : 'none';
+    btnSwitchTurn.style.display = state.battleMode ? 'flex' : 'none';
+    updateTurnUI();
+    if (state.battleMode) {
+      showFxToast('⚔️ Đã bật chế độ Đấu đôi! Lượt: 🔵 Đội A');
+    }
+  });
+}
+
+if (btnAutoScore) {
+  btnAutoScore.addEventListener('click', () => {
+    state.autoScore = !state.autoScore;
+    btnAutoScore.classList.toggle('active-toggle', state.autoScore);
+    btnAutoScore.textContent = `⚡ Tự cộng điểm (+10): ${state.autoScore ? 'ON' : 'OFF'}`;
+  });
+}
+
+if (btnAutoNext) {
+  btnAutoNext.addEventListener('click', () => {
+    state.autoNext = !state.autoNext;
+    btnAutoNext.classList.toggle('active-toggle', state.autoNext);
+    btnAutoNext.textContent = `⏭️ Tự chuyển câu mới: ${state.autoNext ? 'ON' : 'OFF'}`;
+  });
+}
+
+function toggleTeamTurn() {
+  state.currentTurn = state.currentTurn === 'A' ? 'B' : 'A';
+  updateTurnUI();
+}
+if (btnSwitchTurn) btnSwitchTurn.addEventListener('click', toggleTeamTurn);
+if (turnBadgeStrip) turnBadgeStrip.addEventListener('click', toggleTeamTurn);
+
 // Support click/touch toggle on major menu headers in addition to mouse hover
 document.querySelectorAll('.menu-group-header').forEach(hdr => {
   hdr.addEventListener('click', (e) => {
@@ -3404,6 +3705,7 @@ if (btnFullScreen) {
 
 // Initialize
 updateFilterBadge();
+updateTurnUI();
 renderAll();
 </script>
 </body>
