@@ -461,6 +461,94 @@
     .btn-nav { font-size: 19px; padding: 9px 18px; }
     .q-dot { width: 31px; height: 31px; font-size: 14px; }
   }
+
+  /* === ADDED FX & INTERACTIVE EFFECTS FROM V3 (_3) === */
+  .turn-badge-strip {
+    display: none;
+    align-items: center;
+    gap: 8px;
+    background: rgba(15, 23, 42, 0.45);
+    border: 2px solid #fde047;
+    padding: 4px 12px;
+    border-radius: 999px;
+    color: #fef08a;
+    font-size: 17px;
+    font-weight: 900;
+    cursor: pointer;
+    user-select: none;
+  }
+  .turn-badge-strip.show { display: inline-flex; }
+
+  .team-box.active-turn-a {
+    background: #2563eb !important;
+    border-color: #fde047 !important;
+    box-shadow: 0 0 0 3px #fde047, 0 6px 18px rgba(37, 99, 235, 0.5);
+    transform: scale(1.06);
+  }
+  .team-box.active-turn-b {
+    background: #ea580c !important;
+    border-color: #fde047 !important;
+    box-shadow: 0 0 0 3px #fde047, 0 6px 18px rgba(234, 88, 12, 0.5);
+    transform: scale(1.06);
+  }
+
+  @keyframes correctPop {
+    0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+    45% { transform: scale(1.03); box-shadow: 0 0 0 18px rgba(16, 185, 129, 0); }
+    100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+  }
+  @keyframes inputGlowOk {
+    0% { transform: scale(0.98); background-color: #ecfdf5; border-color: #10b981; }
+    50% { transform: scale(1.02); background-color: #d1fae5; border-color: #059669; box-shadow: 0 0 25px rgba(16, 185, 129, 0.55); }
+    100% { transform: scale(1); background-color: #d1fae5; border-color: #059669; }
+  }
+  .fx-correct-pop {
+    animation: correctPop 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .fx-writing-ok {
+    animation: inputGlowOk 0.65s ease forwards !important;
+    background-color: #d1fae5 !important;
+    border-color: #059669 !important;
+    color: #064e3b !important;
+  }
+
+  .fx-toast {
+    position: fixed;
+    top: 84px;
+    left: 50%;
+    transform: translateX(-50%) translateY(-20px);
+    background: linear-gradient(135deg, #059669 0%, #10b981 100%);
+    color: #ffffff;
+    border: 3px solid #fef08a;
+    padding: 12px 28px;
+    border-radius: 999px;
+    font-size: 26px;
+    font-weight: 900;
+    box-shadow: 0 16px 38px rgba(5, 150, 105, 0.45);
+    z-index: 10001;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .fx-toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  .confetti-piece {
+    position: fixed;
+    width: 12px;
+    height: 12px;
+    border-radius: 3px;
+    pointer-events: none;
+    z-index: 10002;
+    animation: confettiFall 1.35s ease-out forwards;
+  }
+  @keyframes confettiFall {
+    0% { opacity: 1; transform: translate(0, 0) rotate(0deg) scale(1); }
+    100% { opacity: 0; transform: translate(var(--dx), var(--dy)) rotate(720deg) scale(0.6); }
+  }
+
 </style>
 </head>
 <body>
@@ -476,6 +564,9 @@
     </div>
 
     <div class="scoreboard-strip">
+      <div class="turn-badge-strip" id="turnBadgeStrip" title="Nhấn để đổi lượt đội A / B">
+        ⚔️ Lượt: <span id="currentTurnLabel">🔵 Đội A</span>
+      </div>
       <div class="team-box" id="btnTeamA" title="Click +10 Team A">
         <span class="lbl">🔵 A</span>
         <span class="pts" id="scoreTeamA">0</span>
@@ -526,6 +617,10 @@
             <div class="menu-section">
               <div class="menu-section-title">3. Chức Năng Lớp Học (Tools)</div>
               <div class="menu-list">
+                <button class="menu-item-btn" id="btnBattleMode">⚔️ Đấu đôi 2 Đội: OFF</button>
+                <button class="menu-item-btn active-toggle" id="btnAutoScore" style="display:none;">⚡ Tự cộng điểm (+10): ON</button>
+                <button class="menu-item-btn active-toggle" id="btnAutoNext" style="display:none;">⏭️ Tự chuyển câu mới: ON</button>
+                <button class="menu-item-btn" id="btnSwitchTurn" style="display:none;">🔄 Đổi lượt Đội A / B</button>
                 <button class="menu-item-btn" id="btnShuffle">🔀 Shuffle Questions: OFF</button>
                 <button class="menu-item-btn" id="btnShowKey">👁️ Show Key &amp; Script: OFF</button>
                 <button class="menu-item-btn" id="btnLoadAudio">🎵 Load External MP3 / M4A</button>
@@ -555,6 +650,7 @@
     <button class="btn-nav primary" id="btnNext">Next Question →</button>
   </div>
 </div>
+<div class="fx-toast" id="fxToast">🎉 Chính xác! +10 điểm!</div>
 
 <script>
 // ============================================================================
@@ -2484,7 +2580,234 @@ document.getElementById('btnResetScores').addEventListener('click', () => {
   renderAll();
 });
 
+
+// ============================================================================
+// 6. CELEBRATION FX, SOUND CHIME, CONFETTI, TEAM BATTLE MODE & FULLSCREEN
+// ============================================================================
+state.battleMode = false;
+state.currentTurn = 'A';
+state.autoScore = true;
+state.autoNext = true;
+let autoNextTimer = null;
+
+function playSuccessChime() {
+  try {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) return;
+    const ctx = new AudioCtx();
+    const notes = [523.25, 659.25, 783.99, 1046.50];
+    notes.forEach((freq, idx) => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(freq, ctx.currentTime + idx * 0.08);
+      gain.gain.setValueAtTime(0.18, ctx.currentTime + idx * 0.08);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + idx * 0.08 + 0.35);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(ctx.currentTime + idx * 0.08);
+      osc.stop(ctx.currentTime + idx * 0.08 + 0.36);
+    });
+  } catch (e) {}
+}
+
+function triggerConfettiBurst() {
+  const colors = ['#10b981', '#f59e0b', '#3b82f6', '#ec4899', '#8b5cf6', '#ef4444'];
+  const cx = window.innerWidth / 2;
+  const cy = window.innerHeight / 2;
+  for (let i = 0; i < 38; i++) {
+    const el = document.createElement('div');
+    el.className = 'confetti-piece';
+    el.style.left = cx + 'px';
+    el.style.top = cy + 'px';
+    el.style.backgroundColor = colors[i % colors.length];
+    const angle = (Math.PI * 2 * i) / 38 + (Math.random() - 0.5) * 0.3;
+    const dist = 120 + Math.random() * 260;
+    el.style.setProperty('--dx', Math.cos(angle) * dist + 'px');
+    el.style.setProperty('--dy', (Math.sin(angle) * dist + 90) + 'px');
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 1400);
+  }
+}
+
+function showFxToast(msg) {
+  const toast = document.getElementById('fxToast');
+  if (!toast) return;
+  toast.textContent = msg;
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 1700);
+}
+
+function updateTurnUI() {
+  const strip = document.getElementById('turnBadgeStrip');
+  const lbl = document.getElementById('currentTurnLabel');
+  const boxA = document.getElementById('btnTeamA');
+  const boxB = document.getElementById('btnTeamB');
+  if (!strip || !lbl || !boxA || !boxB) return;
+
+  boxA.classList.remove('active-turn-a');
+  boxB.classList.remove('active-turn-b');
+
+  if (state.battleMode) {
+    strip.classList.add('show');
+    if (state.currentTurn === 'A') {
+      lbl.textContent = '🔵 Đội A';
+      boxA.classList.add('active-turn-a');
+    } else {
+      lbl.textContent = '🟠 Đội B';
+      boxB.classList.add('active-turn-b');
+    }
+  } else {
+    strip.classList.remove('show');
+  }
+}
+
+function handleQuestionOutcome(q, isCorrect, isWriting = false) {
+  if (autoNextTimer) {
+    clearTimeout(autoNextTimer);
+    autoNextTimer = null;
+  }
+
+  if (isCorrect) {
+    playSuccessChime();
+    triggerConfettiBurst();
+
+    if (isWriting) {
+      const inp = document.getElementById('writeWordInput') || document.getElementById('writeQaInput');
+      const dz = document.getElementById('dropzone');
+      if (inp) inp.classList.add('fx-writing-ok');
+      if (dz) dz.classList.add('fx-writing-ok');
+    }
+
+    if (state.battleMode && state.autoScore) {
+      if (state.currentTurn === 'A') {
+        state.teamA += 10;
+        showFxToast('🎉 Chính xác! +10 điểm cho 🔵 Đội A!');
+      } else {
+        state.teamB += 10;
+        showFxToast('🎉 Chính xác! +10 điểm cho 🟠 Đội B!');
+      }
+      updateScoreHeader();
+    } else {
+      showFxToast(isWriting ? '✨ Viết chính xác tuyệt vời!' : '🎉 Chính xác!');
+    }
+  } else if (state.battleMode) {
+    showFxToast(`❌ Chưa đúng! Chuyển lượt sang ${state.currentTurn === 'A' ? '🟠 Đội B' : '🔵 Đội A'}`);
+  }
+
+  if (state.battleMode) {
+    state.currentTurn = state.currentTurn === 'A' ? 'B' : 'A';
+    updateTurnUI();
+
+    if (state.autoNext && state.currentIndex < state.filteredList.length - 1) {
+      autoNextTimer = setTimeout(() => {
+        stopSpeech();
+        state.currentIndex++;
+        state.reorderPlaced = [];
+        renderAll();
+      }, isCorrect ? 1850 : 2100);
+    }
+  }
+}
+
+// Enhance attachStageListeners to trigger FX on answer / writing / speaking actions
+const _origAttachStageListeners = attachStageListeners;
+attachStageListeners = function(q) {
+  _origAttachStageListeners(q);
+
+  document.querySelectorAll('[data-opt-idx]').forEach(card => {
+    card.addEventListener('click', () => {
+      const idx = Number(card.getAttribute('data-opt-idx'));
+      const isOk = idx === q.answer;
+      if (isOk) {
+        const chosen = document.querySelector(`[data-opt-idx="${idx}"]`);
+        if (chosen) chosen.classList.add('fx-correct-pop');
+      }
+      handleQuestionOutcome(q, isOk, false);
+    });
+  });
+
+  if (q.type === 'write_word') {
+    const inp = document.getElementById('writeWordInput');
+    const fireWriteWord = () => {
+      const isOk = q.accepted.includes(normalizeStr(inp.value));
+      handleQuestionOutcome(q, isOk, true);
+    };
+    const btn = document.getElementById('btnCheckWrite');
+    if (btn) btn.addEventListener('click', fireWriteWord);
+    if (inp) inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') fireWriteWord(); });
+  }
+
+  if (q.type === 'reorder') {
+    const btn = document.getElementById('btnCheckReorder');
+    if (btn) {
+      btn.addEventListener('click', () => {
+        const saved = state.results[q.id];
+        if (saved) handleQuestionOutcome(q, !!saved.correct, true);
+      });
+    }
+  }
+
+  if (q.type === 'write_qa') {
+    const inp = document.getElementById('writeQaInput');
+    const fireWriteQa = () => {
+      const isOk = q.accepted.includes(normalizeStr(inp.value));
+      handleQuestionOutcome(q, isOk, true);
+    };
+    const btn = document.getElementById('btnCheckQa');
+    if (btn) btn.addEventListener('click', fireWriteQa);
+    if (inp) inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') fireWriteQa(); });
+  }
+
+  if (q.type === 'speaking') {
+    const btn = document.getElementById('btnSpeakPass');
+    if (btn) btn.addEventListener('click', () => handleQuestionOutcome(q, true, false));
+  }
+};
+
+// Battle mode & Fullscreen menu buttons
+const btnBattleMode = document.getElementById('btnBattleMode');
+const btnAutoScore = document.getElementById('btnAutoScore');
+const btnAutoNext = document.getElementById('btnAutoNext');
+const btnSwitchTurn = document.getElementById('btnSwitchTurn');
+const turnBadgeStrip = document.getElementById('turnBadgeStrip');
+
+if (btnBattleMode) {
+  btnBattleMode.addEventListener('click', () => {
+    state.battleMode = !state.battleMode;
+    btnBattleMode.classList.toggle('active-toggle', state.battleMode);
+    btnBattleMode.textContent = `⚔️ Đấu đôi 2 Đội: ${state.battleMode ? 'ON' : 'OFF'}`;
+    if (btnAutoScore) btnAutoScore.style.display = state.battleMode ? 'flex' : 'none';
+    if (btnAutoNext) btnAutoNext.style.display = state.battleMode ? 'flex' : 'none';
+    if (btnSwitchTurn) btnSwitchTurn.style.display = state.battleMode ? 'flex' : 'none';
+    updateTurnUI();
+    if (state.battleMode) showFxToast('⚔️ Đã bật chế độ Đấu đôi! Lượt: 🔵 Đội A');
+  });
+}
+if (btnAutoScore) {
+  btnAutoScore.addEventListener('click', () => {
+    state.autoScore = !state.autoScore;
+    btnAutoScore.classList.toggle('active-toggle', state.autoScore);
+    btnAutoScore.textContent = `⚡ Tự cộng điểm (+10): ${state.autoScore ? 'ON' : 'OFF'}`;
+  });
+}
+if (btnAutoNext) {
+  btnAutoNext.addEventListener('click', () => {
+    state.autoNext = !state.autoNext;
+    btnAutoNext.classList.toggle('active-toggle', state.autoNext);
+    btnAutoNext.textContent = `⏭️ Tự chuyển câu mới: ${state.autoNext ? 'ON' : 'OFF'}`;
+  });
+}
+function toggleTeamTurn() {
+  state.currentTurn = state.currentTurn === 'A' ? 'B' : 'A';
+  updateTurnUI();
+}
+if (btnSwitchTurn) btnSwitchTurn.addEventListener('click', toggleTeamTurn);
+if (turnBadgeStrip) turnBadgeStrip.addEventListener('click', toggleTeamTurn);
+
+
 // Initial render
+updateTurnUI();
 renderAll();
 </script>
 </body>
