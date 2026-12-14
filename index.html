@@ -1,247 +1,542 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>First Semester Global Success 5 - Mega Marathon Hub</title>
-<style>
-  :root {
-    --bg: #f0f4f8;
-    --card: #ffffff;
-    --primary: #1d4ed8;
-    --primary-dark: #1e3a8a;
-    --accent: #f59e0b;
-    --success: #059669;
-    --text: #0f172a;
-    --muted: #475569;
-    --border: #cbd5e1;
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
-  body {
-    background: var(--bg);
-    color: var(--text);
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 20px;
-  }
-  .hub-container {
-    width: 100%;
-    max-width: 1120px;
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 18px;
-    box-shadow: 0 14px 36px rgba(15, 23, 42, 0.1);
-    overflow: hidden;
-  }
-  .hub-header {
-    background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 60%, #0284c7 100%);
-    color: #ffffff;
-    padding: 24px 28px;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 14px;
-  }
-  .hub-brand {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-  }
-  .hub-badge {
-    width: 52px;
-    height: 52px;
-    border-radius: 14px;
-    background: var(--accent);
-    color: #0f172a;
-    font-weight: 900;
-    font-size: 26px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
-  }
-  .hub-header h1 {
-    font-size: 24px;
-    font-weight: 800;
-    line-height: 1.25;
-  }
-  .hub-header p {
-    font-size: 14px;
-    color: #dbeafe;
-    margin-top: 3px;
-  }
-  .hub-pill {
-    background: rgba(255, 255, 255, 0.16);
-    border: 1px solid rgba(255, 255, 255, 0.35);
-    border-radius: 999px;
-    padding: 7px 14px;
-    font-size: 13px;
-    font-weight: 700;
-    color: #fef08a;
-  }
-  .hub-body {
-    padding: 26px 28px;
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-  }
-  .cards-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 20px;
-  }
-  @media (max-width: 900px) {
-    .cards-grid { grid-template-columns: 1fr; }
-  }
-  .version-card {
-    background: #f8fafc;
-    border: 2px solid var(--border);
-    border-radius: 16px;
-    padding: 20px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 16px;
-    transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
-  }
-  .version-card:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 12px 24px rgba(15, 23, 42, 0.1);
-    border-color: var(--primary);
-  }
-  .version-card.featured {
-    background: #eff6ff;
-    border-color: #2563eb;
-  }
-  .card-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-  }
-  .ver-tag {
-    font-size: 12px;
-    font-weight: 800;
-    text-transform: uppercase;
-    padding: 4px 10px;
-    border-radius: 8px;
-    background: #dbeafe;
-    color: #1e3a8a;
-  }
-  .version-card.featured .ver-tag {
-    background: #f59e0b;
-    color: #0f172a;
-  }
-  .ver-file {
-    font-size: 12px;
-    color: var(--muted);
-    font-weight: 600;
-    word-break: break-all;
-  }
-  .version-card h2 {
-    font-size: 20px;
-    font-weight: 800;
-    color: var(--text);
-  }
-  .version-card p {
-    font-size: 14px;
-    color: var(--muted);
-    line-height: 1.5;
-  }
-  .btn-open {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    width: 100%;
-    padding: 12px 16px;
-    border-radius: 12px;
-    background: var(--primary);
-    color: #ffffff;
-    font-size: 15px;
-    font-weight: 800;
-    text-decoration: none;
-    transition: background 0.15s ease;
-  }
-  .btn-open:hover {
-    background: var(--primary-dark);
-  }
-  .version-card.featured .btn-open {
-    background: var(--success);
-  }
-  .version-card.featured .btn-open:hover {
-    background: #047857;
-  }
-  .hub-note {
-    background: #fffbeb;
-    border: 1.5px solid #fcd34d;
-    border-radius: 12px;
-    padding: 14px 18px;
-    font-size: 13.5px;
-    color: #78350f;
-    line-height: 1.5;
-  }
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Global Success Online - Tiếng Anh Tiểu Học</title>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #00a8ff;
+            --accent: #00a8ff;
+            --success: #4cd137;
+            --danger: #e84118;
+            --dark: #2f3640;
+            --bg: #f5f6fa;
+            --white: #ffffff;
+            --transition: all 0.3s cubic-bezier(.25,.8,.25,1);
+        }
+
+        body.spring { --primary: #44bd32; --accent: #2ecc71; --bg: #f1f8e9; }
+        body.summer { --primary: #fbc531; --accent: #e67e22; --bg: #fffde7; }
+        body.autumn { --primary: #e67e22; --accent: #d35400; --bg: #fff3e0; }
+        body.winter { --primary: #0097e6; --accent: #2980b9; --bg: #f0f2f5; }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background-color: var(--bg);
+            color: var(--dark);
+            transition: background-color 0.8s ease;
+            overflow-x: hidden;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            padding: 40px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        .logo h1 { font-size: 2.5rem; margin-bottom: 8px; }
+        .logo p { font-size: 1.2rem; opacity: 0.9; }
+
+        #calendar-widget {
+            width: 12.5%; min-width: 150px;
+            background: var(--white);
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+            text-align: center;
+            border: 4px solid var(--white);
+        }
+
+        .cal-header { background: var(--danger); color: white; padding: 10px; font-weight: 700; }
+        .cal-date { font-size: 3rem; font-weight: 800; color: var(--dark); }
+        .cal-year { font-size: 1rem; color: #999; }
+
+        nav {
+            background: var(--white);
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+
+        .nav-links {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .nav-links li a {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 1.3rem;
+            padding: 12px 30px;
+            border: 2px solid var(--primary);
+            border-radius: 50px;
+            transition: var(--transition);
+        }
+
+        .nav-links li a:hover, .nav-links li a.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        main { max-width: 1400px; margin: 50px auto; padding: 0 30px; }
+
+        .unit-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+            gap: 35px;
+        }
+
+        .unit-card {
+            background: var(--white);
+            border-radius: 30px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.04);
+            border-bottom: 8px solid var(--primary);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .unit-card:hover { transform: translateY(-12px); box-shadow: 0 20px 40px rgba(0,0,0,0.08); }
+
+        .unit-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+
+        .unit-card.semester-card {
+            border-bottom: 8px solid #f59e0b;
+            background: linear-gradient(180deg, #ffffff 0%, #fffbeb 100%);
+        }
+
+        .topic-btn {
+            display: flex;
+            align-items: center;
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 15px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            border: 1.5px solid transparent;
+            transition: var(--transition);
+        }
+
+        .topic-btn:hover { background: white; border-color: var(--primary); color: var(--primary); }
+
+        .card-btn {
+            padding: 12px;
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-family: 'Quicksand', sans-serif;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .card-btn:hover { opacity: 0.9; transform: translateY(-2px); }
+
+        /* Modal chọn 3 bản Marathon */
+        #marathon-selector-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.72);
+            z-index: 9500;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        #marathon-selector-modal.open {
+            display: flex;
+        }
+
+        .selector-box {
+            background: #ffffff;
+            width: 100%;
+            max-width: 820px;
+            border-radius: 28px;
+            padding: 32px;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.3);
+            border: 4px solid #f59e0b;
+            animation: popIn 0.25s ease;
+        }
+
+        @keyframes popIn {
+            from { transform: scale(0.94); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .selector-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 22px;
+            padding-bottom: 14px;
+            border-bottom: 2px solid #f1f5f9;
+        }
+
+        .selector-header h2 {
+            font-size: 1.75rem;
+            color: #0f172a;
+        }
+
+        .selector-close {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: none;
+            background: #fee2e2;
+            color: #dc2626;
+            font-size: 24px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .selector-close:hover {
+            background: #dc2626;
+            color: #fff;
+        }
+
+        .marathon-list {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .marathon-item {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 20px 24px;
+            border-radius: 20px;
+            background: #f8fafc;
+            border: 2.5px solid #e2e8f0;
+            transition: var(--transition);
+        }
+
+        .marathon-item:hover {
+            border-color: var(--primary);
+            background: #f0f9ff;
+            transform: translateY(-2px);
+        }
+
+        .marathon-item.v3-item {
+            background: #fffbeb;
+            border-color: #f59e0b;
+        }
+
+        .marathon-item h4 {
+            font-size: 1.3rem;
+            color: #0f172a;
+            margin-bottom: 4px;
+        }
+
+        .marathon-item p {
+            font-size: 1rem;
+            color: #475569;
+        }
+
+        .marathon-launch-btn {
+            padding: 12px 22px;
+            border-radius: 14px;
+            border: none;
+            background: var(--primary);
+            color: #fff;
+            font-family: 'Quicksand', sans-serif;
+            font-size: 1.05rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .marathon-item.v3-item .marathon-launch-btn {
+            background: #f59e0b;
+            color: #0f172a;
+        }
+
+        #exercise-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100vw; height: 100vh;
+            background: #000;
+            z-index: 9999;
+        }
+
+        .modal-container {
+            position: relative;
+            width: 100%; height: 100%;
+            margin: 0;
+            background: #fff;
+            border-radius: 0;
+            overflow: hidden;
+        }
+
+        .overlay-controls {
+            position: fixed;
+            top: 10px;
+            right: 56px;
+            display: flex;
+            gap: 8px;
+            z-index: 10000;
+        }
+
+        .ctrl-btn {
+            height: 36px;
+            padding: 0 12px;
+            border-radius: 10px;
+            border: none;
+            background: rgba(47, 54, 64, 0.85);
+            color: #fff;
+            font-family: 'Quicksand', sans-serif;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .ctrl-btn:hover {
+            background: var(--primary);
+        }
+
+        .close-btn {
+            width: 36px;
+            padding: 0;
+            font-size: 22px;
+            line-height: 1;
+            background: rgba(232, 65, 24, 0.9);
+        }
+
+        .close-btn:hover {
+            background: #c23616;
+        }
+
+        iframe { width: 100%; height: 100%; border: none; }
+    </style>
 </head>
-<body>
-  <div class="hub-container">
-    <div class="hub-header">
-      <div class="hub-brand">
-        <div class="hub-badge">5</div>
-        <div>
-          <h1>Global Success 5 • Mega Marathon Hub</h1>
-          <p>Chọn phiên bản bài ôn tập học kỳ 1 (93 câu hỏi • Đề 1, 2, 3 • 4 kỹ năng)</p>
+<body id="main-body">
+
+    <header>
+        <div class="logo">
+            <h1>Global Success Online</h1>
+            <p>Học tập thông minh - Kết nối thành công</p>
         </div>
-      </div>
-      <div class="hub-pill">📁 quet_nhanh_trac_nghiem</div>
+        <div id="calendar-widget">
+            <div class="cal-header" id="cal-month">THÁNG ...</div>
+            <div class="cal-body">
+                <span class="cal-date" id="cal-day">00</span>
+                <span class="cal-year" id="cal-year">2026</span>
+            </div>
+        </div>
+    </header>
+
+    <nav>
+        <ul class="nav-links">
+            <li><a href="javascript:void(0)" onclick="loadGrade(1, this)">Lớp 1</a></li>
+            <li><a href="javascript:void(0)" onclick="loadGrade(2, this)">Lớp 2</a></li>
+            <li><a href="javascript:void(0)" onclick="loadGrade(3, this)">Lớp 3</a></li>
+            <li><a href="javascript:void(0)" onclick="loadGrade(4, this)">Lớp 4</a></li>
+            <li><a href="javascript:void(0)" onclick="loadGrade(5, this)">Lớp 5</a></li>
+        </ul>
+    </nav>
+
+    <main id="app-content">
+        <div style="text-align: center; padding: 100px 0;">
+            <div style="font-size: 80px;">🎒</div>
+            <h2 style="font-size: 2.5rem; margin-top: 20px;">Chào mừng bạn đến với thư viện bài tập!</h2>
+            <p style="font-size: 1.3rem; color: #777;">Hãy chọn khối lớp phía trên để bắt đầu bài học.</p>
+        </div>
+    </main>
+
+    <!-- POPUP CHỌN 3 BẢN MARATHON KHI NHẤN "ÔN TẬP" Ở FIRST SEMESTER REVIEW -->
+    <div id="marathon-selector-modal" onclick="closeMarathonSelector(event)">
+        <div class="selector-box" onclick="event.stopPropagation()">
+            <div class="selector-header">
+                <h2>🏆 First Semester Review — Chọn Đề Ôn Tập</h2>
+                <button class="selector-close" onclick="closeMarathonSelector()" title="Đóng">×</button>
+            </div>
+            <div class="marathon-list" id="marathon-list-container"></div>
+        </div>
     </div>
 
-    <div class="hub-body">
-      <div class="cards-grid">
-        <div class="version-card">
-          <div>
-            <div class="card-top">
-              <span class="ver-tag">Bản Chuẩn</span>
-              <span class="ver-file">First_Semester_Global_Success_5_Mega_Marathon.html</span>
-            </div>
-            <h2 style="margin-top:12px;">Bản Gốc (Chuẩn)</h2>
-            <p style="margin-top:6px;">Bản marathon đầy đủ 4 kỹ năng (Listening, Reading, Writing, Speaking) qua 3 đề thi với bảng điểm 2 đội và điều khiển phím tắt.</p>
-          </div>
-          <a class="btn-open" href="First_Semester_Global_Success_5_Mega_Marathon.html">▶ Mở Bản Chuẩn</a>
+    <div id="exercise-overlay">
+        <div class="overlay-controls">
+            <button class="ctrl-btn" id="fs-btn" onclick="toggleFullscreen()">⛶ Toàn màn hình</button>
+            <button class="ctrl-btn close-btn" onclick="closeExercise()" title="Đóng">×</button>
         </div>
-
-        <div class="version-card">
-          <div>
-            <div class="card-top">
-              <span class="ver-tag">Bản v2</span>
-              <span class="ver-file">First_Semester_Global_Success_5_Mega_Marathon_v2.html</span>
-            </div>
-            <h2 style="margin-top:12px;">Bản v2</h2>
-            <p style="margin-top:6px;">Phiên bản tinh gọn giao diện tiêu đề và tối ưu hiển thị khung hình cho bài luyện tập trên lớp.</p>
-          </div>
-          <a class="btn-open" href="First_Semester_Global_Success_5_Mega_Marathon_v2.html">▶ Mở Bản v2</a>
+        <div class="modal-container">
+            <iframe id="exercise-frame" src="" allowfullscreen></iframe>
         </div>
-
-        <div class="version-card featured">
-          <div>
-            <div class="card-top">
-              <span class="ver-tag">Bản v3 • Mới nhất</span>
-              <span class="ver-file">First_Semester_Global_Success_5_Mega_Marathon-v3.html</span>
-            </div>
-            <h2 style="margin-top:12px;">Bản v3 (Ảnh Từ Câu 21 Lớn Rõ)</h2>
-            <p style="margin-top:6px;">Cập nhật kích thước khung hình từ câu 21 trở đi lớn và rõ nét hơn trên màn hình laptop &amp; TV lớp học, giữ nguyên tích hợp ảnh.</p>
-          </div>
-          <a class="btn-open" href="First_Semester_Global_Success_5_Mega_Marathon-v3.html">▶ Mở Bản v3</a>
-        </div>
-      </div>
-
-      <div class="hub-note">
-        <strong>Lưu ý đường dẫn trong thư mục:</strong> File <code>index.html</code> dùng đường dẫn tương đối cùng cấp thư mục <code>quet_nhanh_trac_nghiem</code> (với tên file v3 là <code>First_Semester_Global_Success_5_Mega_Marathon-v3.html</code> như trong ảnh). Nếu file v2 trên máy của bạn đặt tên có dấu gạch ngang <code>First_Semester_Global_Success_5_Mega_Marathon-v2.html</code>, bạn chỉ cần sửa chữ <code>_v2.html</code> thành <code>-v2.html</code> trong <code>index.html</code>.
-      </div>
     </div>
-  </div>
+
+    <script>
+        const GRADE_5_MARATHON_VERSIONS = [
+            {
+                title: "🔥 Global Success 5 - Mega Marathon (Bản 1)",
+                desc: "93 câu hỏi 4 kỹ năng (Listening, Reading, Writing, Speaking) + Random Test 30 câu.",
+                url: "First_Semester_Global_Success_5_Mega_Marathon.html",
+                isV3: false
+            },
+            {
+                title: "⚡ Global Success 5 - Mega Marathon (Bản 2)",
+                desc: "93 câu hỏi soạn mới hoàn toàn 4 kỹ năng (Listening, Reading, Writing, Speaking) + Random Test 30 câu.",
+                url: "First_Semester_Global_Success_5_Mega_Marathon_v2.html",
+                isV3: false
+            },
+            {
+                title: "🚀 Global Success 5 - Mega Marathon (Bản 3 - V3 Nâng cấp)",
+                desc: "93 câu hỏi 4 kỹ năng tích hợp hình ảnh PNG sắc nét (thư mục images) + Chế độ Đấu đôi 2 Đội + Random Test 30 câu.",
+                url: "First_Semester_Global_Success_5_Mega_Marathon-v3.html",
+                isV3: true
+            }
+        ];
+
+        function initApp() {
+            const now = new Date();
+            const months = ["THÁNG 1","THÁNG 2","THÁNG 3","THÁNG 4","THÁNG 5","THÁNG 6","THÁNG 7","THÁNG 8","THÁNG 9","THÁNG 10","THÁNG 11","THÁNG 12"];
+            document.getElementById('cal-month').innerText = months[now.getMonth()];
+            document.getElementById('cal-day').innerText = now.getDate();
+            document.getElementById('cal-year').innerText = now.getFullYear();
+
+            const month = now.getMonth() + 1;
+            const body = document.getElementById('main-body');
+            if (month >= 2 && month <= 4) body.className = 'spring';
+            else if (month >= 5 && month <= 7) body.className = 'summer';
+            else if (month >= 8 && month <= 10) body.className = 'autumn';
+            else body.className = 'winter';
+        }
+
+        function loadGrade(grade, btn) {
+            document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+            btn.classList.add('active');
+
+            const app = document.getElementById('app-content');
+            let html = `<h2 style="text-align:center; margin-bottom:40px; font-size:2.5rem;">Chương trình Lớp ${grade}</h2>`;
+            html += `<div class="unit-grid">`;
+
+            for (let i = 1; i <= 10; i++) {
+                const path = `exercises/lop${grade}/u${i}`;
+                html += `
+                    <div class="unit-card">
+                        <div>
+                            <h3>Unit ${i}</h3>
+                            <div class="topic-list">
+                                <div class="topic-btn" onclick="openExercise('${path}-vocab.html')">📖 Từ vựng</div>
+                                <div class="topic-btn" onclick="openExercise('${path}-grammar.html')">💡 Ngữ pháp</div>
+                                <div class="topic-btn" onclick="openExercise('${path}-lesson.html')">📝 Bài học</div>
+                            </div>
+                        </div>
+                        <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:15px;">
+                            <button class="card-btn" onclick="openExercise('${path}-review.html')" style="background:#4cd137;">Ôn tập</button>
+                            <button class="card-btn" onclick="openExercise('${path}-hard.html')" style="background:#2f3640;">Thử thách</button>
+                        </div>
+                    </div>`;
+            }
+
+            // Card First Semester Review nằm tiếp theo ngay sau Unit 10
+            const semPath = `exercises/lop${grade}/first-semester`;
+            const reviewAction = (grade === 5)
+                ? `openMarathonSelector()`
+                : `openExercise('${semPath}-review.html')`;
+
+            html += `
+                <div class="unit-card semester-card">
+                    <div>
+                        <h3>🏆 First Semester Review</h3>
+                        <div class="topic-list">
+                            <div class="topic-btn" onclick="openExercise('${semPath}-vocab.html')">📖 Từ vựng Học kỳ 1</div>
+                            <div class="topic-btn" onclick="openExercise('${semPath}-grammar.html')">💡 Ngữ pháp Học kỳ 1</div>
+                            <div class="topic-btn" onclick="openExercise('${semPath}-lesson.html')">📝 Tổng hợp kiến thức</div>
+                        </div>
+                    </div>
+                    <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:15px;">
+                        <button class="card-btn" onclick="${reviewAction}" style="background:#f59e0b; color:#0f172a;">Ôn tập</button>
+                        <button class="card-btn" onclick="openExercise('${semPath}-hard.html')" style="background:#2f3640;">Thử thách</button>
+                    </div>
+                </div>
+            `;
+
+            html += `</div>`;
+            app.innerHTML = html;
+        }
+
+        function openMarathonSelector() {
+            const container = document.getElementById('marathon-list-container');
+            container.innerHTML = GRADE_5_MARATHON_VERSIONS.map(item => `
+                <div class="marathon-item ${item.isV3 ? 'v3-item' : ''}">
+                    <div style="flex:1; min-width:260px;">
+                        <h4>${item.title}</h4>
+                        <p>${item.desc}</p>
+                    </div>
+                    <button class="marathon-launch-btn" onclick="launchMarathon('${item.url}')">▶ Bắt đầu</button>
+                </div>
+            `).join('');
+            document.getElementById('marathon-selector-modal').classList.add('open');
+        }
+
+        function closeMarathonSelector() {
+            document.getElementById('marathon-selector-modal').classList.remove('open');
+        }
+
+        function launchMarathon(url) {
+            closeMarathonSelector();
+            openExercise(url);
+        }
+
+        function openExercise(url) {
+            const overlay = document.getElementById('exercise-overlay');
+            document.getElementById('exercise-frame').src = url;
+            overlay.style.display = 'block';
+            if (overlay.requestFullscreen) {
+                overlay.requestFullscreen().catch(() => {});
+            }
+        }
+
+        function toggleFullscreen() {
+            const overlay = document.getElementById('exercise-overlay');
+            if (!document.fullscreenElement && overlay.requestFullscreen) {
+                overlay.requestFullscreen().catch(() => {});
+            } else if (document.fullscreenElement && document.exitFullscreen) {
+                document.exitFullscreen().catch(() => {});
+            }
+        }
+
+        function closeExercise() {
+            if (document.fullscreenElement && document.exitFullscreen) {
+                document.exitFullscreen().catch(() => {});
+            }
+            document.getElementById('exercise-overlay').style.display = 'none';
+            document.getElementById('exercise-frame').src = '';
+        }
+
+        document.addEventListener('fullscreenchange', () => {
+            const fsBtn = document.getElementById('fs-btn');
+            if (fsBtn) {
+                fsBtn.textContent = document.fullscreenElement ? '🗗 Thoát toàn màn hình' : '⛶ Toàn màn hình';
+            }
+        });
+
+        initApp();
+    </script>
 </body>
 </html>
