@@ -921,6 +921,174 @@
     .btn-nav { font-size: 19px !important; padding: 9px 18px !important; }
     .q-dot { width: 31px !important; height: 31px !important; font-size: 14px !important; }
   }
+
+  /* =====================================================================
+     V3 REAL PNG IMAGE ENGINE + LIGHTBOX ZOOM + HYBRID FALLBACK
+     ===================================================================== */
+  .opt-img-wrap {
+    width: 100%;
+    height: 195px;
+    background: #ffffff;
+    border-radius: 12px;
+    border: 1.5px solid #cbd5e1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
+    padding: 4px;
+  }
+  .opt-img-wrap img.real-png {
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    border-radius: 8px;
+  }
+  .opt-img-wrap .svg-fallback {
+    width: 100%;
+    height: 100%;
+    display: none;
+  }
+  .opt-img-wrap.use-fallback img.real-png {
+    display: none !important;
+  }
+  .opt-img-wrap.use-fallback .svg-fallback {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+  }
+  .opt-img-wrap.use-fallback .svg-fallback svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  .speaking-img-box {
+    width: 100%;
+    height: 100%;
+    min-height: 270px;
+    background: #ffffff;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
+    cursor: zoom-in;
+  }
+  .speaking-img-box img.real-png {
+    max-width: 100%;
+    max-height: 330px;
+    object-fit: contain;
+    border-radius: 10px;
+  }
+  .speaking-img-box .svg-fallback {
+    width: 100%;
+    height: 100%;
+    display: none;
+  }
+  .speaking-img-box.use-fallback {
+    cursor: default;
+  }
+  .speaking-img-box.use-fallback img.real-png {
+    display: none !important;
+  }
+  .speaking-img-box.use-fallback .svg-fallback {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+  }
+  .speaking-img-box.use-fallback .svg-fallback svg {
+    width: 100%;
+    height: 310px;
+  }
+
+  .zoom-badge {
+    position: absolute;
+    bottom: 8px;
+    right: 8px;
+    background: rgba(15, 23, 42, 0.75);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 800;
+    padding: 4px 9px;
+    border-radius: 8px;
+    pointer-events: none;
+  }
+  .use-fallback .zoom-badge {
+    display: none !important;
+  }
+
+  /* Lightbox modal for zooming images on 43" TV */
+  .img-lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.88);
+    z-index: 10000;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    cursor: zoom-out;
+  }
+  .img-lightbox.open {
+    display: flex;
+  }
+  .img-lightbox img {
+    max-width: 92vw;
+    max-height: 88vh;
+    background: #fff;
+    padding: 12px;
+    border-radius: 16px;
+    box-shadow: 0 25px 60px rgba(0,0,0,0.5);
+    object-fit: contain;
+  }
+  .img-lightbox-caption {
+    position: fixed;
+    bottom: 18px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #1e293b;
+    color: #fef08a;
+    padding: 8px 18px;
+    border-radius: 999px;
+    font-size: 18px;
+    font-weight: 800;
+    border: 2px solid #f59e0b;
+  }
+
+  .folder-input-box {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    background: #f1f5f9;
+    padding: 8px 10px;
+    border-radius: 10px;
+    border: 1.5px solid #cbd5e1;
+  }
+  .folder-input-box label {
+    font-size: 13px;
+    font-weight: 800;
+    color: #334155;
+  }
+  .folder-input-box input {
+    width: 100%;
+    padding: 6px 10px;
+    border-radius: 8px;
+    border: 1.5px solid #94a3b8;
+    font-size: 14px;
+    font-weight: 700;
+    color: #0f172a;
+  }
+
+  @media (max-height: 900px) {
+    .opt-img-wrap { height: 175px !important; }
+    .speaking-img-box { min-height: 245px !important; }
+    .speaking-img-box img.real-png { max-height: 245px !important; }
+  }
+
+
 </style>
 
 
@@ -1017,6 +1185,12 @@
     <div class="dots-grid" id="dotsContainer"></div>
     <button class="btn-nav primary" id="btnNext">Next Question →</button>
   </div>
+</div>
+
+<!-- LIGHTBOX MODAL FOR ZOOMING IMAGES ON 43" CLASSROOM TV -->
+<div class="img-lightbox" id="imgLightbox">
+  <img id="imgLightboxTarget" src="" alt="Zoomed visual" />
+  <div class="img-lightbox-caption" id="imgLightboxCaption">Nhấn vào bất kỳ đâu để đóng</div>
 </div>
 
 <script>
@@ -2275,6 +2449,113 @@ const QUESTIONS = [
 // ============================================================================
 // 3. STATE MANAGEMENT & AUDIO ENGINE (100% QUOTE-SAFE EVENT LISTENERS)
 // ============================================================================
+
+// ============================================================================
+// V3 REAL PNG IMAGE MAPPING (`Global_Success_5_HK1_3_De_Hinh_Don`)
+// ============================================================================
+const REAL_IMAGE_MAP = {
+  // Test 1 Listening Part 1 (A / B / C options)
+  1:  { options: ['de1_L1_1A.png', 'de1_L1_1B.png', 'de1_L1_1C.png'] },
+  2:  { options: ['de1_L1_2A.png', 'de1_L1_2B.png', 'de1_L1_2C.png'] },
+  3:  { options: ['de1_L1_3A.png', 'de1_L1_3B.png', 'de1_L1_3C.png'] },
+  4:  { options: ['de1_L1_4A.png', 'de1_L1_4B.png', 'de1_L1_4C.png'] },
+  5:  { options: ['de1_L1_5A.png', 'de1_L1_5B.png', 'de1_L1_5C.png'] },
+
+  // Test 2 Listening Part 1 (FIXED shifted PNG filenames in zip!)
+  11: { options: ['de2_L1_2A.png', 'de2_L1_2B.png', 'de2_L1_2C.png'] }, // Sam: Japan / USA / Australia
+  12: { options: ['de2_L1_3A.png', 'de2_L1_3B.png', 'de2_L1_3C.png'] }, // She: Big Ben / Sydney / Petronas
+  13: { options: ['de2_L1_4A.png', 'de2_L1_4B.png', 'de2_L1_4C.png'] }, // Kate: violin / headphones / TV
+  14: { options: ['de2_L1_1A.png', 'de2_L1_1B.png', 'de2_L1_1C.png'] }, // Weekend: laptop / skate / football
+  15: { options: ['de2_L1_5A.png', 'de2_L1_5B.png', 'de2_L1_5C.png'] }, // Peter: Grade 5 city / Grade 5 country / Grade 4 country
+
+  // Test 3 Listening Part 1 (FIXED swapped Q2 & Q3 PNG filenames in zip!)
+  21: { options: ['de3_L1_1A.png', 'de3_L1_1B.png', 'de3_L1_1C.png'] }, // 67 / 79 / 97 Tay Son Street
+  22: { options: ['de3_L1_3A.png', 'de3_L1_3B.png', 'de3_L1_3C.png'] }, // 53 / 35 / 63 London Street
+  23: { options: ['de3_L1_2A.png', 'de3_L1_2B.png', 'de3_L1_2C.png'] }, // Wendy Grade 3 / Grade 5 / Grade 3 city
+  24: { options: ['de3_L1_4A.png', 'de3_L1_4B.png', 'de3_L1_4C.png'] }, // Friendly / Helpful / Clever
+  25: { options: ['de3_L1_5A.png', 'de3_L1_5B.png', 'de3_L1_5C.png'] }, // Black / Dolphin / Table tennis
+
+  // Test 1 Writing Part I & III
+  58: { single: 'de1_W1_1.png' },
+  59: { single: 'de1_W1_2.png' },
+  60: { single: 'de1_W1_3.png' },
+  61: { single: 'de1_W1_4.png' },
+  62: { single: 'de1_W1_5.png' },
+  66: { single: 'de1_W3_1.png' },
+  67: { single: 'de1_W3_2.png' },
+
+  // Test 2 Writing Part I & III (FIXED exact filenames: de2_W1_4 = gardener, de2_W1_5 = writer)
+  68: { single: 'de2_W1_4.png' },
+  69: { single: 'de2_W1_5.png' },
+  73: { single: 'de2_W3_1.png' },
+  74: { single: 'de2_W3_2.png' },
+
+  // Test 3 Writing Part I (FIXED exact filenames: de3_W1_5 = football, de3_W1_4 = surf internet)
+  75: { single: 'de3_W1_5.png' },
+  76: { single: 'de3_W1_4.png' },
+
+  // Test 1 & Test 2 Speaking Visuals
+  79: { single: 'de1_S2_2_house.png' },
+  80: { single: 'de1_S2_1_school_map.png' },
+  81: { single: 'de1_S2_1_school_map.png' },
+  85: { single: 'de2_S2_1.png' },
+  86: { single: 'de2_S2_2.png' },
+  87: { single: 'de2_S2_3.png' },
+
+  // Test 3 Speaking Visuals
+  90: { single: 'de3_S2_1.png' },
+  91: { single: 'de3_S2_2.png' },
+  92: { single: 'de3_S2_3.png' }
+};
+
+function buildImagePath(filename) {
+  const folder = (state.imgFolder || 'images').trim().replace(/[\\/]+$/, '');
+  return folder ? `${folder}/${filename}` : filename;
+}
+
+function renderOptionMedia(q, optIdx, fallbackSvg) {
+  const mapEntry = REAL_IMAGE_MAP[q.id];
+  const pngFile = (state.useRealImages && mapEntry && mapEntry.options) ? mapEntry.options[optIdx] : null;
+  if (!pngFile) {
+    return `<div class="svg-wrap">${fallbackSvg}</div>`;
+  }
+  const fullSrc = buildImagePath(pngFile);
+  return `
+    <div class="opt-img-wrap" data-zoom-src="${fullSrc}" data-zoom-cap="${pngFile}">
+      <img class="real-png" src="${fullSrc}" alt="${pngFile}" onerror="this.parentElement.classList.add('use-fallback')" />
+      <div class="svg-fallback">${fallbackSvg}</div>
+      <span class="zoom-badge">🔍 Phóng to</span>
+    </div>
+  `;
+}
+
+function renderSingleMedia(q, fallbackSvg) {
+  const mapEntry = REAL_IMAGE_MAP[q.id];
+  const pngFile = (state.useRealImages && mapEntry && mapEntry.single) ? mapEntry.single : null;
+  if (!pngFile) {
+    return fallbackSvg;
+  }
+  const fullSrc = buildImagePath(pngFile);
+  return `
+    <div class="speaking-img-box" data-zoom-src="${fullSrc}" data-zoom-cap="${pngFile}">
+      <img class="real-png" src="${fullSrc}" alt="${pngFile}" onerror="this.parentElement.classList.add('use-fallback')" />
+      <div class="svg-fallback">${fallbackSvg}</div>
+      <span class="zoom-badge">🔍 Nhấn để phóng to ảnh</span>
+    </div>
+  `;
+}
+
+function openLightbox(srcUrl, caption) {
+  const lb = document.getElementById('imgLightbox');
+  const img = document.getElementById('imgLightboxTarget');
+  const cap = document.getElementById('imgLightboxCaption');
+  if (lb && img) {
+    img.src = srcUrl;
+    if (cap) cap.textContent = caption || 'Nhấn vào bất kỳ đâu để đóng';
+    lb.classList.add('open');
+  }
+}
+
 let state = {
   skillFilter: 'ALL',
   testFilter: 'ALL',
@@ -2288,6 +2569,9 @@ let state = {
   teamA: 0,
   teamB: 0,
   speechRate: 1.0
+  speechRate: 0.85,
+  useRealImages: true,
+  imgFolder: 'images',
 };
 
 function pickRandomN(arr, n) {
@@ -2500,7 +2784,7 @@ function renderStage() {
       }
       return `
         <div class="${cls}" data-opt-idx="${idx}">
-          <div class="svg-wrap">${opt.svg}</div>
+          ${renderOptionMedia(q, idx, opt.svg)}
           <div class="opt-label-row">
             <div class="opt-letter">${letters[idx]}</div>
             <div class="opt-text">${opt.label}</div>
@@ -2557,7 +2841,7 @@ function renderStage() {
     const val = saved ? saved.userChoice : '';
     bodyHtml = `
       <div class="speaking-layout">
-        <div class="speaking-visual">${q.svg}</div>
+        <div class="speaking-visual">${renderSingleMedia(q, q.svg)}</div>
         <div class="writing-area">
           <strong style="color:#1e3a8a; font-size:15px;">💡 Word Bank (Click a word or type below):</strong>
           <div class="word-bank">
@@ -2605,7 +2889,7 @@ function renderStage() {
     const val = saved ? saved.userChoice : '';
     bodyHtml = `
       <div class="speaking-layout">
-        <div class="speaking-visual">${q.svg}</div>
+        <div class="speaking-visual">${renderSingleMedia(q, q.svg)}</div>
         <div class="writing-area">
           <strong style="color:#1e3a8a; font-size:15px;">✍️ Write a complete sentence based on the picture:</strong>
           <div class="input-row">
@@ -2621,7 +2905,7 @@ function renderStage() {
   else if (q.type === 'speaking') {
     bodyHtml = `
       <div class="speaking-layout">
-        <div class="speaking-visual">${q.svg}</div>
+        <div class="speaking-visual">${renderSingleMedia(q, q.svg)}</div>
         <div class="speaking-card">
           <div>
             <span class="tag tag-part" style="display:inline-block; margin-bottom:10px;">🗣️ Speaking Practice Prompt</span>
@@ -2675,6 +2959,25 @@ function renderStage() {
 }
 
 function attachStageListeners(q) {
+
+  // Lightbox Zoom click on real PNG images (via badge or double click on card)
+  document.querySelectorAll('[data-zoom-src]').forEach(box => {
+    box.addEventListener('dblclick', (e) => {
+      if (!box.classList.contains('use-fallback')) {
+        e.stopPropagation();
+        openLightbox(box.getAttribute('data-zoom-src'), box.getAttribute('data-zoom-cap'));
+      }
+    });
+    if (box.classList.contains('speaking-img-box')) {
+      box.addEventListener('click', (e) => {
+        if (!box.classList.contains('use-fallback')) {
+          e.stopPropagation();
+          openLightbox(box.getAttribute('data-zoom-src'), box.getAttribute('data-zoom-cap'));
+        }
+      });
+    }
+  });
+
   // Audio buttons
   const btnMain = document.getElementById('btnPlayMain');
   const btnRep = document.getElementById('btnPlayRepeat');
@@ -2926,6 +3229,38 @@ document.getElementById('btnResetScores').addEventListener('click', () => {
   updateScoreHeader();
   dropdownPanel.classList.remove('open');
 });
+
+
+// V3 Image Mode Toggle & Folder Path Input + Lightbox Close
+const btnImageMode = document.getElementById('btnImageMode');
+if (btnImageMode) {
+  btnImageMode.addEventListener('click', () => {
+    state.useRealImages = !state.useRealImages;
+    btnImageMode.classList.toggle('active-toggle', state.useRealImages);
+    btnImageMode.textContent = state.useRealImages
+      ? '🖼️ Real PNG Images: ON (Auto-Fallback)'
+      : '🎨 Vector SVG Mode: ON';
+    renderStage();
+  });
+}
+
+const imgFolderInput = document.getElementById('imgFolderInput');
+if (imgFolderInput) {
+  imgFolderInput.addEventListener('input', (e) => {
+    state.imgFolder = e.target.value;
+  });
+  imgFolderInput.addEventListener('change', () => {
+    renderStage();
+  });
+}
+
+const imgLightbox = document.getElementById('imgLightbox');
+if (imgLightbox) {
+  imgLightbox.addEventListener('click', () => {
+    imgLightbox.classList.remove('open');
+  });
+}
+
 
 // Initialize
 updateFilterBadge();
