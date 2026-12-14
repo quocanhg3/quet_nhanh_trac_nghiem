@@ -308,8 +308,9 @@
             z-index: 9500;
             align-items: center;
             justify-content: center;
-            padding: 20px;
+            padding: 16px;
             backdrop-filter: blur(3px);
+            overflow-y: auto;
         }
 
         .custom-modal.open {
@@ -327,59 +328,240 @@
             animation: popIn 0.25s ease;
         }
 
+        /* Paywall / Account Modal nâng cấp với Tab Đăng nhập & Form Đăng ký mua tài khoản */
         .paywall-box {
             background: #ffffff;
             width: 100%;
-            max-width: 560px;
+            max-width: 680px;
+            max-height: 92vh;
+            overflow-y: auto;
             border-radius: 28px;
-            padding: 34px 30px;
+            padding: 28px 30px;
             box-shadow: 0 25px 60px rgba(0, 0, 0, 0.38);
             border: 4px solid #ef4444;
             text-align: center;
             animation: popIn 0.25s ease;
+            position: relative;
+        }
+
+        .paywall-top-close {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            border: none;
+            background: #fee2e2;
+            color: #dc2626;
+            font-size: 22px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .paywall-top-close:hover {
+            background: #dc2626;
+            color: #fff;
         }
 
         .paywall-icon {
-            width: 78px;
-            height: 78px;
-            margin: 0 auto 16px auto;
+            width: 66px;
+            height: 66px;
+            margin: 0 auto 12px auto;
             border-radius: 50%;
             background: #fee2e2;
             color: #dc2626;
-            font-size: 38px;
+            font-size: 32px;
             display: flex;
             align-items: center;
             justify-content: center;
         }
 
         .paywall-box h2 {
-            font-size: 1.7rem;
+            font-size: 1.6rem;
             color: #0f172a;
+            margin-bottom: 8px;
+        }
+
+        .paywall-box p.subtitle {
+            font-size: 1.05rem;
+            color: #475569;
+            line-height: 1.5;
+            margin-bottom: 18px;
+        }
+
+        .modal-tabs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            background: #f1f5f9;
+            padding: 6px;
+            border-radius: 16px;
+            margin-bottom: 18px;
+        }
+
+        .modal-tab-btn {
+            padding: 11px 14px;
+            border: none;
+            border-radius: 12px;
+            background: transparent;
+            font-family: 'Quicksand', sans-serif;
+            font-size: 1rem;
+            font-weight: 700;
+            color: #475569;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .modal-tab-btn.active {
+            background: #ffffff;
+            color: #1d4ed8;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        .tab-panel {
+            display: none;
+            text-align: left;
+        }
+
+        .tab-panel.active {
+            display: block;
+        }
+
+        /* Bảng gói tài khoản & Thông tin thanh toán */
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+
+        .plan-card {
+            border: 2px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 12px 14px;
+            background: #f8fafc;
+            cursor: pointer;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .plan-card:hover, .plan-card.selected {
+            border-color: #2563eb;
+            background: #eff6ff;
+        }
+
+        .plan-card .plan-badge {
+            display: inline-block;
+            font-size: 0.75rem;
+            font-weight: 700;
+            background: #f59e0b;
+            color: #0f172a;
+            padding: 2px 8px;
+            border-radius: 999px;
+            margin-bottom: 4px;
+        }
+
+        .plan-card h4 {
+            font-size: 1rem;
+            color: #0f172a;
+            margin-bottom: 2px;
+        }
+
+        .plan-card .plan-price {
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: #1d4ed8;
+        }
+
+        .plan-card .plan-desc {
+            font-size: 0.85rem;
+            color: #475569;
+            margin-top: 2px;
+        }
+
+        .payment-info-box {
+            background: #fffbeb;
+            border: 2px solid #fcd34d;
+            border-radius: 16px;
+            padding: 14px 16px;
+            margin-bottom: 16px;
+            font-size: 0.96rem;
+            color: #78350f;
+            line-height: 1.55;
+        }
+
+        .payment-info-box strong {
+            color: #92400e;
+        }
+
+        .reg-form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
             margin-bottom: 12px;
         }
 
-        .paywall-box p {
-            font-size: 1.12rem;
-            color: #475569;
+        @media (max-width: 560px) {
+            .reg-form-grid { grid-template-columns: 1fr; }
+        }
+
+        .form-group {
+            margin-bottom: 12px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.92rem;
+            font-weight: 700;
+            color: #334155;
+            margin-bottom: 5px;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 10px 13px;
+            border-radius: 11px;
+            border: 1.5px solid #cbd5e1;
+            font-family: 'Quicksand', sans-serif;
+            font-size: 0.98rem;
+            color: #0f172a;
+            background: #ffffff;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+        }
+
+        .reg-success-box {
+            display: none;
+            background: #ecfdf5;
+            border: 2px solid #10b981;
+            border-radius: 16px;
+            padding: 16px;
+            color: #065f46;
+            font-size: 0.98rem;
             line-height: 1.55;
-            margin-bottom: 18px;
+            margin-bottom: 14px;
         }
 
         .vip-login-box {
             background: #f8fafc;
             border: 2px solid #cbd5e1;
             border-radius: 16px;
-            padding: 14px;
-            margin-bottom: 18px;
+            padding: 16px;
+            margin-bottom: 16px;
             text-align: left;
         }
 
         .vip-login-box label {
             display: block;
-            font-size: 0.92rem;
+            font-size: 0.95rem;
             font-weight: 700;
             color: #334155;
-            margin-bottom: 6px;
+            margin-bottom: 8px;
         }
 
         .vip-login-row {
@@ -389,7 +571,7 @@
 
         .vip-login-row input {
             flex: 1;
-            padding: 10px 14px;
+            padding: 11px 14px;
             border-radius: 10px;
             border: 1.5px solid #cbd5e1;
             font-family: 'Quicksand', sans-serif;
@@ -397,30 +579,33 @@
         }
 
         .vip-login-row button {
-            padding: 10px 16px;
+            padding: 11px 18px;
             border-radius: 10px;
             border: none;
             background: #10b981;
             color: #fff;
             font-family: 'Quicksand', sans-serif;
             font-weight: 700;
+            font-size: 1rem;
             cursor: pointer;
         }
 
         .paywall-actions {
             display: flex;
             flex-direction: column;
-            gap: 12px;
+            gap: 10px;
+            margin-top: 8px;
         }
 
         .btn-paywall-primary {
-            padding: 14px 20px;
+            width: 100%;
+            padding: 13px 20px;
             border-radius: 14px;
             border: none;
             background: linear-gradient(135deg, #2563eb, #1d4ed8);
             color: #fff;
             font-family: 'Quicksand', sans-serif;
-            font-size: 1.1rem;
+            font-size: 1.08rem;
             font-weight: 700;
             cursor: pointer;
             transition: var(--transition);
@@ -432,13 +617,14 @@
         }
 
         .btn-paywall-free {
-            padding: 13px 20px;
+            width: 100%;
+            padding: 12px 20px;
             border-radius: 14px;
             border: 2px solid #f59e0b;
             background: #fffbeb;
             color: #92400e;
             font-family: 'Quicksand', sans-serif;
-            font-size: 1.05rem;
+            font-size: 1.02rem;
             font-weight: 700;
             cursor: pointer;
             transition: var(--transition);
@@ -449,12 +635,12 @@
         }
 
         .btn-paywall-close {
-            padding: 10px;
+            padding: 8px;
             border: none;
             background: transparent;
             color: #64748b;
             font-family: 'Quicksand', sans-serif;
-            font-size: 1rem;
+            font-size: 0.98rem;
             font-weight: 700;
             cursor: pointer;
         }
@@ -639,7 +825,7 @@
             <div class="account-badge" id="account-badge">
                 <span class="role-tag" id="role-tag">👤 Chế độ Khách (Guest)</span>
                 <div class="btn-row">
-                    <button class="login-prompt-btn" id="auth-action-btn" onclick="showPaywall('Tài khoản VIP & Toàn bộ kho bài tập')">🔑 Đăng nhập / Mua tài khoản</button>
+                    <button class="login-prompt-btn" id="auth-action-btn" onclick="showPaywall('Tài khoản VIP & Toàn bộ kho bài tập', 'register')">🔑 Đăng nhập / Mua tài khoản</button>
                 </div>
             </div>
             <div id="calendar-widget">
@@ -669,30 +855,104 @@
         </div>
     </div>
 
-    <!-- POPUP THÔNG BÁO YÊU CẦU ĐĂNG NHẬP & MUA TÀI KHOẢN -->
+    <!-- POPUP THÔNG BÁO YÊU CẦU ĐĂNG NHẬP & FORM ĐĂNG KÝ MUA TÀI KHOẢN -->
     <div id="paywall-modal" class="custom-modal" onclick="closePaywall()">
         <div class="paywall-box" onclick="event.stopPropagation()">
+            <button class="paywall-top-close" onclick="closePaywall()" title="Đóng">×</button>
             <div class="paywall-icon">🔒</div>
             <h2>Yêu Cầu Đăng Nhập &amp; Mua Tài Khoản</h2>
-            <p id="paywall-message">
+            <p class="subtitle" id="paywall-message">
                 Nội dung này chỉ dành cho thành viên đã đăng ký.<br>
-                Vui lòng <strong>đăng nhập và mua tài khoản</strong> để mở khóa toàn bộ các Unit, bài học và đề thi!
+                Vui lòng <strong>đăng nhập</strong> hoặc <strong>đăng ký mua tài khoản VIP</strong> bên dưới!
             </p>
-            <div class="vip-login-box">
-                <label for="vip-code-input">Dành cho Giáo viên / Tài khoản VIP (nhập mã: <code>VIP2026</code>):</label>
-                <div class="vip-login-row">
-                    <input type="password" id="vip-code-input" placeholder="Nhập mã tài khoản VIP...">
-                    <button type="button" onclick="unlockVipSession()">Mở khóa VIP</button>
+
+            <!-- Thanh chuyển đổi 2 tab: Đăng ký mua tài khoản | Đăng nhập tài khoản VIP -->
+            <div class="modal-tabs">
+                <button type="button" class="modal-tab-btn active" id="tab-btn-register" onclick="switchPaywallTab('register')">
+                    📝 Đăng ký &amp; Mua tài khoản
+                </button>
+                <button type="button" class="modal-tab-btn" id="tab-btn-login" onclick="switchPaywallTab('login')">
+                    🔑 Đã có tài khoản (Đăng nhập)
+                </button>
+            </div>
+
+            <!-- TAB 1: FORM ĐĂNG KÝ & THÔNG TIN MUA TÀI KHOẢN -->
+            <div class="tab-panel active" id="tab-panel-register">
+                <div class="pricing-grid">
+                    <div class="plan-card selected" onclick="selectPlan(this, 'Gói Tài Khoản VIP (49.000đ)')">
+                        <span class="plan-badge">Ưu đãi</span>
+                        <h4>Gói Tài Khoản VIP</h4>
+                        <div class="plan-price">49.000đ</div>
+                        <div class="plan-desc">Mở khóa đầy đủ các Unit, Đề ôn tập &amp; Bản V1, V2, V3</div>
+                    </div>
+                </div>
+
+                <div class="payment-info-box">
+                    <strong>💳 Thông tin thanh toán &amp; kích hoạt tài khoản:</strong><br>
+                    • <strong>Chuyển khoản Ngân hàng / Ví điện tử:</strong> [Tên Ngân Hàng] — STK: <code>0123456789</code> — Chủ TK: <strong>NGUYEN QUOC ANH</strong><br>
+                    • <strong>Nội dung chuyển khoản:</strong> <code>VIP [Số điện thoại] [Họ tên]</code><br>
+                    • <strong>Zalo / Hotline hỗ trợ cấp mã ngay:</strong> <code>090x.xxx.xxx</code> (Kích hoạt trong 5 phút)
+                </div>
+
+                <div class="reg-success-box" id="reg-success-box"></div>
+
+                <form id="vip-register-form" onsubmit="submitRegistrationForm(event)">
+                    <div class="reg-form-grid">
+                        <div class="form-group">
+                            <label for="reg-fullname">Họ và tên Phụ huynh / Học sinh *</label>
+                            <input type="text" id="reg-fullname" required placeholder="VD: Nguyễn Minh Anh">
+                        </div>
+                        <div class="form-group">
+                            <label for="reg-phone">Số điện thoại (Zalo nhận mã) *</label>
+                            <input type="tel" id="reg-phone" required placeholder="VD: 0912345678">
+                        </div>
+                    </div>
+                    <div class="reg-form-grid">
+                        <div class="form-group">
+                            <label for="reg-grade">Khối lớp đăng ký *</label>
+                            <select id="reg-grade">
+                                <option value="Lớp 5" selected>Tiếng Anh Lớp 5 (Global Success)</option>
+                                <option value="Lớp 4">Tiếng Anh Lớp 4 (Global Success)</option>
+                                <option value="Lớp 3">Tiếng Anh Lớp 3 (Global Success)</option>
+                                <option value="Lớp 2">Tiếng Anh Lớp 2 (Global Success)</option>
+                                <option value="Lớp 1">Tiếng Anh Lớp 1 (Global Success)</option>
+                                <option value="Trọn bộ Lớp 1 - 5">Trọn bộ cả 5 khối (Lớp 1 – Lớp 5)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="reg-plan">Gói tài khoản đã chọn *</label>
+                            <input type="text" id="reg-plan" readonly value="Gói Tài Khoản VIP (49.000đ)">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-note">Ghi chú / Mã giao dịch chuyển khoản (nếu đã thanh toán)</label>
+                        <input type="text" id="reg-note" placeholder="VD: Đã chuyển khoản VCB lúc 20:30...">
+                    </div>
+                    <button type="submit" class="btn-paywall-primary">
+                        ✅ Gửi đăng ký &amp; Nhận mã kích hoạt VIP
+                    </button>
+                </form>
+            </div>
+
+            <!-- TAB 2: ĐĂNG NHẬP BẰNG MÃ TÀI KHOẢN VIP -->
+            <div class="tab-panel" id="tab-panel-login">
+                <div class="vip-login-box">
+                    <label for="vip-code-input">Nhập mã kích hoạt tài khoản VIP đã được cấp:</label>
+                    <div class="vip-login-row">
+                        <input type="password" id="vip-code-input" placeholder="Nhập mã tài khoản VIP...">
+                        <button type="button" onclick="unlockVipSession()">Đăng nhập VIP</button>
+                    </div>
+                    <p style="font-size: 0.9rem; color: #64748b; margin-top: 10px; margin-bottom: 0;">
+                        * Nếu bạn chưa có mã đăng nhập, vui lòng chuyển sang tab <strong>"Đăng ký &amp; Mua tài khoản"</strong> để đăng ký.
+                    </p>
                 </div>
             </div>
+
             <div class="paywall-actions">
-                <button class="btn-paywall-primary" onclick="alert('Vui lòng liên hệ Giáo viên hoặc Quản trị viên để được cấp tài khoản đăng nhập VIP!')">
-                    💳 Đăng nhập / Mua tài khoản ngay
-                </button>
-                <button class="btn-paywall-free" onclick="goToFreeMarathon()">
+                <button type="button" class="btn-paywall-free" onclick="goToFreeMarathon()">
                     🎁 Dùng thử miễn phí: First Semester Review (Bản V2 &amp; V3)
                 </button>
-                <button class="btn-paywall-close" onclick="closePaywall()">Đóng thông báo</button>
+                <button type="button" class="btn-paywall-close" onclick="closePaywall()">Đóng thông báo</button>
             </div>
         </div>
     </div>
@@ -753,6 +1013,50 @@
             loadGradeContent(5);
         }
 
+        function switchPaywallTab(tabName) {
+            document.getElementById('tab-btn-register').classList.toggle('active', tabName === 'register');
+            document.getElementById('tab-btn-login').classList.toggle('active', tabName === 'login');
+            document.getElementById('tab-panel-register').classList.toggle('active', tabName === 'register');
+            document.getElementById('tab-panel-login').classList.toggle('active', tabName === 'login');
+        }
+
+        function selectPlan(cardEl, planText) {
+            document.querySelectorAll('.plan-card').forEach(el => el.classList.remove('selected'));
+            cardEl.classList.add('selected');
+            const planInput = document.getElementById('reg-plan');
+            if (planInput) planInput.value = planText;
+        }
+
+        function submitRegistrationForm(event) {
+            event.preventDefault();
+            const name = document.getElementById('reg-fullname').value.trim();
+            const phone = document.getElementById('reg-phone').value.trim();
+            const grade = document.getElementById('reg-grade').value;
+            const plan = document.getElementById('reg-plan').value;
+            const note = document.getElementById('reg-note').value.trim();
+
+            // Lưu thông tin đăng ký vào localStorage để giáo viên/admin có thể kiểm tra nếu mở trên cùng máy
+            const pendingList = JSON.parse(localStorage.getItem('gs_vip_registrations') || '[]');
+            pendingList.push({
+                name,
+                phone,
+                grade,
+                plan,
+                note,
+                createdAt: new Date().toLocaleString('vi-VN')
+            });
+            localStorage.setItem('gs_vip_registrations', JSON.stringify(pendingList));
+
+            const successBox = document.getElementById('reg-success-box');
+            successBox.style.display = 'block';
+            successBox.innerHTML = `
+                <strong>🎉 Đã ghi nhận thông tin đăng ký của ${name}!</strong><br>
+                • <strong>SĐT nhận mã:</strong> ${phone} | <strong>Khối:</strong> ${grade}<br>
+                • <strong>Gói đăng ký:</strong> ${plan}<br>
+                • Sau khi hoàn tất chuyển khoản theo thông tin phía trên, hệ thống / giáo viên sẽ gửi <strong>Mã kích hoạt VIP</strong> qua Zalo số <strong>${phone}</strong>. Khi nhận được mã, bạn bấm sang tab <strong>"Đã có tài khoản (Đăng nhập)"</strong> để mở khóa ngay!
+            `;
+        }
+
         function unlockVipSession() {
             const codeInput = document.getElementById('vip-code-input');
             const code = (codeInput ? codeInput.value : '').trim().toUpperCase();
@@ -761,9 +1065,9 @@
                 closePaywall();
                 renderHeaderAndNav();
                 loadGradeContent(currentGrade);
-                alert('✅ Đã đăng nhập tài khoản VIP! Bạn có thể truy cập đầy đủ tất cả các mục và Bản V1.');
+                alert('✅ Đã đăng nhập tài khoản VIP! Toàn bộ các Unit, khối lớp và Bản V1 đã được mở khóa.');
             } else {
-                alert('❌ Mã tài khoản VIP không đúng. Vui lòng thử lại hoặc liên hệ quản trị viên.');
+                alert('❌ Mã tài khoản VIP không đúng. Vui lòng kiểm tra lại hoặc đăng ký mua tài khoản ở tab bên cạnh.');
             }
         }
 
@@ -788,7 +1092,7 @@
                 badge.classList.remove('vip-active');
                 roleTag.innerText = '👤 Chế độ Khách (Guest)';
                 authBtn.innerText = '🔑 Đăng nhập / Mua tài khoản';
-                authBtn.onclick = () => showPaywall('Tài khoản VIP & Toàn bộ kho bài tập');
+                authBtn.onclick = () => showPaywall('Tài khoản VIP & Toàn bộ kho bài tập', 'register');
             }
 
             const navList = document.getElementById('nav-links-list');
@@ -908,11 +1212,12 @@
             app.innerHTML = html;
         }
 
-        function showPaywall(featureName) {
+        function showPaywall(featureName, defaultTab = 'register') {
             const msg = document.getElementById('paywall-message');
             if (msg) {
-                msg.innerHTML = `Bạn đang truy cập mục <strong>"${featureName}"</strong>.<br>Tài khoản Khách chưa được phép truy cập mục này. Vui lòng <strong>đăng nhập và mua tài khoản</strong> để tiếp tục!`;
+                msg.innerHTML = `Bạn đang truy cập mục <strong>"${featureName}"</strong>.<br>Tài khoản Khách chưa được phép truy cập mục này. Vui lòng <strong>đăng ký mua tài khoản</strong> hoặc <strong>đăng nhập VIP</strong>!`;
             }
+            switchPaywallTab(defaultTab);
             document.getElementById('paywall-modal').classList.add('open');
         }
 
