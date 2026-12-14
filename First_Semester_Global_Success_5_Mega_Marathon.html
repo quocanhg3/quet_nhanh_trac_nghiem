@@ -1089,6 +1089,98 @@
   }
 
 
+  /* =====================================================================
+     V3.1 UPGRADE: HOVER ACCORDION MENU + FULL SCREEN + TEAM BATTLE MODE + FX
+     ===================================================================== */
+  .dropdown-panel {
+    display: none;
+    position: fixed;
+    right: 16px;
+    top: 72px;
+    width: 440px;
+    max-width: calc(100vw - 32px);
+    max-height: calc(100vh - 88px);
+    overflow-y: auto;
+    background: #ffffff;
+    color: #0f172a;
+    border: 3px solid #1e3a8a;
+    border-radius: 18px;
+    padding: 14px;
+    box-shadow: 0 24px 60px rgba(15, 23, 42, 0.45);
+    z-index: 9999;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .dropdown-panel.open {
+    display: flex !important;
+  }
+
+  /* Major Menu Group (Hover or Click to expand sub-items) */
+  .menu-group {
+    border: 2px solid #cbd5e1;
+    border-radius: 14px;
+    background: #f8fafc;
+    overflow: hidden;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+  .menu-group:hover, .menu-group.expanded {
+    border-color: #1d4ed8;
+    box-shadow: 0 6px 18px rgba(29, 78, 216, 0.14);
+  }
+  .menu-group-header {
+    padding: 13px 16px;
+    background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+    color: #1e3a8a;
+    font-size: 19px;
+    font-weight: 900;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    user-select: none;
+  }
+  .menu-group-header .arrow-ind {
+    font-size: 16px;
+    transition: transform 0.2s ease;
+  }
+  .menu-group:hover .menu-group-header .arrow-ind,
+  .menu-group.expanded .menu-group-header .arrow-ind {
+    transform: rotate(90deg);
+  }
+  .menu-group-body {
+    display: none;
+    flex-direction: column;
+    gap: 7px;
+    padding: 10px 12px 12px 12px;
+    background: #ffffff;
+    border-top: 1.5px solid #e2e8f0;
+  }
+  .menu-group:hover .menu-group-body,
+  .menu-group.expanded .menu-group-body {
+    display: flex;
+  }
+
+  /* Direct Fullscreen Action Button inside Menu */
+  .menu-fullscreen-btn {
+    width: 100%;
+    padding: 13px 16px;
+    border-radius: 14px;
+    border: 2px solid #0284c7;
+    background: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 100%);
+    color: #0369a1;
+    font-size: 19px;
+    font-weight: 900;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: 0.15s;
+  }
+  .menu-fullscreen-btn:hover {
+    background: #0284c7;
+    color: #ffffff;
+  }
+
 </style>
 
 
@@ -1120,32 +1212,37 @@
         <span class="pts" id="studentScore" style="color:#065f46;">0/93</span>
       </div>
 
-      <!-- COLLAPSIBLE MENU DROPDOWN -->
+      <!-- COLLAPSIBLE HOVER-ACCORDION MENU -->
       <div class="menu-wrapper" id="menuWrapper">
         <button class="menu-toggle-btn" id="btnMenuToggle">☰ Menu ▾</button>
         <div class="dropdown-panel" id="dropdownPanel">
-          <div class="menu-col">
-            <div class="menu-section">
-              <div class="menu-section-title">1. Chọn Kỹ Năng (Skills)</div>
-              <div class="menu-list" id="skillTabs">
-                <button class="menu-item-btn skill-tab active" data-skill="ALL"><span>🏆 All Skills Marathon</span><span>93</span></button>
-                <button class="menu-item-btn skill-tab" data-skill="LISTENING"><span>🎧 A. Listening</span><span>30</span></button>
-                <button class="menu-item-btn skill-tab" data-skill="READING"><span>📖 B. Reading</span><span>27</span></button>
-                <button class="menu-item-btn skill-tab" data-skill="WRITING"><span>✍️ C. Writing</span><span>21</span></button>
-                <button class="menu-item-btn skill-tab" data-skill="SPEAKING"><span>🗣️ D. Speaking</span><span>15</span></button>
-              </div>
+
+          <!-- MỤC LỚN 1: ALL SKILLS MARATHON -->
+          <div class="menu-group" id="grpSkills">
+            <div class="menu-group-header">
+              <span>🏆 All skills Marathon</span>
+              <span class="arrow-ind">▶</span>
+            </div>
+            <div class="menu-group-body" id="skillTabs">
+              <button class="menu-item-btn skill-tab active" data-skill="ALL"><span>🏆 All Skills (Tổng hợp)</span><span>93</span></button>
+              <button class="menu-item-btn skill-tab" data-skill="LISTENING"><span>🎧 A. Listening</span><span>30</span></button>
+              <button class="menu-item-btn skill-tab" data-skill="READING"><span>📖 B. Reading</span><span>27</span></button>
+              <button class="menu-item-btn skill-tab" data-skill="WRITING"><span>✍️ C. Writing</span><span>21</span></button>
+              <button class="menu-item-btn skill-tab" data-skill="SPEAKING"><span>🗣️ D. Speaking</span><span>15</span></button>
             </div>
           </div>
 
-          <div class="menu-col">
-            <div class="menu-section">
-              <div class="menu-section-title">2. Chọn Đề (Tests)</div>
-              <div class="menu-list" style="margin-bottom:4px;">
-                <button class="menu-item-btn" id="btnRandomTest" style="background:#fef3c7; border-color:#f59e0b; color:#92400e;">
-                  <span>🎲 Random Test (30 Qs)</span>
-                  <span style="font-size:14px;">10L•10R•10W</span>
-                </button>
-              </div>
+          <!-- MỤC LỚN 2: CHOOSE YOUR TEST -->
+          <div class="menu-group" id="grpTests">
+            <div class="menu-group-header">
+              <span>📝 Choose your Test</span>
+              <span class="arrow-ind">▶</span>
+            </div>
+            <div class="menu-group-body">
+              <button class="menu-item-btn" id="btnRandomTest" style="background:#fef3c7; border-color:#f59e0b; color:#92400e;">
+                <span>🎲 Random Test (30 Qs)</span>
+                <span style="font-size:14px;">10L•10R•10W</span>
+              </button>
               <div class="menu-list-row" id="testTabs">
                 <button class="menu-item-btn test-pill active" data-test="ALL">All Tests</button>
                 <button class="menu-item-btn test-pill" data-test="1">Test 1</button>
@@ -1154,17 +1251,31 @@
               </div>
             </div>
 
-            <div class="menu-section">
-              <div class="menu-section-title">3. Chức Năng Lớp Học (Tools)</div>
-              <div class="menu-list">
-                <button class="menu-item-btn" id="btnShuffle">🔀 Shuffle Questions: OFF</button>
-                <button class="menu-item-btn" id="btnShowKey">👁️ Show Key &amp; Script: OFF</button>
-                <button class="menu-item-btn" id="btnLoadAudio">🎵 Load External MP3 / M4A</button>
-                <button class="menu-item-btn" id="btnResetScores" style="color:#dc2626; border-color:#fecaca;">↺ Reset Team Scores</button>
+          <!-- MỤC LỚN 4: CÀI ĐẶT & HÌNH ẢNH -->
+          <div class="menu-group" id="grpTools">
+            <div class="menu-group-header">
+              <span>⚙️ Cài đặt &amp; Hình ảnh</span>
+              <span class="arrow-ind">▶</span>
+            </div>
+            <div class="menu-group-body">
+              <button class="menu-item-btn active-toggle" id="btnImageMode">🖼️ Real PNG Images: ON</button>
+              <div class="folder-input-box">
+                <label for="imgFolderInput">📁 Thư mục ảnh:</label>
+                <input type="text" id="imgFolderInput" value="images" />
               </div>
+              <button class="menu-item-btn" id="btnShuffle">🔀 Shuffle Questions: OFF</button>
+              <button class="menu-item-btn" id="btnShowKey">👁️ Show Key &amp; Script: OFF</button>
+              <button class="menu-item-btn" id="btnLoadAudio">🎵 Load External MP3 / M4A</button>
               <input type="file" id="audioFileInput" accept="audio/*" style="display:none" />
             </div>
           </div>
+
+          <!-- MỤC LỚN 5: FULL SCREEN -->
+          <button class="menu-fullscreen-btn" id="btnFullScreen">
+            <span>🖥️ Full Screen (Toàn màn hình)</span>
+            <span id="fsStatusIcon">⛶</span>
+          </button>
+
         </div>
       </div>
     </div>
@@ -3261,6 +3372,36 @@ if (imgLightbox) {
   });
 }
 
+
+// Support click/touch toggle on major menu headers in addition to mouse hover
+document.querySelectorAll('.menu-group-header').forEach(hdr => {
+  hdr.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const grp = hdr.parentElement;
+    const wasExpanded = grp.classList.contains('expanded');
+    document.querySelectorAll('.menu-group').forEach(g => g.classList.remove('expanded'));
+    if (!wasExpanded) grp.classList.add('expanded');
+  });
+});
+
+// Full Screen Toggle
+const btnFullScreen = document.getElementById('btnFullScreen');
+if (btnFullScreen) {
+  btnFullScreen.addEventListener('click', () => {
+    if (!document.fullscreenElement) {
+      document.documentElement.requestFullscreen().catch(() => {});
+    } else {
+      document.exitFullscreen().catch(() => {});
+    }
+    dropdownPanel.classList.remove('open');
+  });
+  document.addEventListener('fullscreenchange', () => {
+    const isFs = !!document.fullscreenElement;
+    const icon = document.getElementById('fsStatusIcon');
+    if (icon) icon.textContent = isFs ? '🗗' : '⛶';
+    btnFullScreen.querySelector('span').textContent = isFs ? '🖥️ Exit Full Screen' : '🖥️ Full Screen (Toàn màn hình)';
+  });
+}
 
 // Initialize
 updateFilterBadge();
