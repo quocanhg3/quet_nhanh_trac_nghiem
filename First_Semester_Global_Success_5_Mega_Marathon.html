@@ -1181,107 +1181,100 @@
     color: #ffffff;
   }
 
+  /* Team Battle Mode (Chế độ Đấu đôi 2 đội) Indicators */
+  .team-box {
+    position: relative;
+    transition: all 0.22s ease;
   }
-  .speaking-visual {
-    background: #f8fafc; border: 2px solid #cbd5e1; border-radius: 18px;
-    padding: 14px; display: flex; align-items: center; justify-content: center; min-height: 360px;
+  .team-box.active-turn-a {
+    background: #2563eb !important;
+    border-color: #fde047 !important;
+    box-shadow: 0 0 0 3px #fde047, 0 6px 18px rgba(37, 99, 235, 0.5);
+    transform: scale(1.06);
   }
-  .speaking-visual svg { width: 100%; height: 345px; }
-  .speaking-card {
-    background: #f0fdf4; border: 2px solid #86efac; border-radius: 18px;
-    padding: 20px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
+  .team-box.active-turn-b {
+    background: #ea580c !important;
+    border-color: #fde047 !important;
+    box-shadow: 0 0 0 3px #fde047, 0 6px 18px rgba(234, 88, 12, 0.5);
+    transform: scale(1.06);
   }
-  .speaking-card p { font-size: 36px; line-height: 1.38; }
-
-  /* FEEDBACK & SCRIPT DRAWER */
-  .feedback-banner {
-    padding: 16px 22px; border-radius: 14px; font-size: 36px; font-weight: 800;
-    display: none; align-items: center; justify-content: space-between; border-width: 4px;
-  }
-  .feedback-banner.show { display: flex; }
-  .feedback-banner.ok { background: var(--success-light); color: #065f46; border-style: solid; border-color: #34d399; }
-  .feedback-banner.bad { background: var(--danger-light); color: #991b1b; border-style: solid; border-color: #f87171; }
-
-  .script-box {
-    background: #1e293b; color: #f8fafc; border-radius: 14px; padding: 18px 24px;
-    font-size: 34px; line-height: 1.42; display: none;
-  }
-  .script-box.show { display: block; }
-  .script-box strong { color: #fbbf24; }
-
-  /* FOOTER NAV */
-  .footer-nav {
-    background: #f8fafc;
-    border-top: 1px solid var(--border);
-    padding: 8px 18px;
-    display: flex;
+  .turn-badge-strip {
+    display: none;
     align-items: center;
-    justify-content: space-between;
-    gap: 14px;
+    gap: 8px;
+    background: rgba(15, 23, 42, 0.45);
+    border: 2px solid #fde047;
+    padding: 4px 12px;
+    border-radius: 999px;
+    color: #fef08a;
+    font-size: 17px;
+    font-weight: 900;
+    cursor: pointer;
   }
-  .btn-nav {
-    padding: 14px 26px; border-radius: 12px; font-size: 26px; font-weight: 800;
-    cursor: pointer; border: 3px solid var(--border); background: #fff; color: #0f172a;
-    transition: 0.15s;
-  }
-  .btn-nav:hover:not(:disabled) { border-color: var(--primary); color: var(--primary); }
-  .btn-nav.primary { background: var(--primary); border-color: var(--primary); color: #fff; }
-  .btn-nav.primary:hover { background: var(--primary-dark); color: #fff; }
-  .btn-nav:disabled { opacity: 0.45; cursor: not-allowed; }
-
-  .dots-grid {
-    display: flex; flex-wrap: wrap; gap: 5px; justify-content: center;
-    max-width: 1360px; max-height: 44px; overflow-y: auto;
-  }
-  .q-dot {
-    width: 38px; height: 38px; border-radius: 7px; border: 1.5px solid #cbd5e1;
-    background: #fff; font-size: 18px; font-weight: 800; color: #334155;
-    cursor: pointer; display: flex; align-items: center; justify-content: center;
-  }
-  .q-dot.current { border-color: #0f172a; background: #0f172a; color: #fff; transform: scale(1.12); }
-  .q-dot.done-ok { background: var(--success); border-color: var(--success); color: #fff; }
-  .q-dot.done-bad { background: var(--danger); border-color: var(--danger); color: #fff; }
-
-  @media (max-width: 1024px) {
-    .options-grid-3 { grid-template-columns: 1fr; }
-    .speaking-layout { grid-template-columns: 1fr; }
+  .turn-badge-strip.show {
+    display: inline-flex;
   }
 
-  /* ADAPTIVE LAPTOP FIT (1366x768 / 1536x864) */
-  @media (max-height: 900px) {
-    .top-bar { padding: 6px 14px; min-height: 52px; }
-    .badge-5 { width: 36px; height: 36px; font-size: 20px; }
-    .brand-text h1 { font-size: 21px; }
-    .status-pill-mini { font-size: 15px; padding: 4px 10px; }
-    .team-box span.lbl { font-size: 17px; }
-    .team-box span.pts { font-size: 20px; }
-    .menu-toggle-btn { font-size: 18px; padding: 6px 14px; }
-    .dropdown-panel { top: 60px; max-height: calc(100vh - 72px); padding: 12px 14px; }
-    .stage { padding: 10px 18px; gap: 10px; }
-    .tag { font-size: 16px; padding: 4px 10px; }
-    .btn-play { font-size: 19px; padding: 8px 16px; }
-    .btn-secondary { font-size: 17px; padding: 8px 14px; }
-    .question-title { font-size: 36px; line-height: 1.18; }
-    .passage-box { font-size: 26px; padding: 12px 18px; line-height: 1.38; }
-    .passage-box strong.passage-lbl { font-size: 17px; }
-    .opt-card { padding: 12px; gap: 8px; }
-    .svg-wrap { height: 195px; }
-    .svg-wrap.q21-media { height: 225px; }
-    .opt-letter { width: 48px; height: 48px; font-size: 26px; }
-    .opt-text { font-size: 28px; }
-    .speaking-visual { min-height: 250px; }
-    .speaking-visual svg { height: 235px; }
-    .speaking-card p { font-size: 25px; }
-    .text-input { font-size: 28px; padding: 12px 16px; }
-    .btn-check { font-size: 23px; padding: 12px 20px; }
-    .word-chip, .placed-chip { font-size: 26px; padding: 9px 15px; }
-    .feedback-banner { font-size: 24px; padding: 10px 16px; }
-    .script-box { font-size: 22px; padding: 12px 16px; }
-    .footer-nav { padding: 7px 14px; }
-    .btn-nav { font-size: 19px; padding: 9px 18px; }
-    .q-dot { width: 31px; height: 31px; font-size: 14px; }
+  /* Correct Answer / Writing Celebration FX */
+  @keyframes correctPop {
+    0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+    45% { transform: scale(1.03); box-shadow: 0 0 0 18px rgba(16, 185, 129, 0); }
+    100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
   }
+  @keyframes inputGlowOk {
+    0% { transform: scale(0.98); background-color: #ecfdf5; border-color: #10b981; }
+    50% { transform: scale(1.02); background-color: #d1fae5; border-color: #059669; box-shadow: 0 0 25px rgba(16, 185, 129, 0.55); }
+    100% { transform: scale(1); background-color: #d1fae5; border-color: #059669; }
+  }
+  .fx-correct-pop {
+    animation: correctPop 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .fx-writing-ok {
+    animation: inputGlowOk 0.65s ease forwards !important;
+    background-color: #d1fae5 !important;
+    border-color: #059669 !important;
+    color: #064e3b !important;
+  }
+  .fx-toast {
+    position: fixed;
+    top: 84px;
+    left: 50%;
+    transform: translateX(-50%) translateY(-20px);
+    background: linear-gradient(135deg, #059669 0%, #10b981 100%);
+    color: #ffffff;
+    border: 3px solid #fef08a;
+    padding: 12px 28px;
+    border-radius: 999px;
+    font-size: 26px;
+    font-weight: 900;
+    box-shadow: 0 16px 38px rgba(5, 150, 105, 0.45);
+    z-index: 10001;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .fx-toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+  .confetti-piece {
+    position: fixed;
+    width: 12px;
+    height: 12px;
+    border-radius: 3px;
+    pointer-events: none;
+    z-index: 10002;
+    animation: confettiFall 1.35s ease-out forwards;
+  }
+  @keyframes confettiFall {
+    0% { opacity: 1; transform: translate(0, 0) rotate(0deg) scale(1); }
+    100% { opacity: 0; transform: translate(var(--dx), var(--dy)) rotate(720deg) scale(0.6); }
+  }
+
 </style>
+
+
+
 </head>
 <body>
 <div class="app-shell">
@@ -1290,17 +1283,20 @@
     <div class="brand-area">
       <div class="badge-5">5</div>
       <div class="brand-text">
-        <h1>GLOBAL SUCCESS 5</h1>
+        <h1>GLOBAL SUCCESS 5 <span style='background:#f59e0b;color:#0f172a;padding:2px 9px;border-radius:8px;font-size:16px;vertical-align:middle;'>V3</span></h1>
       </div>
       <span class="status-pill-mini" id="activeFilterLabel">All Skills • All Tests</span>
     </div>
 
     <div class="scoreboard-strip">
-      <div class="team-box" id="btnTeamA" title="Click +10 Team A">
+      <div class="turn-badge-strip" id="turnBadgeStrip" title="Nhấn để đổi lượt đội A / B">
+        ⚔️ Lượt: <span id="currentTurnLabel">🔵 Đội A</span>
+      </div>
+      <div class="team-box" id="btnTeamA" title="Click +10 Team A (hoặc chọn lượt Đội A)">
         <span class="lbl">🔵 A</span>
         <span class="pts" id="scoreTeamA">0</span>
       </div>
-      <div class="team-box" id="btnTeamB" title="Click +10 Team B">
+      <div class="team-box" id="btnTeamB" title="Click +10 Team B (hoặc chọn lượt Đội B)">
         <span class="lbl">🟠 B</span>
         <span class="pts" id="scoreTeamB">0</span>
       </div>
@@ -1349,6 +1345,20 @@
             </div>
           </div>
 
+          <!-- MỤC LỚN 3: CHẾ ĐỘ ĐẤU ĐÔI 2 ĐỘI -->
+          <div class="menu-group" id="grpBattle">
+            <div class="menu-group-header">
+              <span>⚔️ Chế độ Đấu đôi (2 Đội)</span>
+              <span class="arrow-ind">▶</span>
+            </div>
+            <div class="menu-group-body">
+              <button class="menu-item-btn" id="btnBattleMode">⚔️ Đấu đôi 2 Đội: OFF</button>
+              <button class="menu-item-btn active-toggle" id="btnAutoScore" style="display:none;">⚡ Tự cộng điểm (+10): ON</button>
+              <button class="menu-item-btn active-toggle" id="btnAutoNext" style="display:none;">⏭️ Tự chuyển câu mới: ON</button>
+              <button class="menu-item-btn" id="btnSwitchTurn" style="display:none;">🔄 Đổi lượt Đội A / B</button>
+              <button class="menu-item-btn" id="btnResetScores" style="color:#dc2626; border-color:#fecaca;">↺ Reset điểm 2 Đội</button>
+            </div>
+          </div>
 
           <!-- MỤC LỚN 4: CÀI ĐẶT & HÌNH ẢNH -->
           <div class="menu-group" id="grpTools">
@@ -1397,6 +1407,8 @@
   </div>
 </div>
 
+
+<div class="fx-toast" id="fxToast">🎉 Chính xác! +10 điểm!</div>
 <!-- LIGHTBOX MODAL FOR ZOOMING IMAGES ON 43" CLASSROOM TV -->
 <div class="img-lightbox" id="imgLightbox">
   <img id="imgLightboxTarget" src="" alt="Zoomed visual" />
@@ -2774,12 +2786,143 @@ let state = {
   showKey: false,
   filteredList: [...QUESTIONS],
   currentIndex: 0,
-  results: {},
+  results: {},     // { qId: { correct: bool, userChoice: any } }
   reorderPlaced: [],
   teamA: 0,
   teamB: 0,
-  speechRate: 1.0
+  speechRate: 0.85,
+  useRealImages: true,
+  imgFolder: 'images',
+  battleMode: false,
+  currentTurn: 'A',     // 'A' or 'B'
+  autoScore: true,
+  autoNext: true
 };
+
+let autoNextTimer = null;
+
+function playSuccessChime() {
+  try {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) return;
+    const ctx = new AudioCtx();
+    const notes = [523.25, 659.25, 783.99, 1046.50]; // C5 - E5 - G5 - C6
+    notes.forEach((freq, idx) => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(freq, ctx.currentTime + idx * 0.08);
+      gain.gain.setValueAtTime(0.18, ctx.currentTime + idx * 0.08);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + idx * 0.08 + 0.35);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(ctx.currentTime + idx * 0.08);
+      osc.stop(ctx.currentTime + idx * 0.08 + 0.36);
+    });
+  } catch (e) {}
+}
+
+function triggerConfettiBurst() {
+  const colors = ['#10b981', '#f59e0b', '#3b82f6', '#ec4899', '#8b5cf6', '#ef4444'];
+  const cx = window.innerWidth / 2;
+  const cy = window.innerHeight / 2;
+  for (let i = 0; i < 38; i++) {
+    const el = document.createElement('div');
+    el.className = 'confetti-piece';
+    el.style.left = cx + 'px';
+    el.style.top = cy + 'px';
+    el.style.backgroundColor = colors[i % colors.length];
+    const angle = (Math.PI * 2 * i) / 38 + (Math.random() - 0.5) * 0.3;
+    const dist = 120 + Math.random() * 260;
+    el.style.setProperty('--dx', Math.cos(angle) * dist + 'px');
+    el.style.setProperty('--dy', (Math.sin(angle) * dist + 90) + 'px');
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 1400);
+  }
+}
+
+function showFxToast(msg) {
+  const toast = document.getElementById('fxToast');
+  if (!toast) return;
+  toast.textContent = msg;
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 1700);
+}
+
+function updateTurnUI() {
+  const strip = document.getElementById('turnBadgeStrip');
+  const lbl = document.getElementById('currentTurnLabel');
+  const boxA = document.getElementById('btnTeamA');
+  const boxB = document.getElementById('btnTeamB');
+  if (!strip || !lbl || !boxA || !boxB) return;
+
+  boxA.classList.remove('active-turn-a');
+  boxB.classList.remove('active-turn-b');
+
+  if (state.battleMode) {
+    strip.classList.add('show');
+    if (state.currentTurn === 'A') {
+      lbl.textContent = '🔵 Đội A';
+      boxA.classList.add('active-turn-a');
+    } else {
+      lbl.textContent = '🟠 Đội B';
+      boxB.classList.add('active-turn-b');
+    }
+  } else {
+    strip.classList.remove('show');
+  }
+}
+
+function handleQuestionOutcome(q, isCorrect, isWriting = false) {
+  if (autoNextTimer) {
+    clearTimeout(autoNextTimer);
+    autoNextTimer = null;
+  }
+
+  if (isCorrect) {
+    playSuccessChime();
+    triggerConfettiBurst();
+
+    if (isWriting) {
+      const inp = document.getElementById('writeWordInput') || document.getElementById('writeQaInput');
+      const dz = document.getElementById('dropzone');
+      if (inp) inp.classList.add('fx-writing-ok');
+      if (dz) dz.classList.add('fx-writing-ok');
+    }
+
+    if (state.battleMode && state.autoScore) {
+      if (state.currentTurn === 'A') {
+        state.teamA += 10;
+        showFxToast('🎉 Chính xác! +10 điểm cho 🔵 Đội A!');
+      } else {
+        state.teamB += 10;
+        showFxToast('🎉 Chính xác! +10 điểm cho 🟠 Đội B!');
+      }
+      updateScoreHeader();
+    } else {
+      showFxToast(isWriting ? '✨ Viết chính xác tuyệt vời!' : '🎉 Chính xác!');
+    }
+  } else {
+    if (state.battleMode) {
+      showFxToast(`❌ Chưa đúng! Chuyển lượt sang ${state.currentTurn === 'A' ? '🟠 Đội B' : '🔵 Đội A'}`);
+    }
+  }
+
+  // In Battle Mode: switch turn after every attempt, and auto-advance to next question if enabled
+  if (state.battleMode) {
+    state.currentTurn = state.currentTurn === 'A' ? 'B' : 'A';
+    updateTurnUI();
+
+    if (state.autoNext && state.currentIndex < state.filteredList.length - 1) {
+      autoNextTimer = setTimeout(() => {
+        stopSpeech();
+        state.currentIndex++;
+        state.reorderPlaced = [];
+        renderAll();
+      }, isCorrect ? 1850 : 2100);
+    }
+  }
+}
 
 function pickRandomN(arr, n) {
   const copy = [...arr];
@@ -2830,7 +2973,7 @@ function stopSpeech() {
   document.querySelectorAll('.btn-play').forEach(b => b.classList.remove('playing'));
 }
 
-function speakQuestion(q, rate = 1.0, repeat = false) {
+function speakQuestion(q, rate = 0.85, repeat = false) {
   stopSpeech();
   const text = q.script || q.prompt;
   if (!('speechSynthesis' in window)) {
@@ -2840,7 +2983,7 @@ function speakQuestion(q, rate = 1.0, repeat = false) {
 
   const playOnce = (onEndCb) => {
     const u = new SpeechSynthesisUtterance(text);
-    activeUtterance = u;
+    activeUtterance = u; // prevent GC cut-off in Chrome/Edge
     const voices = window.speechSynthesis.getVoices();
     const enVoice = voices.find(v => v.lang.includes('en-GB')) || voices.find(v => v.lang.includes('en-US')) || voices.find(v => v.lang.startsWith('en'));
     if (enVoice) u.voice = enVoice;
@@ -3185,21 +3328,30 @@ function attachStageListeners(q) {
     }
   });
 
+  // Audio buttons
   const btnMain = document.getElementById('btnPlayMain');
   const btnRep = document.getElementById('btnPlayRepeat');
   const btnSlow = document.getElementById('btnPlaySlow');
-  if (btnMain) btnMain.addEventListener('click', () => speakQuestion(q, 1.0, false));
-  if (btnRep) btnRep.addEventListener('click', () => speakQuestion(q, 1.0, true));
-  if (btnSlow) btnSlow.addEventListener('click', () => speakQuestion(q, 0.72, false));
+  if (btnMain) btnMain.addEventListener('click', () => speakQuestion(q, 0.85, false));
+  if (btnRep) btnRep.addEventListener('click', () => speakQuestion(q, 0.85, true));
+  if (btnSlow) btnSlow.addEventListener('click', () => speakQuestion(q, 0.65, false));
 
+  // MCQ & TF cards
   document.querySelectorAll('[data-opt-idx]').forEach(card => {
     card.addEventListener('click', () => {
       const idx = Number(card.getAttribute('data-opt-idx'));
-      state.results[q.id] = { correct: idx === q.answer, userChoice: idx };
+      const isOk = idx === q.answer;
+      state.results[q.id] = { correct: isOk, userChoice: idx };
       renderAll();
+      if (isOk) {
+        const chosen = document.querySelector(`[data-opt-idx="${idx}"]`);
+        if (chosen) chosen.classList.add('fx-correct-pop');
+      }
+      handleQuestionOutcome(q, isOk, false);
     });
   });
 
+  // Write word
   if (q.type === 'write_word') {
     const inp = document.getElementById('writeWordInput');
     document.querySelectorAll('[data-bank-word]').forEach(btn => {
@@ -3207,14 +3359,18 @@ function attachStageListeners(q) {
         inp.value = btn.getAttribute('data-bank-word');
       });
     });
-    document.getElementById('btnCheckWrite').addEventListener('click', () => {
+    const submitWriteWord = () => {
       const val = inp.value;
       const isOk = q.accepted.includes(normalizeStr(val));
       state.results[q.id] = { correct: isOk, userChoice: val };
       renderAll();
-    });
+      handleQuestionOutcome(q, isOk, true);
+    };
+    document.getElementById('btnCheckWrite').addEventListener('click', submitWriteWord);
+    inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') submitWriteWord(); });
   }
 
+  // Reorder words
   if (q.type === 'reorder') {
     document.querySelectorAll('[data-word-idx]').forEach(btn => {
       btn.addEventListener('click', () => {
@@ -3242,23 +3398,30 @@ function attachStageListeners(q) {
       const isOk = q.accepted.includes(normalizeStr(built));
       state.results[q.id] = { correct: isOk, userChoice: built, placedIndices: [...state.reorderPlaced] };
       renderAll();
+      handleQuestionOutcome(q, isOk, true);
     });
   }
 
+  // Write Q&A
   if (q.type === 'write_qa') {
     const inp = document.getElementById('writeQaInput');
-    document.getElementById('btnCheckQa').addEventListener('click', () => {
+    const submitWriteQa = () => {
       const val = inp.value;
       const isOk = q.accepted.includes(normalizeStr(val));
       state.results[q.id] = { correct: isOk, userChoice: val };
       renderAll();
-    });
+      handleQuestionOutcome(q, isOk, true);
+    };
+    document.getElementById('btnCheckQa').addEventListener('click', submitWriteQa);
+    inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') submitWriteQa(); });
   }
 
+  // Speaking
   if (q.type === 'speaking') {
     document.getElementById('btnSpeakPass').addEventListener('click', () => {
       state.results[q.id] = { correct: true, userChoice: 'Completed' };
       renderAll();
+      handleQuestionOutcome(q, true, false);
     });
     document.getElementById('btnSpeakToggleSample').addEventListener('click', () => {
       const drawer = document.getElementById('scriptDrawer');
@@ -3351,6 +3514,7 @@ document.getElementById('audioFileInput').addEventListener('change', (e) => {
 });
 
 document.getElementById('btnPrev').addEventListener('click', () => {
+  if (autoNextTimer) { clearTimeout(autoNextTimer); autoNextTimer = null; }
   if (state.currentIndex > 0) {
     stopSpeech();
     state.currentIndex--;
@@ -3360,6 +3524,7 @@ document.getElementById('btnPrev').addEventListener('click', () => {
 });
 
 document.getElementById('btnNext').addEventListener('click', () => {
+  if (autoNextTimer) { clearTimeout(autoNextTimer); autoNextTimer = null; }
   if (state.currentIndex < state.filteredList.length - 1) {
     stopSpeech();
     state.currentIndex++;
@@ -3427,8 +3592,7 @@ function updateFilterBadge() {
 document.getElementById('btnResetScores').addEventListener('click', () => {
   state.teamA = 0;
   state.teamB = 0;
-  state.results = {};
-  state.reorderPlaced = [];
+  updateScoreHeader();
   dropdownPanel.classList.remove('open');
 });
 
@@ -3464,6 +3628,51 @@ if (imgLightbox) {
 }
 
 
+// Battle Mode (Đấu đôi 2 đội) & Full Screen Controls
+const btnBattleMode = document.getElementById('btnBattleMode');
+const btnAutoScore = document.getElementById('btnAutoScore');
+const btnAutoNext = document.getElementById('btnAutoNext');
+const btnSwitchTurn = document.getElementById('btnSwitchTurn');
+const turnBadgeStrip = document.getElementById('turnBadgeStrip');
+
+if (btnBattleMode) {
+  btnBattleMode.addEventListener('click', () => {
+    state.battleMode = !state.battleMode;
+    btnBattleMode.classList.toggle('active-toggle', state.battleMode);
+    btnBattleMode.textContent = `⚔️ Đấu đôi 2 Đội: ${state.battleMode ? 'ON' : 'OFF'}`;
+    btnAutoScore.style.display = state.battleMode ? 'flex' : 'none';
+    btnAutoNext.style.display = state.battleMode ? 'flex' : 'none';
+    btnSwitchTurn.style.display = state.battleMode ? 'flex' : 'none';
+    updateTurnUI();
+    if (state.battleMode) {
+      showFxToast('⚔️ Đã bật chế độ Đấu đôi! Lượt: 🔵 Đội A');
+    }
+  });
+}
+
+if (btnAutoScore) {
+  btnAutoScore.addEventListener('click', () => {
+    state.autoScore = !state.autoScore;
+    btnAutoScore.classList.toggle('active-toggle', state.autoScore);
+    btnAutoScore.textContent = `⚡ Tự cộng điểm (+10): ${state.autoScore ? 'ON' : 'OFF'}`;
+  });
+}
+
+if (btnAutoNext) {
+  btnAutoNext.addEventListener('click', () => {
+    state.autoNext = !state.autoNext;
+    btnAutoNext.classList.toggle('active-toggle', state.autoNext);
+    btnAutoNext.textContent = `⏭️ Tự chuyển câu mới: ${state.autoNext ? 'ON' : 'OFF'}`;
+  });
+}
+
+function toggleTeamTurn() {
+  state.currentTurn = state.currentTurn === 'A' ? 'B' : 'A';
+  updateTurnUI();
+}
+if (btnSwitchTurn) btnSwitchTurn.addEventListener('click', toggleTeamTurn);
+if (turnBadgeStrip) turnBadgeStrip.addEventListener('click', toggleTeamTurn);
+
 // Support click/touch toggle on major menu headers in addition to mouse hover
 document.querySelectorAll('.menu-group-header').forEach(hdr => {
   hdr.addEventListener('click', (e) => {
@@ -3496,6 +3705,7 @@ if (btnFullScreen) {
 
 // Initialize
 updateFilterBadge();
+updateTurnUI();
 renderAll();
 </script>
 </body>
