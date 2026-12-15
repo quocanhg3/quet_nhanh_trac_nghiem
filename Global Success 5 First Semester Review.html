@@ -94,7 +94,7 @@
     <header class="topbar">
       <div>
         <h1 id="pageTitle">Global Success 5 – First Semester Review</h1>
-        <p id="pageSub">Ôn tập cuối Học kỳ 1 (Units 1–10)</p>
+        <p id="pageSub">Ôn tập cuối Học kỳ 1 (Starter & Units 1–10)</p>
       </div>
       <div class="hud">
         <div id="hudStats" style="display:flex; flex-wrap:wrap; gap:10px;"></div>
@@ -108,52 +108,95 @@
   <script>
     (function () {
       const QUESTIONS = [
-        { id: "ex3-1", unit: "Units 1–10", cat: "vocab", section: "Odd One Out", type: "mc", prompt: "Chọn từ khác loại (Odd one out):", options: ["swimming", "map", "table tennis", "baseball"], answer: 1, explain: "'map' là đồ vật; 'swimming', 'table tennis', 'baseball' là môn thể thao." },
-        { id: "ex3-2", unit: "Unit 3", cat: "vocab", section: "Odd One Out", type: "mc", prompt: "Chọn từ khác loại (Odd one out):", options: ["Vietnamese", "Japanese", "dolphin", "American"], answer: 2, explain: "'dolphin' là con vật; các từ còn lại là quốc tịch." },
-        { id: "ex3-3", unit: "Unit 8", cat: "vocab", section: "Odd One Out", type: "mc", prompt: "Chọn từ khác loại (Odd one out):", options: ["above", "under", "friendly", "beside"], answer: 2, explain: "'friendly' là tính từ tính cách; 'above', 'under', 'beside' là giới từ vị trí." },
-        { id: "ex3-4", unit: "Unit 1 & 9", cat: "vocab", section: "Odd One Out", type: "mc", prompt: "Chọn từ khác loại (Odd one out):", options: ["aquarium", "campsite", "sandwich", "theatre"], answer: 2, explain: "'sandwich' là đồ ăn; các từ còn lại là địa điểm." },
-        { id: "ex3-5", unit: "Unit 4 & 9", cat: "vocab", section: "Odd One Out", type: "mc", prompt: "Chọn từ khác loại (Odd one out):", options: ["always", "never", "usually", "yesterday"], answer: 3, explain: "'yesterday' chỉ thời gian quá khứ; các từ còn lại là trạng từ tần suất." },
-        { id: "ex3-6", unit: "Unit 2", cat: "vocab", section: "Odd One Out", type: "mc", prompt: "Chọn từ khác loại (Odd one out):", options: ["flat", "grade", "house", "tower"], answer: 1, explain: "'grade' là khối/lớp; 'flat', 'house', 'tower' là nơi ở/tòa nhà." },
-        { id: "ex4-1", unit: "Unit 3", cat: "vocab", section: "Drag & Drop Letters", type: "dragdrop", prompt: "Kéo thả hoặc bấm các thẻ chữ cái để tạo từ đúng (hay giúp đỡ):", tokens: ["L", "U", "F", "P", "L", "E", "H"], joinWith: "", answer: "HELPFUL", explain: "Từ đúng: 'helpful'." },
-        { id: "ex4-2", unit: "Unit 7", cat: "vocab", section: "Drag & Drop Letters", type: "dragdrop", prompt: "Kéo thả hoặc bấm các thẻ chữ cái để tạo từ đúng (thú vị):", tokens: ["G", "N", "I", "T", "S", "E", "R", "E", "T", "N", "I"], joinWith: "", answer: "INTERESTING", explain: "Từ đúng: 'interesting'." },
-        { id: "ex4-3", unit: "Unit 7", cat: "vocab", section: "Drag & Drop Letters", type: "dragdrop", prompt: "Kéo thả hoặc bấm các thẻ chữ cái để tạo từ đúng (hữu ích):", tokens: ["L", "U", "F", "E", "S", "U"], joinWith: "", answer: "USEFUL", explain: "Từ đúng: 'useful'." },
-        { id: "ex4-4", unit: "Unit 8", cat: "vocab", section: "Drag & Drop Letters", type: "dragdrop", prompt: "Kéo thả hoặc bấm các thẻ chữ cái để tạo từ đúng (bút sáp màu):", tokens: ["N", "O", "Y", "A", "R", "C"], joinWith: "", answer: "CRAYON", explain: "Từ đúng: 'crayon'." },
-        { id: "ex4-5", unit: "Unit 9", cat: "vocab", section: "Drag & Drop Letters", type: "dragdrop", prompt: "Kéo thả hoặc bấm các thẻ chữ cái để tạo từ đúng (lửa trại):", tokens: ["E", "R", "I", "F", "P", "M", "A", "C"], joinWith: "", answer: "CAMPFIRE", explain: "Từ đúng: 'campfire'." },
+        // Odd One Out (Exercise 3)
+        { id: "ex3-1", unit: "Unit 1 & 8", cat: "vocab", section: "Odd One Out", type: "mc", prompt: "Chọn từ khác loại (Odd one out):", options: ["swimming", "map", "table tennis", "baseball"], answer: 1, explain: "'map' (bản đồ) là đồ dùng; 'swimming', 'table tennis', 'baseball' là các môn thể thao." },
+        { id: "ex3-2", unit: "Unit 1 & 3", cat: "vocab", section: "Odd One Out", type: "mc", prompt: "Chọn từ khác loại (Odd one out):", options: ["Vietnamese", "Japanese", "dolphin", "American"], answer: 2, explain: "'dolphin' (cá heo) là con vật; 'Vietnamese', 'Japanese', 'American' là quốc tịch." },
+        { id: "ex3-3", unit: "Unit 3 & 8", cat: "vocab", section: "Odd One Out", type: "mc", prompt: "Chọn từ khác loại (Odd one out):", options: ["above", "under", "friendly", "beside"], answer: 2, explain: "'friendly' (thân thiện) là tính từ chỉ tính cách; 'above', 'under', 'beside' là giới từ chỉ vị trí." },
+        { id: "ex3-4", unit: "Unit 1 & 9", cat: "vocab", section: "Odd One Out", type: "mc", prompt: "Chọn từ khác loại (Odd one out):", options: ["aquarium", "campsite", "sandwich", "theatre"], answer: 2, explain: "'sandwich' là đồ ăn; 'aquarium', 'campsite', 'theatre' là các địa điểm." },
+        { id: "ex3-5", unit: "Unit 4 & 9", cat: "vocab", section: "Odd One Out", type: "mc", prompt: "Chọn từ khác loại (Odd one out):", options: ["always", "never", "usually", "yesterday"], answer: 3, explain: "'yesterday' (hôm qua) chỉ thời gian quá khứ; 'always', 'never', 'usually' là trạng từ tần suất." },
+        { id: "ex3-6", unit: "Unit 1 & 2", cat: "vocab", section: "Odd One Out", type: "mc", prompt: "Chọn từ khác loại (Odd one out):", options: ["flat", "grade", "house", "tower"], answer: 1, explain: "'grade' là khối học; 'flat', 'house', 'tower' là nơi ở / tòa nhà." },
+
+        // Drag & Drop Letters (Exercise 4)
+        { id: "ex4-1", unit: "Unit 3", cat: "vocab", section: "Drag & Drop Letters", type: "dragdrop", prompt: "Kéo thả hoặc bấm các thẻ chữ cái để tạo từ đúng (hay giúp đỡ):", tokens: ["L", "U", "F", "P", "L", "E", "H"], joinWith: "", answer: "HELPFUL", explain: "Từ đúng: 'helpful' (hay giúp đỡ)." },
+        { id: "ex4-2", unit: "Unit 7", cat: "vocab", section: "Drag & Drop Letters", type: "dragdrop", prompt: "Kéo thả hoặc bấm các thẻ chữ cái để tạo từ đúng (thú vị):", tokens: ["G", "N", "I", "T", "S", "E", "R", "E", "T", "N", "I"], joinWith: "", answer: "INTERESTING", explain: "Từ đúng: 'interesting' (thú vị)." },
+        { id: "ex4-3", unit: "Unit 7", cat: "vocab", section: "Drag & Drop Letters", type: "dragdrop", prompt: "Kéo thả hoặc bấm các thẻ chữ cái để tạo từ đúng (hữu ích):", tokens: ["L", "U", "F", "E", "S", "U"], joinWith: "", answer: "USEFUL", explain: "Từ đúng: 'useful' (hữu ích)." },
+        { id: "ex4-4", unit: "Unit 8", cat: "vocab", section: "Drag & Drop Letters", type: "dragdrop", prompt: "Kéo thả hoặc bấm các thẻ chữ cái để tạo từ đúng (bút sáp màu):", tokens: ["N", "O", "Y", "A", "R", "C"], joinWith: "", answer: "CRAYON", explain: "Từ đúng: 'crayon' (bút sáp màu)." },
+        { id: "ex4-5", unit: "Unit 9", cat: "vocab", section: "Drag & Drop Letters", type: "dragdrop", prompt: "Kéo thả hoặc bấm các thẻ chữ cái để tạo từ đúng (lửa trại):", tokens: ["E", "R", "I", "F", "P", "M", "A", "C"], joinWith: "", answer: "CAMPFIRE", explain: "Từ đúng: 'campfire' (lửa trại)." },
+        { id: "ex4-6", unit: "Unit 10", cat: "vocab", section: "Drag & Drop Letters", type: "dragdrop", prompt: "Kéo thả hoặc bấm các thẻ từ để tạo cụm từ đúng (trồng cây):", tokens: ["plant", "trees"], joinWith: " ", answer: "plant trees", explain: "Cụm từ đúng: 'plant trees' (trồng cây)." },
+
+        // Vocabulary Meaning (Exercise 5)
         { id: "ex5-1", unit: "Unit 5", cat: "vocab", section: "Vocabulary Meaning", type: "mc", prompt: "'gardener' có nghĩa tiếng Việt là gì?", options: ["người làm vườn", "nông thôn", "tầng hai", "hồ dán"], answer: 0, explain: "'gardener' nghĩa là người làm vườn." },
+        { id: "ex5-2", unit: "Unit 1", cat: "vocab", section: "Vocabulary Meaning", type: "mc", prompt: "'countryside' có nghĩa tiếng Việt là gì?", options: ["nông thôn", "thủy cung", "các tòa nhà cổ", "hồ dán"], answer: 0, explain: "'countryside' nghĩa là nông thôn." },
         { id: "ex5-3", unit: "Unit 6", cat: "vocab", section: "Vocabulary Meaning", type: "mc", prompt: "'second floor' có nghĩa tiếng Việt là gì?", options: ["tầng hai", "tầng trệt", "thủy cung", "các tòa nhà cổ"], answer: 0, explain: "'second floor' nghĩa là tầng hai." },
         { id: "ex5-4", unit: "Unit 8", cat: "vocab", section: "Vocabulary Meaning", type: "mc", prompt: "'glue stick' có nghĩa tiếng Việt là gì?", options: ["hồ dán", "nông thôn", "tầng hai", "người làm vườn"], answer: 0, explain: "'glue stick' nghĩa là hồ dán." },
         { id: "ex5-5", unit: "Unit 9", cat: "vocab", section: "Vocabulary Meaning", type: "mc", prompt: "'aquarium' có nghĩa tiếng Việt là gì?", options: ["thủy cung", "hồ dán", "các tòa nhà cổ", "nông thôn"], answer: 0, explain: "'aquarium' nghĩa là thủy cung." },
         { id: "ex5-6", unit: "Unit 10", cat: "vocab", section: "Vocabulary Meaning", type: "mc", prompt: "'old buildings' có nghĩa tiếng Việt là gì?", options: ["các tòa nhà cổ", "thủy cung", "hồ dán", "người làm vườn"], answer: 0, explain: "'old buildings' nghĩa là các tòa nhà cổ." },
+
+        // Fill in the Blank (Exercise 6)
         { id: "ex6-1", unit: "Unit 1", cat: "vocab", section: "Fill in the Blank", type: "mc", prompt: "I live in the _______. It is quiet and green.", options: ["countryside", "active", "yesterday", "Because"], answer: 0, explain: "Điền 'countryside' (nông thôn)." },
         { id: "ex6-2", unit: "Unit 3", cat: "vocab", section: "Fill in the Blank", type: "mc", prompt: "She plays sports every day. My sister is very _______.", options: ["under", "active", "yesterday", "Because"], answer: 1, explain: "Điền 'active' (năng động)." },
+        { id: "ex6-3", unit: "Unit 4", cat: "vocab", section: "Fill in the Blank", type: "mc", prompt: "We _______ go to the park on Sunday.", options: ["usually", "aquarium", "above", "Australian"], answer: 0, explain: "Điền trạng từ tần suất 'usually' (thường xuyên)." },
         { id: "ex6-4", unit: "Unit 9", cat: "vocab", section: "Fill in the Blank", type: "mc", prompt: "We saw many colourful fish at the _______.", options: ["aquarium", "above", "beside", "Australian"], answer: 0, explain: "Điền 'aquarium' (thủy cung)." },
         { id: "ex6-5", unit: "Unit 8", cat: "vocab", section: "Fill in the Blank", type: "mc", prompt: "The cat is sleeping _______ the table.", options: ["under", "above", "yesterday", "Because"], answer: 0, explain: "Điền 'under' (ở dưới cái bàn)." },
+        { id: "ex6-6", unit: "Unit 8", cat: "vocab", section: "Fill in the Blank", type: "mc", prompt: "The world map is hanging _______ the board.", options: ["above", "countryside", "yesterday", "Australian"], answer: 0, explain: "Điền 'above' (ở phía trên bảng)." },
+        { id: "ex6-7", unit: "Unit 8", cat: "vocab", section: "Fill in the Blank", type: "mc", prompt: "Hung sits _______ Mai in the classroom.", options: ["beside", "usually", "active", "Because"], answer: 0, explain: "Điền 'beside' (bên cạnh)." },
         { id: "ex6-8", unit: "Unit 9", cat: "vocab", section: "Fill in the Blank", type: "mc", prompt: "Mai was at the library _______.", options: ["usually", "yesterday", "active", "Because"], answer: 1, explain: "Điền 'yesterday' (hôm qua)." },
         { id: "ex6-9", unit: "Unit 3", cat: "vocab", section: "Fill in the Blank", type: "mc", prompt: "Mr. Smith is _______. He comes from Sydney.", options: ["Australian", "under", "yesterday", "Because"], answer: 0, explain: "Điền 'Australian' (người Úc)." },
+        { id: "ex6-10", unit: "Unit 7", cat: "vocab", section: "Fill in the Blank", type: "mc", prompt: "Why does he like playing games? – _______ he thinks it's fun.", options: ["Because", "under", "beside", "yesterday"], answer: 0, explain: "Trả lời câu hỏi 'Why' bắt đầu bằng 'Because'." },
 
+        // Grammar Multiple Choice (Exercise 7 & Starter)
+        { id: "ex7-0", unit: "Starter", cat: "grammar", section: "Multiple Choice", type: "mc", prompt: "Where _______ you from? – I'm from Viet Nam.", options: ["be", "are", "is", "am"], answer: 1, explain: "Chủ ngữ 'you' đi với 'are'." },
         { id: "ex7-1", unit: "Unit 3", cat: "grammar", section: "Multiple Choice", type: "mc", prompt: "What _______ she like? – She's friendly and helpful.", options: ["are", "does", "is", "do"], answer: 2, explain: "Hỏi tính cách với 'she' dùng 'What is she like?'." },
         { id: "ex7-2", unit: "Unit 3", cat: "grammar", section: "Multiple Choice", type: "mc", prompt: "What nationality _______ he? – He's Japanese.", options: ["is", "do", "am", "are"], answer: 0, explain: "Chủ ngữ 'he' đi với 'is'." },
         { id: "ex7-3", unit: "Unit 2", cat: "grammar", section: "Multiple Choice", type: "mc", prompt: "What's your _______? – It's 50 Hoa Binh Street.", options: ["name", "address", "age", "school"], answer: 1, explain: "Hỏi địa chỉ dùng 'address'." },
-        { id: "ex7-4", unit: "Unit 4", cat: "grammar", section: "Multiple Choice", type: "mc", prompt: "She often _______ the violin at the weekend.", options: ["play", "plays", "playing", "played"], answer: 1, explain: "Hiện tại đơn với 'She' -> 'plays'." },
-        { id: "ex7-5", unit: "Unit 5", cat: "grammar", section: "Multiple Choice", type: "mc", prompt: "What would you like to _______ in the future?", options: ["be", "is", "are", "am"], answer: 0, explain: "Sau 'would like to' dùng nguyên mẫu 'be'." },
-        { id: "ex7-6", unit: "Unit 6", cat: "grammar", section: "Multiple Choice", type: "mc", prompt: "Go along the corridor and _______ left.", options: ["turn", "turned", "turning", "turns"], answer: 0, explain: "Câu chỉ đường dùng động từ nguyên mẫu 'turn'." },
+        { id: "ex7-4", unit: "Unit 4", cat: "grammar", section: "Multiple Choice", type: "mc", prompt: "She often _______ the violin at the weekend.", options: ["play", "plays", "playing", "played"], answer: 1, explain: "Thì hiện tại đơn với 'She' -> 'plays'." },
+        { id: "ex7-5", unit: "Unit 5", cat: "grammar", section: "Multiple Choice", type: "mc", prompt: "What would you like to _______ in the future?", options: ["be", "is", "are", "am"], answer: 0, explain: "Sau 'would like to' dùng động từ nguyên mẫu 'be'." },
+        { id: "ex7-6", unit: "Unit 6", cat: "grammar", section: "Multiple Choice", type: "mc", prompt: "Go along the corridor and _______ left.", options: ["turn", "turned", "turning", "turns"], answer: 0, explain: "Câu mệnh lệnh chỉ đường dùng động từ nguyên mẫu 'turn'." },
         { id: "ex7-7", unit: "Unit 6", cat: "grammar", section: "Multiple Choice", type: "mc", prompt: "Is the library _______ the second floor?", options: ["on", "at", "in", "to"], answer: 0, explain: "Dùng giới từ 'on' trước tầng: 'on the second floor'." },
         { id: "ex7-8", unit: "Unit 7", cat: "grammar", section: "Multiple Choice", type: "mc", prompt: "He likes _______ maths problems because it's useful.", options: ["solve", "solves", "solving", "solved"], answer: 2, explain: "Dùng dạng V-ing 'solving' sau 'likes'." },
         { id: "ex7-9", unit: "Unit 8", cat: "grammar", section: "Multiple Choice", type: "mc", prompt: "_______ crayon is this? – It's Bill's.", options: ["Who", "Where", "What", "Whose"], answer: 3, explain: "Hỏi sở hữu dùng 'Whose'." },
-        { id: "ex7-10", unit: "Unit 10", cat: "grammar", section: "Multiple Choice", type: "mc", prompt: "Did they _______ to Ba Na Hills last Sunday?", options: ["went", "go", "going", "goes"], answer: 1, explain: "Sau 'Did' dùng động từ nguyên mẫu 'go'." },
-        { id: "ex8-8", unit: "Unit 9", cat: "grammar", section: "Type Answer", type: "input", prompt: "Viết dạng quá khứ đơn của động từ: ride -> _______", accept: ["rode"], explain: "Đáp án: 'rode'." },
-        { id: "ex9-1", unit: "Unit 8", cat: "grammar", section: "Type Answer", type: "input", prompt: "That is Linh's crayon. -> That crayon is _______.", accept: ["hers"], explain: "Đại từ sở hữu của Linh là 'hers'." },
+        { id: "ex7-10", unit: "Unit 10", cat: "grammar", section: "Multiple Choice", type: "mc", prompt: "Did they _______ to Ba Na Hills last Sunday?", options: ["went", "go", "going", "goes"], answer: 1, explain: "Sau trợ động từ 'Did' dùng động từ nguyên mẫu 'go'." },
+
+        // Type Answer: Past Simple, Possessive Pronouns, Error Correction (Exercises 8, 9, 10)
+        { id: "ex8-1", unit: "Unit 9 & 10", cat: "grammar", section: "Type Answer", type: "input", prompt: "Viết dạng quá khứ đơn của động từ: play -> _______", accept: ["played"], explain: "Đáp án: 'played'." },
+        { id: "ex8-2", unit: "Unit 10", cat: "grammar", section: "Type Answer", type: "input", prompt: "Viết dạng quá khứ đơn của động từ: visit -> _______", accept: ["visited"], explain: "Đáp án: 'visited'." },
+        { id: "ex8-3", unit: "Unit 10", cat: "grammar", section: "Type Answer", type: "input", prompt: "Viết dạng quá khứ đơn của động từ: plant -> _______", accept: ["planted"], explain: "Đáp án: 'planted'." },
+        { id: "ex8-4", unit: "Unit 9", cat: "grammar", section: "Type Answer", type: "input", prompt: "Viết dạng quá khứ đơn của động từ: jog -> _______", accept: ["jogged"], explain: "Đáp án: 'jogged'." },
+        { id: "ex8-5", unit: "Unit 9 & 10", cat: "grammar", section: "Type Answer", type: "input", prompt: "Viết dạng quá khứ đơn của động từ: watch -> _______", accept: ["watched"], explain: "Đáp án: 'watched'." },
+        { id: "ex8-6", unit: "Unit 9", cat: "grammar", section: "Type Answer", type: "input", prompt: "Viết dạng quá khứ đơn của động từ: listen -> _______", accept: ["listened"], explain: "Đáp án: 'listened'." },
+        { id: "ex8-7", unit: "Unit 10", cat: "grammar", section: "Type Answer", type: "input", prompt: "Viết dạng quá khứ đơn của động từ: walk -> _______", accept: ["walked"], explain: "Đáp án: 'walked'." },
+        { id: "ex8-8", unit: "Unit 9", cat: "grammar", section: "Type Answer", type: "input", prompt: "Viết dạng quá khứ đơn của động từ: ride -> _______", accept: ["rode"], explain: "Đáp án: 'rode' (động từ bất quy tắc)." },
+
+        { id: "ex9-1", unit: "Unit 8", cat: "grammar", section: "Type Answer", type: "input", prompt: "That is Linh's crayon. -> That crayon is _______.", accept: ["hers"], explain: "Đại từ sở hữu chỉ nữ giới (Linh) là 'hers'." },
+        { id: "ex9-2", unit: "Unit 8", cat: "grammar", section: "Type Answer", type: "input", prompt: "This is Phong's set square. -> This set square is _______.", accept: ["his"], explain: "Đại từ sở hữu chỉ nam giới (Phong) là 'his'." },
+        { id: "ex9-3", unit: "Unit 8", cat: "grammar", section: "Type Answer", type: "input", prompt: "Is that Mai's pencil sharpener? -> Is that pencil sharpener _______?", accept: ["hers"], explain: "Đại từ sở hữu chỉ nữ giới (Mai) là 'hers'." },
+        { id: "ex9-4", unit: "Unit 8", cat: "grammar", section: "Type Answer", type: "input", prompt: "These are Tony's notebooks. -> These notebooks are _______.", accept: ["his"], explain: "Đại từ sở hữu chỉ nam giới (Tony) là 'his'." },
+
         { id: "ex10-1", unit: "Unit 2", cat: "grammar", section: "Type Answer", type: "input", prompt: "Sửa lỗi sai trong câu 'Where do she live?' (Nhập từ đúng thay cho 'do')", accept: ["does"], explain: "Chủ ngữ 'she' dùng trợ động từ 'does'." },
+        { id: "ex10-2", unit: "Unit 4", cat: "grammar", section: "Type Answer", type: "input", prompt: "Sửa lỗi sai trong câu 'My sister like cooking in her free time.' (Nhập từ đúng thay cho 'like')", accept: ["likes"], explain: "Chủ ngữ số ít 'My sister' ở hiện tại đơn -> 'likes'." },
         { id: "ex10-3", unit: "Unit 10", cat: "grammar", section: "Type Answer", type: "input", prompt: "Sửa lỗi sai trong câu 'Did they went to Ba Na Hills yesterday?' (Nhập từ đúng thay cho 'went')", accept: ["go"], explain: "Sau 'Did' dùng động từ nguyên mẫu 'go'." },
-        { id: "ex14-1", unit: "Units 1–10", cat: "grammar", section: "True / False", type: "tf", prompt: "Đọc đoạn văn của Lan: 'I go to school at seven.' -> Nhận định: She goes to school at six o'clock.", answer: false, explain: "FALSE — Lan đi học lúc 7 giờ (seven), không phải 6 giờ." },
-        { id: "ex14-2", unit: "Units 1–10", cat: "grammar", section: "True / False", type: "tf", prompt: "Đọc đoạn văn của Lan: 'My favourite subject is Music.' -> Nhận định: Her favourite subject is Music.", answer: true, explain: "TRUE — Môn yêu thích của Lan là Music." },
-        { id: "ex14-4", unit: "Units 1–10", cat: "grammar", section: "True / False", type: "tf", prompt: "Đọc đoạn văn của Lan: 'On Saturdays, I usually play football with my brother.' -> Nhận định: She plays football with her friends on Saturdays.", answer: false, explain: "FALSE — Lan chơi bóng đá với anh/em trai (brother)." },
-        { id: "ex14-5", unit: "Units 1–10", cat: "grammar", section: "True / False", type: "tf", prompt: "Đọc đoạn văn của Lan: 'On Sundays, I always listen to music at home.' -> Nhận định: She listens to music at school on Sundays.", answer: false, explain: "FALSE — Lan nghe nhạc ở nhà (at home) vào Chủ nhật." },
+        { id: "ex10-4", unit: "Unit 8", cat: "grammar", section: "Type Answer", type: "input", prompt: "Sửa lỗi sai trong câu 'Whose crayons is these?' (Nhập từ đúng thay cho 'is')", accept: ["are"], explain: "Danh từ số nhiều 'crayons' / 'these' đi với 'are'." },
+        { id: "ex10-5", unit: "Unit 9", cat: "grammar", section: "Type Answer", type: "input", prompt: "Sửa lỗi sai trong câu 'No, we wasn't.' (Nhập từ đúng thay cho 'wasn't')", accept: ["weren't", "werent"], explain: "Chủ ngữ 'we' ở quá khứ phủ định dùng 'weren't'." },
+        { id: "ex10-6", unit: "Unit 10", cat: "grammar", section: "Type Answer", type: "input", prompt: "Sửa lỗi sai trong câu 'We planted trees and walk around the lake.' (Nhập từ đúng thay cho 'walk')", accept: ["walked"], explain: "Hai động từ nối nhau bằng 'and' trong quá khứ đều chia quá khứ đơn: 'walked'." },
+
+        // True / False Reading (Exercise 14)
+        { id: "ex14-1", unit: "Unit 4", cat: "grammar", section: "True / False", type: "tf", prompt: "Đọc đoạn văn của Lan: 'I go to school at seven.' -> Nhận định: She goes to school at six o'clock.", answer: false, explain: "FALSE — Lan đi học lúc 7 giờ (seven), không phải 6 giờ." },
+        { id: "ex14-2", unit: "Unit 1", cat: "grammar", section: "True / False", type: "tf", prompt: "Đọc đoạn văn của Lan: 'My favourite subject is Music.' -> Nhận định: Her favourite subject is Music.", answer: true, explain: "TRUE — Môn yêu thích của Lan là Music." },
+        { id: "ex14-3", unit: "Unit 4", cat: "grammar", section: "True / False", type: "tf", prompt: "Đọc đoạn văn của Lan: 'On Mondays, I have Maths, English and Music.' -> Nhận định: She has Maths, English and Music on Mondays.", answer: true, explain: "TRUE — Vào thứ Hai Lan có Maths, English và Music." },
+        { id: "ex14-4", unit: "Unit 4", cat: "grammar", section: "True / False", type: "tf", prompt: "Đọc đoạn văn của Lan: 'On Saturdays, I usually play football with my brother.' -> Nhận định: She plays football with her friends on Saturdays.", answer: false, explain: "FALSE — Lan chơi bóng đá với anh/em trai (brother), không phải bạn bè." },
+        { id: "ex14-5", unit: "Unit 4", cat: "grammar", section: "True / False", type: "tf", prompt: "Đọc đoạn văn của Lan: 'On Sundays, I always listen to music at home.' -> Nhận định: She listens to music at school on Sundays.", answer: false, explain: "FALSE — Lan nghe nhạc ở nhà (at home) vào Chủ nhật." },
+
+        // Drag & Drop Sentence Ordering (Exercise 15)
         { id: "ex15-1", unit: "Unit 6", cat: "grammar", section: "Drag & Drop Sentence", type: "dragdrop", prompt: "Kéo thả hoặc bấm các thẻ từ để sắp xếp thành câu đúng:", tokens: ["library", "is", "The", "ground floor", "on", "the", "."], joinWith: " ", answer: "The library is on the ground floor .", explain: "Câu đúng: The library is on the ground floor." },
         { id: "ex15-2", unit: "Unit 4", cat: "grammar", section: "Drag & Drop Sentence", type: "dragdrop", prompt: "Kéo thả hoặc bấm các thẻ từ để sắp xếp thành câu hỏi đúng:", tokens: ["she", "What", "like", "in", "free time", "does", "her", "?"], joinWith: " ", answer: "What does she like in her free time ?", explain: "Câu hỏi đúng: What does she like in her free time?" },
+        { id: "ex15-3", unit: "Unit 8", cat: "grammar", section: "Drag & Drop Sentence", type: "dragdrop", prompt: "Kéo thả hoặc bấm các thẻ từ để sắp xếp thành câu hỏi đúng:", tokens: ["crayons", "Whose", "these", "are", "?"], joinWith: " ", answer: "Whose crayons are these ?", explain: "Câu hỏi đúng: Whose crayons are these?" },
         { id: "ex15-4", unit: "Unit 9", cat: "grammar", section: "Drag & Drop Sentence", type: "dragdrop", prompt: "Kéo thả hoặc bấm các thẻ từ để sắp xếp thành câu đúng:", tokens: ["were", "We", "aquarium", "at", "yesterday", "the", "."], joinWith: " ", answer: "We were at the aquarium yesterday .", explain: "Câu đúng: We were at the aquarium yesterday." },
         { id: "ex15-5", unit: "Unit 10", cat: "grammar", section: "Drag & Drop Sentence", type: "dragdrop", prompt: "Kéo thả hoặc bấm các thẻ từ để sắp xếp thành câu hỏi đúng:", tokens: ["Hills", "go", "Did", "Ba Na", "they", "to", "?"], joinWith: " ", answer: "Did they go to Ba Na Hills ?", explain: "Câu hỏi đúng: Did they go to Ba Na Hills?" },
+
+        // Type Question for Underlined Part (Exercise 16)
         { id: "ex16-1", unit: "Unit 6", cat: "grammar", section: "Type Question", type: "input", prompt: "Đặt câu hỏi cho phần gạch chân: 'The computer room is [on the third floor].'", accept: ["where is the computer room?", "where is the computer room"], explain: "Đáp án: Where is the computer room?" },
+        { id: "ex16-2", unit: "Unit 7", cat: "grammar", section: "Type Question", type: "input", prompt: "Đặt câu hỏi cho phần gạch chân: 'She likes doing projects [because she thinks it's useful].'", accept: ["why does she like doing projects?", "why does she like doing projects"], explain: "Đáp án: Why does she like doing projects?" },
+        { id: "ex16-3", unit: "Unit 8", cat: "grammar", section: "Type Question", type: "input", prompt: "Đặt câu hỏi cho phần gạch chân: 'It's [Mai's] set square.'", accept: ["whose set square is this?", "whose set square is this"], explain: "Đáp án: Whose set square is this?" },
         { id: "ex16-4", unit: "Unit 10", cat: "grammar", section: "Type Question", type: "input", prompt: "Đặt câu hỏi cho phần gạch chân: 'They [planted trees] at Bai Dinh Pagoda.'", accept: ["what did they do at bai dinh pagoda?", "what did they do at bai dinh pagoda"], explain: "Đáp án: What did they do at Bai Dinh Pagoda?" }
       ];
 
@@ -170,11 +213,11 @@
         { unit: "Unit 10", q: "Did you go to Ba Na Hills last summer? / What did you do there?", a: "Yes, we did. / We visited the old buildings and planted trees." }
       ];
 
-      const UNITS = ["ALL", "Unit 1", "Unit 2", "Unit 3", "Unit 4", "Unit 5", "Unit 6", "Unit 7", "Unit 8", "Unit 9", "Unit 10"];
+      const UNITS = ["ALL", "Starter", "Unit 1", "Unit 2", "Unit 3", "Unit 4", "Unit 5", "Unit 6", "Unit 7", "Unit 8", "Unit 9", "Unit 10"];
       const MODE_LABELS = {
         vocab: { title: "Từ vựng Học kỳ 1 – First Semester Review", sub: "Ôn từ vựng, nghĩa từ, ghép chữ & điền từ (Units 1–10)" },
-        grammar: { title: "Ngữ pháp Học kỳ 1 – First Semester Review", sub: "Ôn cấu trúc câu, thì quá khứ, đúng/sai & sắp xếp câu (Units 1–10)" },
-        lesson: { title: "Tổng hợp kiến thức – First Semester Review", sub: "Tổng hợp kiến thức trọng tâm & thẻ luyện nói Speaking (Units 1–10)" },
+        grammar: { title: "Ngữ pháp Học kỳ 1 – First Semester Review", sub: "Ôn cấu trúc câu, thì quá khứ, đúng/sai & sắp xếp câu (Starter & Units 1–10)" },
+        lesson: { title: "Tổng hợp kiến thức – First Semester Review", sub: "Thẻ luyện nói Speaking & câu hỏi phụ (Units 1–10)" },
         challenge: { title: "Thử thách – First Semester Review", sub: "Thử thách tổng hợp toàn bộ đề cương cuối Học kỳ 1" }
       };
 
@@ -247,7 +290,7 @@
         if (actMode === "vocab") base = base.filter((q) => q.cat === "vocab");
         else if (actMode === "grammar") base = base.filter((q) => q.cat === "grammar");
         if (unit !== "ALL") {
-          const uFiltered = base.filter((q) => q.unit.includes(unit));
+          const uFiltered = base.filter((q) => q.unit.split("&").map((x) => x.trim()).includes(unit));
           if (uFiltered.length) base = uFiltered;
         }
         return base.length ? base : [...QUESTIONS];
@@ -308,7 +351,7 @@
             <div>
               <label for="unitSelect">Chọn Unit</label>
               <select id="unitSelect">
-                ${UNITS.map((u) => `<option value="${u}" ${state.unit === u ? "selected" : ""}>${u === "ALL" ? "Tất cả (Units 1–10)" : u}</option>`).join("")}
+                ${UNITS.map((u) => `<option value="${u}" ${state.unit === u ? "selected" : ""}>${u === "ALL" ? "Tất cả (Starter & Units 1–10)" : u}</option>`).join("")}
               </select>
             </div>
             <div>
