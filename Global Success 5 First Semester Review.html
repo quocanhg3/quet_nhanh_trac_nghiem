@@ -10,238 +10,757 @@
       --bg: #eef5ff; --surface: #ffffff; --surface-soft: #f8fafc;
       --primary: #1d4ed8; --primary-dark: #1e3a8a; --teal: #0f766e;
       --ok-bg: #dcfce7; --ok-border: #16a34a; --ok-text: #14532d;
+      --warn-bg: #fef9c3; --warn-border: #eab308; --warn-text: #713f12;
+      --mid-bg: #ffedd5; --mid-border: #f97316; --mid-text: #7c2d12;
       --err-bg: #fee2e2; --err-border: #dc2626; --err-text: #7f1d1d;
-      --text: #0f172a; --muted: #334155; --border: #94a3b8; --radius: 20px;
+      --ai-bg: #f0f9ff; --ai-border: #0284c7; --ai-text: #0c4a6e;
+      --text: #0f172a; --muted: #334155; --border: #94a3b8; --radius: 22px;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
     html, body {
-      width: 100%; height: 100%; overflow-x: hidden;
+      width: 100vw; min-height: 100vh; overflow-x: hidden;
       font-family: "Quicksand", system-ui, -apple-system, sans-serif;
       background: linear-gradient(135deg, #dbeafe, var(--bg) 55%, #ccfbf1);
-      color: var(--text); font-size: 20px;
+      color: var(--text); font-size: clamp(20px, 1.45vw, 25px);
+      touch-action: manipulation;
     }
-    .app-shell { width: 100vw; min-height: 100vh; padding: 18px 26px 28px; display: flex; flex-direction: column; gap: 14px; }
+    .app-shell {
+      width: 100%; max-width: none; margin: 0; min-height: 100vh;
+      padding: 18px 26px 32px; display: flex; flex-direction: column; gap: 18px;
+    }
     .topbar {
-      width: 100%; background: var(--surface); border: 2px solid var(--border); border-radius: var(--radius);
-      padding: 16px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
+      background: var(--surface); border: 2px solid var(--border); border-radius: var(--radius);
+      padding: 18px 26px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;
       box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
     }
-    .topbar h1 { font-size: clamp(1.65rem, 2.8vw, 2.4rem); font-weight: 700; color: var(--primary-dark); line-height: 1.2; }
-    .topbar p { font-size: clamp(1.05rem, 1.5vw, 1.35rem); color: var(--muted); font-weight: 600; margin-top: 4px; }
-    .hud { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
-    .pill {
-      background: var(--surface-soft); border: 2px solid var(--border); border-radius: 999px;
-      padding: 10px 18px; font-size: clamp(1.05rem, 1.5vw, 1.35rem); font-weight: 700; color: var(--text);
+    .topbar h1 { font-size: clamp(1.85rem, 2.8vw, 2.75rem); font-weight: 700; color: var(--primary-dark); line-height: 1.2; }
+    .topbar p { font-size: clamp(1.15rem, 1.55vw, 1.45rem); color: var(--muted); font-weight: 600; margin-top: 6px; }
+    .top-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+
+    /* Menu Drawer & Collapsible Sections */
+    .menu-backdrop {
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.42);
+      backdrop-filter: blur(3px); z-index: 90; opacity: 0; pointer-events: none;
+      transition: opacity 0.2s ease;
     }
-    .progress-track { width: 100%; height: 16px; background: rgba(255, 255, 255, 0.85); border: 2px solid var(--border); border-radius: 999px; overflow: hidden; }
-    .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--primary), var(--teal)); transition: width 0.3s ease; }
+    .menu-backdrop.open { opacity: 1; pointer-events: auto; }
+    .menu-drawer {
+      position: fixed; top: 0; right: 0; width: min(460px, 94vw); height: 100vh;
+      background: var(--surface); border-left: 2.5px solid var(--border);
+      box-shadow: -14px 0 36px rgba(15, 23, 42, 0.18);
+      z-index: 100; transform: translateX(100%); transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex; flex-direction: column; overflow-y: auto; padding: 22px; gap: 16px;
+    }
+    .menu-drawer.open { transform: translateX(0); }
+    .menu-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding-bottom: 14px; border-bottom: 2px solid #e2e8f0;
+    }
+    .menu-head h2 { font-size: 1.55rem; font-weight: 700; color: var(--primary-dark); }
+    .menu-topic {
+      border: 2px solid #cbd5e1; border-radius: 16px; background: var(--surface-soft); overflow: hidden;
+    }
+    .menu-topic-btn {
+      width: 100%; background: #eff6ff; border: none; padding: 14px 18px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      font-family: inherit; font-size: 1.22rem; font-weight: 700; color: var(--primary-dark);
+      cursor: pointer; transition: background 0.14s ease;
+    }
+    .menu-topic-btn:hover { background: #dbeafe; }
+    .menu-topic-body {
+      display: none; padding: 14px 16px; flex-direction: column; gap: 12px; background: #fff;
+      border-top: 1.5px solid #e2e8f0;
+    }
+    .menu-topic.expanded .menu-topic-body { display: flex; }
+    .menu-topic-body label { display: block; font-size: 1.05rem; font-weight: 700; color: var(--muted); margin-bottom: 6px; }
+
     .stage {
-      width: 100%; flex: 1; background: var(--surface); border: 2px solid var(--border); border-radius: var(--radius);
-      padding: 24px 28px; box-shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
-      display: flex; flex-direction: column; justify-content: space-between; gap: 18px;
+      flex: 1; width: 100%; background: var(--surface); border: 2px solid var(--border); border-radius: var(--radius);
+      padding: 26px 30px; box-shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
+      display: flex; flex-direction: column; justify-content: space-between; gap: 22px;
     }
-    .controls-bar { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; padding-bottom: 16px; border-bottom: 2px solid #e2e8f0; }
-    .controls-bar label { display: block; font-size: clamp(1rem, 1.35vw, 1.2rem); font-weight: 700; color: var(--muted); margin-bottom: 6px; }
+    .controls-bar {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 16px; padding-bottom: 20px; border-bottom: 2px solid #e2e8f0; margin-bottom: 20px;
+    }
+    .controls-bar label { display: block; font-size: 1.12rem; font-weight: 700; color: var(--muted); margin-bottom: 8px; }
     select, input[type="text"] {
       width: 100%; padding: 14px 16px; border-radius: 14px; border: 2px solid var(--border);
-      font-family: inherit; font-size: clamp(1.15rem, 1.6vw, 1.45rem); font-weight: 600; color: var(--text); background: #fff;
+      font-family: inherit; font-size: 1.2rem; font-weight: 600; color: var(--text); background: #fff;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
     select:focus, input[type="text"]:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 4px rgba(29, 78, 216, 0.16); }
-    .q-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; font-size: clamp(1.1rem, 1.5vw, 1.35rem); font-weight: 700; color: var(--teal); margin-bottom: 8px; }
-    .q-prompt { font-size: clamp(1.55rem, 2.5vw, 2.25rem); font-weight: 700; line-height: 1.4; color: var(--text); margin-bottom: 18px; }
-    .btn {
-      border: 2px solid var(--border); background: var(--surface-soft); color: var(--text); border-radius: 16px;
-      padding: 16px 22px; font-family: inherit; font-size: clamp(1.25rem, 1.9vw, 1.7rem); font-weight: 700; cursor: pointer;
-      transition: transform 0.12s ease, box-shadow 0.15s ease, background 0.15s ease, border-color 0.15s ease; user-select: none;
+
+    .step-tabs { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 22px; }
+    .step-btn {
+      border: 2px solid var(--border); background: var(--surface-soft); color: var(--text);
+      border-radius: 14px; padding: 13px 20px; font-family: inherit; font-size: 1.2rem; font-weight: 700;
+      cursor: pointer; transition: transform 0.1s ease, background 0.15s ease, border-color 0.15s ease;
     }
-    .btn:hover:not(:disabled) { border-color: var(--primary); background: #eff6ff; transform: translateY(-2px); box-shadow: 0 6px 16px rgba(29, 78, 216, 0.14); }
-    .btn:active:not(:disabled), .btn.pressed { transform: scale(0.95); box-shadow: 0 2px 6px rgba(15, 23, 42, 0.18); }
+    .step-btn:active { transform: scale(0.95); }
+    .step-btn.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .step-btn:hover:not(.active) { border-color: var(--primary); background: #eff6ff; }
+
+    .unit-quick-bar {
+      display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px;
+      padding: 14px; background: var(--surface-soft); border: 2px solid #cbd5e1; border-radius: 16px;
+    }
+    .unit-chip-btn {
+      border: 2px solid var(--border); background: #fff; color: var(--text);
+      border-radius: 12px; padding: 9px 16px; font-family: inherit; font-size: 1.12rem;
+      font-weight: 700; cursor: pointer; transition: transform 0.1s ease, all 0.14s ease;
+    }
+    .unit-chip-btn:active { transform: scale(0.94); }
+    .unit-chip-btn.active { background: var(--teal); border-color: var(--teal); color: #fff; }
+    .unit-chip-btn:hover:not(.active) { border-color: var(--teal); background: #f0fdfa; }
+
+    .unit-group-block { margin-bottom: 28px; }
+    .unit-group-header {
+      font-size: 1.48rem; font-weight: 700; color: var(--primary-dark);
+      padding: 10px 16px; margin-bottom: 14px; border-left: 6px solid var(--teal);
+      background: #eff6ff; border-radius: 0 12px 12px 0;
+    }
+
+    .btn {
+      position: relative; overflow: hidden;
+      border: 2px solid var(--border); background: var(--surface-soft); color: var(--text); border-radius: 14px;
+      padding: 14px 22px; font-family: inherit; font-size: 1.22rem; font-weight: 700; cursor: pointer;
+      transition: transform 0.1s ease, box-shadow 0.15s ease, background 0.15s ease, border-color 0.15s ease; user-select: none;
+    }
+    .btn:hover:not(:disabled) { border-color: var(--primary); background: #eff6ff; transform: translateY(-1px); box-shadow: 0 4px 12px rgba(29, 78, 216, 0.12); }
+    .btn:active:not(:disabled), .btn.pressed { transform: scale(0.95); }
     .btn.primary { background: var(--primary); border-color: var(--primary); color: #ffffff; }
     .btn.primary:hover:not(:disabled) { background: var(--primary-dark); border-color: var(--primary-dark); }
+    .btn.teal { background: var(--teal); border-color: var(--teal); color: #ffffff; }
     .btn.ok { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok-text); }
     .btn.err { background: var(--err-bg); border-color: var(--err-border); color: var(--err-text); }
     .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    .ripple-dot {
+      position: absolute; border-radius: 50%; background: rgba(29, 78, 216, 0.25);
+      transform: scale(0); animation: rippleAnim 0.45s ease-out forwards; pointer-events: none;
+    }
+    .btn.primary .ripple-dot, .btn.teal .ripple-dot { background: rgba(255, 255, 255, 0.35); }
+    @keyframes rippleAnim {
+      to { transform: scale(3.2); opacity: 0; }
+    }
+
+    .section-title { font-size: clamp(1.6rem, 2.3vw, 2.25rem); font-weight: 700; color: var(--primary-dark); margin-bottom: 12px; }
+    .section-sub { color: var(--muted); font-size: 1.22rem; font-weight: 600; margin-bottom: 20px; line-height: 1.5; }
+
+    /* Vocabulary Cards */
+    .vocab-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 18px; margin-bottom: 24px; }
+    .vocab-card {
+      background: var(--surface-soft); border: 2px solid #cbd5e1; border-radius: 18px; padding: 20px;
+      display: flex; flex-direction: column; gap: 8px; transition: border-color 0.15s ease, transform 0.12s ease;
+    }
+    .vocab-card:hover { border-color: var(--primary); transform: translateY(-2px); }
+    .vocab-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .vocab-word { font-size: 1.65rem; font-weight: 700; color: var(--primary-dark); }
+    .pos-badge {
+      background: #e0e7ff; color: var(--primary-dark); border-radius: 999px;
+      padding: 4px 12px; font-size: 1.02rem; font-weight: 700;
+    }
+    .unit-badge { font-size: 1.08rem; font-weight: 700; color: var(--teal); }
+    .vocab-meaning { font-size: 1.3rem; font-weight: 700; color: var(--text); }
+    .vocab-ex { font-size: 1.15rem; color: var(--muted); font-style: italic; line-height: 1.45; }
+    .mini-speak-btn {
+      align-self: flex-start; margin-top: 6px; padding: 9px 15px; border-radius: 12px;
+      border: 2px solid var(--border); background: #fff; font-family: inherit; font-size: 1.08rem;
+      font-weight: 700; cursor: pointer; color: var(--primary-dark); transition: transform 0.1s ease, background 0.14s ease;
+    }
+    .mini-speak-btn:active { transform: scale(0.95); }
+    .mini-speak-btn:hover { background: #eff6ff; border-color: var(--primary); }
+
+    /* Grammar Patterns */
+    .grammar-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 20px; margin-bottom: 24px; }
+    .grammar-card {
+      background: var(--surface-soft); border: 2px solid #cbd5e1; border-left: 7px solid var(--teal);
+      border-radius: 18px; padding: 22px; display: flex; flex-direction: column; gap: 10px;
+    }
+    .grammar-pattern {
+      font-size: 1.38rem; font-weight: 700; color: var(--primary-dark);
+      background: #eff6ff; padding: 12px 16px; border-radius: 12px; line-height: 1.4;
+    }
+    .grammar-rule { font-size: 1.18rem; color: var(--text); line-height: 1.5; }
+    .grammar-ex { font-size: 1.18rem; color: var(--teal); font-weight: 700; line-height: 1.45; }
+
+    /* Game / Quiz */
+    .q-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; font-size: 1.25rem; font-weight: 700; color: var(--teal); margin-bottom: 10px; }
+    .q-prompt { font-size: clamp(1.6rem, 2.3vw, 2.25rem); font-weight: 700; line-height: 1.4; color: var(--text); margin-bottom: 20px; }
     .choices-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
-    .choice-btn { text-align: left; padding: 20px 24px; font-size: clamp(1.35rem, 2.1vw, 1.85rem); line-height: 1.35; }
-    .dd-zone-label { font-size: clamp(1.1rem, 1.5vw, 1.35rem); font-weight: 700; color: var(--muted); margin-bottom: 8px; }
-    .drop-tray, .drag-bank { display: flex; flex-wrap: wrap; gap: 12px; min-height: 84px; padding: 16px; border-radius: 18px; margin-bottom: 16px; transition: background 0.15s ease, border-color 0.15s ease; }
-    .drop-tray { background: #eff6ff; border: 3px solid #3b82f6; }
-    .drop-tray.drag-over { background: #dbeafe; border-color: var(--primary-dark); box-shadow: inset 0 0 0 3px rgba(29, 78, 216, 0.25); }
-    .drag-bank { background: var(--surface-soft); border: 3px dashed var(--border); }
-    .drag-bank.drag-over { background: #f1f5f9; border-color: var(--teal); }
-    .token-chip { padding: 14px 20px; font-size: clamp(1.3rem, 2vw, 1.75rem); border: 2.5px solid var(--primary); background: #ffffff; color: var(--primary-dark); border-radius: 14px; font-weight: 700; cursor: grab; }
-    .token-chip:active { cursor: grabbing; }
+    .choice-btn { text-align: left; padding: 18px 22px; font-size: 1.38rem; line-height: 1.4; }
+    .dd-zone-label { font-size: 1.2rem; font-weight: 700; color: var(--muted); margin-bottom: 10px; }
+    .drop-tray, .drag-bank { display: flex; flex-wrap: wrap; gap: 12px; min-height: 86px; padding: 16px; border-radius: 16px; margin-bottom: 16px; transition: background 0.15s ease, border-color 0.15s ease; }
+    .drop-tray { background: #eff6ff; border: 2.5px solid #3b82f6; }
+    .drop-tray.drag-over { background: #dbeafe; border-color: var(--primary-dark); }
+    .drag-bank { background: var(--surface-soft); border: 2.5px dashed var(--border); }
+    .token-chip { padding: 13px 18px; font-size: 1.35rem; border: 2px solid var(--primary); background: #ffffff; color: var(--primary-dark); border-radius: 12px; font-weight: 700; cursor: grab; transition: transform 0.1s ease; }
+    .token-chip:active { transform: scale(0.95); }
     .input-row { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
-    .input-row input { flex: 1; min-width: 280px; padding: 18px 20px; font-size: clamp(1.4rem, 2.1vw, 1.85rem); }
-    .feedback { margin-top: 16px; padding: 18px 22px; border-radius: 16px; font-size: clamp(1.25rem, 1.85vw, 1.65rem); font-weight: 600; line-height: 1.45; animation: popFeedback 0.2s ease; }
-    .feedback.ok { background: var(--ok-bg); border: 2.5px solid var(--ok-border); color: var(--ok-text); }
-    .feedback.err { background: var(--err-bg); border: 2.5px solid var(--err-border); color: var(--err-text); }
-    @keyframes popFeedback { from { transform: scale(0.98); opacity: 0.6; } to { transform: scale(1); opacity: 1; } }
-    .bottom-actions { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; padding-top: 10px; border-top: 2px solid #e2e8f0; }
-    .speaking-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 18px; }
-    .speak-card { background: var(--surface-soft); border: 2px solid var(--border); border-radius: 18px; padding: 20px; display: flex; flex-direction: column; gap: 10px; }
-    .speak-unit { font-size: 1.25rem; font-weight: 700; color: var(--primary-dark); }
-    .speak-q { font-size: clamp(1.3rem, 1.9vw, 1.7rem); font-weight: 700; line-height: 1.35; }
-    .speak-fu { font-size: clamp(1.1rem, 1.55vw, 1.35rem); font-weight: 600; color: var(--muted); }
-    .speak-a { font-size: clamp(1.2rem, 1.75vw, 1.55rem); font-weight: 600; color: var(--teal); line-height: 1.4; }
-    .summary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin: 18px 0; }
-    .stat-box { background: var(--surface-soft); border: 2px solid var(--border); border-radius: 18px; padding: 20px; text-align: center; }
-    .stat-box strong { display: block; font-size: clamp(1.8rem, 3vw, 2.5rem); color: var(--primary-dark); }
-    .stat-box span { font-size: clamp(1.1rem, 1.5vw, 1.35rem); font-weight: 600; color: var(--muted); }
+    .input-row input { flex: 1; min-width: 260px; padding: 16px 20px; font-size: 1.4rem; }
+
+    /* Matching & Memory Flip Games */
+    .match-board { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; margin-top: 8px; }
+    .match-col { display: flex; flex-direction: column; gap: 12px; }
+    .match-col-title { font-size: 1.2rem; font-weight: 700; color: var(--primary-dark); margin-bottom: 4px; }
+    .match-tile {
+      width: 100%; text-align: left; padding: 16px 20px; border-radius: 14px;
+      border: 2px solid var(--border); background: var(--surface-soft); color: var(--text);
+      font-family: inherit; font-size: 1.3rem; font-weight: 700; cursor: pointer; transition: transform 0.1s ease, all 0.14s ease;
+    }
+    .match-tile:active:not(:disabled) { transform: scale(0.97); }
+    .match-tile:hover:not(:disabled) { border-color: var(--primary); background: #eff6ff; }
+    .match-tile.selected { border-color: var(--primary); background: #dbeafe; box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.2); }
+    .match-tile.matched { border-color: var(--ok-border); background: var(--ok-bg); color: var(--ok-text); opacity: 0.85; }
+    .match-tile.wrong-flash { border-color: var(--err-border); background: var(--err-bg); color: var(--err-text); }
+
+    .memory-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; margin-top: 8px; }
+    .memory-card {
+      min-height: 132px; padding: 18px; border-radius: 16px; border: 2.5px solid var(--border);
+      background: linear-gradient(135deg, #eff6ff, #f0fdfa); color: var(--primary-dark);
+      font-family: inherit; font-size: 1.32rem; font-weight: 700; cursor: pointer;
+      display: flex; align-items: center; justify-content: center; text-align: center; line-height: 1.35;
+      transition: transform 0.14s ease, all 0.16s ease;
+    }
+    .memory-card:active:not(:disabled) { transform: scale(0.95); }
+    .memory-card:hover:not(:disabled) { border-color: var(--primary); transform: translateY(-2px); }
+    .memory-card.revealed { background: #ffffff; border-color: var(--primary); color: var(--text); }
+    .memory-card.matched { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok-text); }
+
+    .feedback { margin-top: 18px; padding: 18px 22px; border-radius: 16px; font-size: 1.28rem; font-weight: 600; line-height: 1.5; }
+    .feedback.ok { background: var(--ok-bg); border: 2px solid var(--ok-border); color: var(--ok-text); }
+    .feedback.err { background: var(--err-bg); border: 2px solid var(--err-border); color: var(--err-text); }
+
+    /* AI Intervention Box */
+    .ai-box {
+      margin-top: 14px; background: var(--ai-bg); border: 2px solid var(--ai-border); color: var(--ai-text);
+      border-radius: 16px; padding: 18px 22px; line-height: 1.55; font-size: 1.2rem;
+    }
+    .ai-badge {
+      display: inline-flex; align-items: center; gap: 6px; background: #0284c7; color: #fff;
+      font-size: 1.05rem; font-weight: 700; padding: 4px 12px; border-radius: 999px; margin-bottom: 10px;
+    }
+    .ai-error-item {
+      background: #fff; border: 1.5px solid #bae6fd; border-radius: 14px; padding: 16px 18px; margin-top: 12px;
+      color: var(--text);
+    }
+
+    /* Speaking Duolingo Color Coding */
+    .speaking-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 20px; }
+    .speak-card { background: var(--surface-soft); border: 2px solid var(--border); border-radius: 18px; padding: 20px; display: flex; flex-direction: column; gap: 12px; }
+    .speak-unit { font-size: 1.15rem; font-weight: 700; color: var(--primary-dark); }
+    .speak-q { font-size: 1.45rem; font-weight: 700; line-height: 1.4; }
+    .speak-a { font-size: 1.22rem; font-weight: 600; color: var(--teal); line-height: 1.45; }
+
+    .duo-result {
+      background: #fff; border: 2px solid #cbd5e1; border-radius: 14px; padding: 14px;
+      min-height: 60px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
+    }
+    .duo-word {
+      padding: 6px 13px; border-radius: 10px; font-weight: 700; font-size: 1.25rem; border: 2px solid;
+    }
+    .duo-green { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok-text); }
+    .duo-yellow { background: var(--warn-bg); border-color: var(--warn-border); color: var(--warn-text); }
+    .duo-orange { background: var(--mid-bg); border-color: var(--mid-border); color: var(--mid-text); }
+    .duo-red { background: var(--err-bg); border-color: var(--err-border); color: var(--err-text); }
+
+    .bottom-actions { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; padding-top: 18px; border-top: 2px solid #e2e8f0; }
   </style>
 </head>
 <body>
+  <div class="menu-backdrop" id="menuBackdrop"></div>
+  <aside class="menu-drawer" id="menuDrawer" aria-label="Menu chức năng">
+    <div class="menu-head">
+      <h2>☰ Menu</h2>
+      <button type="button" class="btn" id="closeMenuBtn" style="padding:8px 14px; font-size:1.1rem;">✕ Đóng</button>
+    </div>
+
+    <div class="menu-topic expanded" id="topicDisplay">
+      <button type="button" class="menu-topic-btn" data-topic="topicDisplay">
+        <span>🖥️ Màn hình &amp; Cảm ứng / Âm thanh</span>
+        <span>▾</span>
+      </button>
+      <div class="menu-topic-body">
+        <button type="button" class="btn primary" id="menuFullscreenBtn">⛶ Bật / Tắt Full Screen</button>
+        <button type="button" class="btn" id="menuSoundBtn">🔊 Hiệu ứng âm thanh: Bật</button>
+        <button type="button" class="btn" id="menuHapticBtn">📳 Phản hồi cảm ứng (Rung): Bật</button>
+      </div>
+    </div>
+
+    <div class="menu-topic" id="topicNav">
+      <button type="button" class="menu-topic-btn" data-topic="topicNav">
+        <span>🧭 Chuyển nhanh khu vực</span>
+        <span>▸</span>
+      </button>
+      <div class="menu-topic-body">
+        <button type="button" class="btn" id="menuGoLearnBtn">📚 Kiến thức (Từ vựng &amp; Ngữ pháp)</button>
+        <button type="button" class="btn" id="menuGoGameBtn">🎮 Trò chơi &amp; Bài tập</button>
+        <button type="button" class="btn" id="menuGoSpeakBtn">🎤 Luyện Speaking theo Unit</button>
+      </div>
+    </div>
+
+    <div class="menu-topic" id="topicHiddenTools">
+      <button type="button" class="menu-topic-btn" data-topic="topicHiddenTools">
+        <span>⚙️ Tiện ích ẩn &amp; Chẩn đoán</span>
+        <span>▸</span>
+      </button>
+      <div class="menu-topic-body">
+        <button type="button" class="btn teal" id="menuAiErrorsBtn">🤖 Xem phân tích lỗi sai (AI)</button>
+        <button type="button" class="btn" id="menuResetSessionBtn">🔄 Làm mới lượt hiện tại</button>
+      </div>
+    </div>
+  </aside>
+
   <div class="app-shell">
     <header class="topbar">
       <div>
         <h1 id="pageTitle">Global Success 5 – First Semester Review</h1>
         <p id="pageSub">Ôn tập cuối Học kỳ 1 (Starter & Units 1–10)</p>
       </div>
-      <div class="hud">
-        <div id="hudStats" style="display:flex; flex-wrap:wrap; gap:10px;"></div>
-        <button type="button" class="btn" id="soundBtn" style="padding:10px 18px; font-size:1.15rem;">🔊 Âm thanh: Bật</button>
+      <div class="top-actions">
+        <button type="button" class="btn" id="quickFullscreenBtn" style="padding:10px 16px; font-size:1.15rem;">⛶ Full Screen</button>
+        <button type="button" class="btn" id="soundBtn" style="padding:10px 16px; font-size:1.15rem;">🔊 Âm thanh: Bật</button>
+        <button type="button" class="btn primary" id="openMenuBtn" style="padding:10px 18px; font-size:1.15rem;">☰ Menu</button>
       </div>
     </header>
-    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+
     <main class="stage" id="stage"></main>
   </div>
 
   <script>
     (function () {
-      const QUESTIONS = [
-        // Odd One Out (Exercise 3)
-        { id: "ex3-1", unit: "Unit 1 & 8", cat: "vocab", section: "Odd One Out", type: "mc", prompt: "Chọn từ khác loại (Odd one out):", options: ["swimming", "map", "table tennis", "baseball"], answer: 1, explain: "'map' (bản đồ) là đồ dùng; 'swimming', 'table tennis', 'baseball' là các môn thể thao." },
-        { id: "ex3-2", unit: "Unit 1 & 3", cat: "vocab", section: "Odd One Out", type: "mc", prompt: "Chọn từ khác loại (Odd one out):", options: ["Vietnamese", "Japanese", "dolphin", "American"], answer: 2, explain: "'dolphin' (cá heo) là con vật; 'Vietnamese', 'Japanese', 'American' là quốc tịch." },
-        { id: "ex3-3", unit: "Unit 3 & 8", cat: "vocab", section: "Odd One Out", type: "mc", prompt: "Chọn từ khác loại (Odd one out):", options: ["above", "under", "friendly", "beside"], answer: 2, explain: "'friendly' (thân thiện) là tính từ chỉ tính cách; 'above', 'under', 'beside' là giới từ chỉ vị trí." },
-        { id: "ex3-4", unit: "Unit 1 & 9", cat: "vocab", section: "Odd One Out", type: "mc", prompt: "Chọn từ khác loại (Odd one out):", options: ["aquarium", "campsite", "sandwich", "theatre"], answer: 2, explain: "'sandwich' là đồ ăn; 'aquarium', 'campsite', 'theatre' là các địa điểm." },
-        { id: "ex3-5", unit: "Unit 4 & 9", cat: "vocab", section: "Odd One Out", type: "mc", prompt: "Chọn từ khác loại (Odd one out):", options: ["always", "never", "usually", "yesterday"], answer: 3, explain: "'yesterday' (hôm qua) chỉ thời gian quá khứ; 'always', 'never', 'usually' là trạng từ tần suất." },
-        { id: "ex3-6", unit: "Unit 1 & 2", cat: "vocab", section: "Odd One Out", type: "mc", prompt: "Chọn từ khác loại (Odd one out):", options: ["flat", "grade", "house", "tower"], answer: 1, explain: "'grade' là khối học; 'flat', 'house', 'tower' là nơi ở / tòa nhà." },
+      "use strict";
 
-        // Drag & Drop Letters (Exercise 4)
-        { id: "ex4-1", unit: "Unit 3", cat: "vocab", section: "Drag & Drop Letters", type: "dragdrop", prompt: "Kéo thả hoặc bấm các thẻ chữ cái để tạo từ đúng (hay giúp đỡ):", tokens: ["L", "U", "F", "P", "L", "E", "H"], joinWith: "", answer: "HELPFUL", explain: "Từ đúng: 'helpful' (hay giúp đỡ)." },
-        { id: "ex4-2", unit: "Unit 7", cat: "vocab", section: "Drag & Drop Letters", type: "dragdrop", prompt: "Kéo thả hoặc bấm các thẻ chữ cái để tạo từ đúng (thú vị):", tokens: ["G", "N", "I", "T", "S", "E", "R", "E", "T", "N", "I"], joinWith: "", answer: "INTERESTING", explain: "Từ đúng: 'interesting' (thú vị)." },
-        { id: "ex4-3", unit: "Unit 7", cat: "vocab", section: "Drag & Drop Letters", type: "dragdrop", prompt: "Kéo thả hoặc bấm các thẻ chữ cái để tạo từ đúng (hữu ích):", tokens: ["L", "U", "F", "E", "S", "U"], joinWith: "", answer: "USEFUL", explain: "Từ đúng: 'useful' (hữu ích)." },
-        { id: "ex4-4", unit: "Unit 8", cat: "vocab", section: "Drag & Drop Letters", type: "dragdrop", prompt: "Kéo thả hoặc bấm các thẻ chữ cái để tạo từ đúng (bút sáp màu):", tokens: ["N", "O", "Y", "A", "R", "C"], joinWith: "", answer: "CRAYON", explain: "Từ đúng: 'crayon' (bút sáp màu)." },
-        { id: "ex4-5", unit: "Unit 9", cat: "vocab", section: "Drag & Drop Letters", type: "dragdrop", prompt: "Kéo thả hoặc bấm các thẻ chữ cái để tạo từ đúng (lửa trại):", tokens: ["E", "R", "I", "F", "P", "M", "A", "C"], joinWith: "", answer: "CAMPFIRE", explain: "Từ đúng: 'campfire' (lửa trại)." },
-        { id: "ex4-6", unit: "Unit 10", cat: "vocab", section: "Drag & Drop Letters", type: "dragdrop", prompt: "Kéo thả hoặc bấm các thẻ từ để tạo cụm từ đúng (trồng cây):", tokens: ["plant", "trees"], joinWith: " ", answer: "plant trees", explain: "Cụm từ đúng: 'plant trees' (trồng cây)." },
+      // ==================== 1. CURRICULUM DATA (GLOBAL SUCCESS 5 - 10 UNITS) ====================
+      const VOCAB_LIST = [
+        { word: "hello / hi", pos: "interj", unit: "Starter", meaning: "xin chào", ex: "Hello! Nice to see you again." },
+        { word: "school / grade", pos: "n", unit: "Starter", meaning: "trường học / khối lớp", ex: "I study in Grade 5." },
 
-        // Vocabulary Meaning (Exercise 5)
-        { id: "ex5-1", unit: "Unit 5", cat: "vocab", section: "Vocabulary Meaning", type: "mc", prompt: "'gardener' có nghĩa tiếng Việt là gì?", options: ["người làm vườn", "nông thôn", "tầng hai", "hồ dán"], answer: 0, explain: "'gardener' nghĩa là người làm vườn." },
-        { id: "ex5-2", unit: "Unit 1", cat: "vocab", section: "Vocabulary Meaning", type: "mc", prompt: "'countryside' có nghĩa tiếng Việt là gì?", options: ["nông thôn", "thủy cung", "các tòa nhà cổ", "hồ dán"], answer: 0, explain: "'countryside' nghĩa là nông thôn." },
-        { id: "ex5-3", unit: "Unit 6", cat: "vocab", section: "Vocabulary Meaning", type: "mc", prompt: "'second floor' có nghĩa tiếng Việt là gì?", options: ["tầng hai", "tầng trệt", "thủy cung", "các tòa nhà cổ"], answer: 0, explain: "'second floor' nghĩa là tầng hai." },
-        { id: "ex5-4", unit: "Unit 8", cat: "vocab", section: "Vocabulary Meaning", type: "mc", prompt: "'glue stick' có nghĩa tiếng Việt là gì?", options: ["hồ dán", "nông thôn", "tầng hai", "người làm vườn"], answer: 0, explain: "'glue stick' nghĩa là hồ dán." },
-        { id: "ex5-5", unit: "Unit 9", cat: "vocab", section: "Vocabulary Meaning", type: "mc", prompt: "'aquarium' có nghĩa tiếng Việt là gì?", options: ["thủy cung", "hồ dán", "các tòa nhà cổ", "nông thôn"], answer: 0, explain: "'aquarium' nghĩa là thủy cung." },
-        { id: "ex5-6", unit: "Unit 10", cat: "vocab", section: "Vocabulary Meaning", type: "mc", prompt: "'old buildings' có nghĩa tiếng Việt là gì?", options: ["các tòa nhà cổ", "thủy cung", "hồ dán", "người làm vườn"], answer: 0, explain: "'old buildings' nghĩa là các tòa nhà cổ." },
+        { word: "city", pos: "n", unit: "Unit 1", meaning: "thành phố", ex: "I live in a big city." },
+        { word: "class", pos: "n", unit: "Unit 1", meaning: "lớp học", ex: "I'm in Class 5A." },
+        { word: "countryside", pos: "n", unit: "Unit 1", meaning: "nông thôn", ex: "I live in the countryside. It is quiet and green." },
+        { word: "dolphin", pos: "n", unit: "Unit 1", meaning: "cá heo", ex: "My favourite animal is a dolphin." },
+        { word: "pink", pos: "adj / n", unit: "Unit 1", meaning: "màu hồng", ex: "Her favourite colour is pink." },
+        { word: "sandwich", pos: "n", unit: "Unit 1", meaning: "bánh mì kẹp", ex: "I'd like a sandwich for lunch." },
+        { word: "table tennis", pos: "n", unit: "Unit 1", meaning: "bóng bàn", ex: "My favourite sport is table tennis." },
 
-        // Fill in the Blank (Exercise 6)
-        { id: "ex6-1", unit: "Unit 1", cat: "vocab", section: "Fill in the Blank", type: "mc", prompt: "I live in the _______. It is quiet and green.", options: ["countryside", "active", "yesterday", "Because"], answer: 0, explain: "Điền 'countryside' (nông thôn)." },
-        { id: "ex6-2", unit: "Unit 3", cat: "vocab", section: "Fill in the Blank", type: "mc", prompt: "She plays sports every day. My sister is very _______.", options: ["under", "active", "yesterday", "Because"], answer: 1, explain: "Điền 'active' (năng động)." },
-        { id: "ex6-3", unit: "Unit 4", cat: "vocab", section: "Fill in the Blank", type: "mc", prompt: "We _______ go to the park on Sunday.", options: ["usually", "aquarium", "above", "Australian"], answer: 0, explain: "Điền trạng từ tần suất 'usually' (thường xuyên)." },
-        { id: "ex6-4", unit: "Unit 9", cat: "vocab", section: "Fill in the Blank", type: "mc", prompt: "We saw many colourful fish at the _______.", options: ["aquarium", "above", "beside", "Australian"], answer: 0, explain: "Điền 'aquarium' (thủy cung)." },
-        { id: "ex6-5", unit: "Unit 8", cat: "vocab", section: "Fill in the Blank", type: "mc", prompt: "The cat is sleeping _______ the table.", options: ["under", "above", "yesterday", "Because"], answer: 0, explain: "Điền 'under' (ở dưới cái bàn)." },
-        { id: "ex6-6", unit: "Unit 8", cat: "vocab", section: "Fill in the Blank", type: "mc", prompt: "The world map is hanging _______ the board.", options: ["above", "countryside", "yesterday", "Australian"], answer: 0, explain: "Điền 'above' (ở phía trên bảng)." },
-        { id: "ex6-7", unit: "Unit 8", cat: "vocab", section: "Fill in the Blank", type: "mc", prompt: "Hung sits _______ Mai in the classroom.", options: ["beside", "usually", "active", "Because"], answer: 0, explain: "Điền 'beside' (bên cạnh)." },
-        { id: "ex6-8", unit: "Unit 9", cat: "vocab", section: "Fill in the Blank", type: "mc", prompt: "Mai was at the library _______.", options: ["usually", "yesterday", "active", "Because"], answer: 1, explain: "Điền 'yesterday' (hôm qua)." },
-        { id: "ex6-9", unit: "Unit 3", cat: "vocab", section: "Fill in the Blank", type: "mc", prompt: "Mr. Smith is _______. He comes from Sydney.", options: ["Australian", "under", "yesterday", "Because"], answer: 0, explain: "Điền 'Australian' (người Úc)." },
-        { id: "ex6-10", unit: "Unit 7", cat: "vocab", section: "Fill in the Blank", type: "mc", prompt: "Why does he like playing games? – _______ he thinks it's fun.", options: ["Because", "under", "beside", "yesterday"], answer: 0, explain: "Trả lời câu hỏi 'Why' bắt đầu bằng 'Because'." },
+        { word: "building", pos: "n", unit: "Unit 2", meaning: "tòa nhà", ex: "Do you live in this building?" },
+        { word: "flat", pos: "n", unit: "Unit 2", meaning: "căn hộ", ex: "I live in that flat." },
+        { word: "house", pos: "n", unit: "Unit 2", meaning: "ngôi nhà", ex: "We live in a small house." },
+        { word: "tower", pos: "n", unit: "Unit 2", meaning: "tòa tháp", ex: "They live in a tall tower in the city." },
+        { word: "address", pos: "n", unit: "Unit 2", meaning: "địa chỉ", ex: "What's your address? – It's 50 Hoa Binh Street." },
+        { word: "fifteen / sixteen", pos: "num", unit: "Unit 2", meaning: "số 15 / số 16", ex: "I live at fifteen Ba Dinh Street." },
 
-        // Grammar Multiple Choice (Exercise 7 & Starter)
-        { id: "ex7-0", unit: "Starter", cat: "grammar", section: "Multiple Choice", type: "mc", prompt: "Where _______ you from? – I'm from Viet Nam.", options: ["be", "are", "is", "am"], answer: 1, explain: "Chủ ngữ 'you' đi với 'are'." },
-        { id: "ex7-1", unit: "Unit 3", cat: "grammar", section: "Multiple Choice", type: "mc", prompt: "What _______ she like? – She's friendly and helpful.", options: ["are", "does", "is", "do"], answer: 2, explain: "Hỏi tính cách với 'she' dùng 'What is she like?'." },
-        { id: "ex7-2", unit: "Unit 3", cat: "grammar", section: "Multiple Choice", type: "mc", prompt: "What nationality _______ he? – He's Japanese.", options: ["is", "do", "am", "are"], answer: 0, explain: "Chủ ngữ 'he' đi với 'is'." },
-        { id: "ex7-3", unit: "Unit 2", cat: "grammar", section: "Multiple Choice", type: "mc", prompt: "What's your _______? – It's 50 Hoa Binh Street.", options: ["name", "address", "age", "school"], answer: 1, explain: "Hỏi địa chỉ dùng 'address'." },
-        { id: "ex7-4", unit: "Unit 4", cat: "grammar", section: "Multiple Choice", type: "mc", prompt: "She often _______ the violin at the weekend.", options: ["play", "plays", "playing", "played"], answer: 1, explain: "Thì hiện tại đơn với 'She' -> 'plays'." },
-        { id: "ex7-5", unit: "Unit 5", cat: "grammar", section: "Multiple Choice", type: "mc", prompt: "What would you like to _______ in the future?", options: ["be", "is", "are", "am"], answer: 0, explain: "Sau 'would like to' dùng động từ nguyên mẫu 'be'." },
-        { id: "ex7-6", unit: "Unit 6", cat: "grammar", section: "Multiple Choice", type: "mc", prompt: "Go along the corridor and _______ left.", options: ["turn", "turned", "turning", "turns"], answer: 0, explain: "Câu mệnh lệnh chỉ đường dùng động từ nguyên mẫu 'turn'." },
-        { id: "ex7-7", unit: "Unit 6", cat: "grammar", section: "Multiple Choice", type: "mc", prompt: "Is the library _______ the second floor?", options: ["on", "at", "in", "to"], answer: 0, explain: "Dùng giới từ 'on' trước tầng: 'on the second floor'." },
-        { id: "ex7-8", unit: "Unit 7", cat: "grammar", section: "Multiple Choice", type: "mc", prompt: "He likes _______ maths problems because it's useful.", options: ["solve", "solves", "solving", "solved"], answer: 2, explain: "Dùng dạng V-ing 'solving' sau 'likes'." },
-        { id: "ex7-9", unit: "Unit 8", cat: "grammar", section: "Multiple Choice", type: "mc", prompt: "_______ crayon is this? – It's Bill's.", options: ["Who", "Where", "What", "Whose"], answer: 3, explain: "Hỏi sở hữu dùng 'Whose'." },
-        { id: "ex7-10", unit: "Unit 10", cat: "grammar", section: "Multiple Choice", type: "mc", prompt: "Did they _______ to Ba Na Hills last Sunday?", options: ["went", "go", "going", "goes"], answer: 1, explain: "Sau trợ động từ 'Did' dùng động từ nguyên mẫu 'go'." },
+        { word: "American", pos: "adj / n", unit: "Unit 3", meaning: "người Mỹ / thuộc Mỹ", ex: "She is American." },
+        { word: "Australian", pos: "adj / n", unit: "Unit 3", meaning: "người Úc / thuộc Úc", ex: "Mr. Smith is Australian. He comes from Sydney." },
+        { word: "Japanese", pos: "adj / n", unit: "Unit 3", meaning: "người Nhật / thuộc Nhật", ex: "He's from Japan. He's Japanese." },
+        { word: "Malaysian", pos: "adj / n", unit: "Unit 3", meaning: "người Malaysia / thuộc Malaysia", ex: "My new friend is Malaysian." },
+        { word: "active", pos: "adj", unit: "Unit 3", meaning: "năng động, hăng hái", ex: "She plays sports every day. My sister is very active." },
+        { word: "clever", pos: "adj", unit: "Unit 3", meaning: "thông minh, lanh lợi", ex: "He is clever and gets good marks." },
+        { word: "friendly", pos: "adj", unit: "Unit 3", meaning: "thân thiện", ex: "She's friendly and helpful." },
+        { word: "helpful", pos: "adj", unit: "Unit 3", meaning: "hay giúp đỡ", ex: "My new classmate is very helpful." },
 
-        // Type Answer: Past Simple, Possessive Pronouns, Error Correction (Exercises 8, 9, 10)
-        { id: "ex8-1", unit: "Unit 9 & 10", cat: "grammar", section: "Type Answer", type: "input", prompt: "Viết dạng quá khứ đơn của động từ: play -> _______", accept: ["played"], explain: "Đáp án: 'played'." },
-        { id: "ex8-2", unit: "Unit 10", cat: "grammar", section: "Type Answer", type: "input", prompt: "Viết dạng quá khứ đơn của động từ: visit -> _______", accept: ["visited"], explain: "Đáp án: 'visited'." },
-        { id: "ex8-3", unit: "Unit 10", cat: "grammar", section: "Type Answer", type: "input", prompt: "Viết dạng quá khứ đơn của động từ: plant -> _______", accept: ["planted"], explain: "Đáp án: 'planted'." },
-        { id: "ex8-4", unit: "Unit 9", cat: "grammar", section: "Type Answer", type: "input", prompt: "Viết dạng quá khứ đơn của động từ: jog -> _______", accept: ["jogged"], explain: "Đáp án: 'jogged'." },
-        { id: "ex8-5", unit: "Unit 9 & 10", cat: "grammar", section: "Type Answer", type: "input", prompt: "Viết dạng quá khứ đơn của động từ: watch -> _______", accept: ["watched"], explain: "Đáp án: 'watched'." },
-        { id: "ex8-6", unit: "Unit 9", cat: "grammar", section: "Type Answer", type: "input", prompt: "Viết dạng quá khứ đơn của động từ: listen -> _______", accept: ["listened"], explain: "Đáp án: 'listened'." },
-        { id: "ex8-7", unit: "Unit 10", cat: "grammar", section: "Type Answer", type: "input", prompt: "Viết dạng quá khứ đơn của động từ: walk -> _______", accept: ["walked"], explain: "Đáp án: 'walked'." },
-        { id: "ex8-8", unit: "Unit 9", cat: "grammar", section: "Type Answer", type: "input", prompt: "Viết dạng quá khứ đơn của động từ: ride -> _______", accept: ["rode"], explain: "Đáp án: 'rode' (động từ bất quy tắc)." },
+        { word: "go for a walk", pos: "v phrase", unit: "Unit 4", meaning: "đi dạo", ex: "She often goes for a walk on Sundays." },
+        { word: "play the violin", pos: "v phrase", unit: "Unit 4", meaning: "chơi đàn vĩ cầm", ex: "She often plays the violin at the weekend." },
+        { word: "surf the Internet", pos: "v phrase", unit: "Unit 4", meaning: "lướt mạng", ex: "I sometimes surf the Internet in my free time." },
+        { word: "water the flowers", pos: "v phrase", unit: "Unit 4", meaning: "tưới hoa", ex: "I usually water the flowers at the weekend." },
+        { word: "always / usually", pos: "adv", unit: "Unit 4", meaning: "luôn luôn / thường xuyên", ex: "We usually go to the park on Sunday." },
+        { word: "often / sometimes", pos: "adv", unit: "Unit 4", meaning: "hay, thường / thỉnh thoảng", ex: "I sometimes ride my bike on Saturdays." },
 
-        { id: "ex9-1", unit: "Unit 8", cat: "grammar", section: "Type Answer", type: "input", prompt: "That is Linh's crayon. -> That crayon is _______.", accept: ["hers"], explain: "Đại từ sở hữu chỉ nữ giới (Linh) là 'hers'." },
-        { id: "ex9-2", unit: "Unit 8", cat: "grammar", section: "Type Answer", type: "input", prompt: "This is Phong's set square. -> This set square is _______.", accept: ["his"], explain: "Đại từ sở hữu chỉ nam giới (Phong) là 'his'." },
-        { id: "ex9-3", unit: "Unit 8", cat: "grammar", section: "Type Answer", type: "input", prompt: "Is that Mai's pencil sharpener? -> Is that pencil sharpener _______?", accept: ["hers"], explain: "Đại từ sở hữu chỉ nữ giới (Mai) là 'hers'." },
-        { id: "ex9-4", unit: "Unit 8", cat: "grammar", section: "Type Answer", type: "input", prompt: "These are Tony's notebooks. -> These notebooks are _______.", accept: ["his"], explain: "Đại từ sở hữu chỉ nam giới (Tony) là 'his'." },
+        { word: "firefighter", pos: "n", unit: "Unit 5", meaning: "lính cứu hỏa", ex: "A firefighter helps put out fires." },
+        { word: "gardener", pos: "n", unit: "Unit 5", meaning: "người làm vườn", ex: "I'd like to be a gardener and grow flowers." },
+        { word: "reporter", pos: "n", unit: "Unit 5", meaning: "phóng viên", ex: "A reporter likes to report the news." },
+        { word: "writer", pos: "n", unit: "Unit 5", meaning: "nhà văn", ex: "I'd like to be a writer and write stories." },
+        { word: "grow flowers", pos: "v phrase", unit: "Unit 5", meaning: "trồng hoa", ex: "He'd like to grow flowers." },
+        { word: "report the news", pos: "v phrase", unit: "Unit 5", meaning: "đưa tin", ex: "She'd like to report the news." },
+        { word: "teach children", pos: "v phrase", unit: "Unit 5", meaning: "dạy trẻ em", ex: "I'd like to teach children." },
+        { word: "write stories", pos: "v phrase", unit: "Unit 5", meaning: "viết truyện", ex: "She'd like to write stories." },
 
-        { id: "ex10-1", unit: "Unit 2", cat: "grammar", section: "Type Answer", type: "input", prompt: "Sửa lỗi sai trong câu 'Where do she live?' (Nhập từ đúng thay cho 'do')", accept: ["does"], explain: "Chủ ngữ 'she' dùng trợ động từ 'does'." },
-        { id: "ex10-2", unit: "Unit 4", cat: "grammar", section: "Type Answer", type: "input", prompt: "Sửa lỗi sai trong câu 'My sister like cooking in her free time.' (Nhập từ đúng thay cho 'like')", accept: ["likes"], explain: "Chủ ngữ số ít 'My sister' ở hiện tại đơn -> 'likes'." },
-        { id: "ex10-3", unit: "Unit 10", cat: "grammar", section: "Type Answer", type: "input", prompt: "Sửa lỗi sai trong câu 'Did they went to Ba Na Hills yesterday?' (Nhập từ đúng thay cho 'went')", accept: ["go"], explain: "Sau 'Did' dùng động từ nguyên mẫu 'go'." },
-        { id: "ex10-4", unit: "Unit 8", cat: "grammar", section: "Type Answer", type: "input", prompt: "Sửa lỗi sai trong câu 'Whose crayons is these?' (Nhập từ đúng thay cho 'is')", accept: ["are"], explain: "Danh từ số nhiều 'crayons' / 'these' đi với 'are'." },
-        { id: "ex10-5", unit: "Unit 9", cat: "grammar", section: "Type Answer", type: "input", prompt: "Sửa lỗi sai trong câu 'No, we wasn't.' (Nhập từ đúng thay cho 'wasn't')", accept: ["weren't", "werent"], explain: "Chủ ngữ 'we' ở quá khứ phủ định dùng 'weren't'." },
-        { id: "ex10-6", unit: "Unit 10", cat: "grammar", section: "Type Answer", type: "input", prompt: "Sửa lỗi sai trong câu 'We planted trees and walk around the lake.' (Nhập từ đúng thay cho 'walk')", accept: ["walked"], explain: "Hai động từ nối nhau bằng 'and' trong quá khứ đều chia quá khứ đơn: 'walked'." },
+        { word: "ground floor", pos: "n phrase", unit: "Unit 6", meaning: "tầng trệt", ex: "The music room is on the ground floor." },
+        { word: "first floor", pos: "n phrase", unit: "Unit 6", meaning: "tầng một", ex: "The library is on the first floor." },
+        { word: "second floor", pos: "n phrase", unit: "Unit 6", meaning: "tầng hai", ex: "The music room is on the second floor." },
+        { word: "third floor", pos: "n phrase", unit: "Unit 6", meaning: "tầng ba", ex: "The art room is on the third floor." },
+        { word: "go along", pos: "v phrase", unit: "Unit 6", meaning: "đi dọc theo", ex: "Go along the corridor and turn left." },
+        { word: "go past", pos: "v phrase", unit: "Unit 6", meaning: "đi ngang qua", ex: "Go past the library and turn right." },
+        { word: "go upstairs / downstairs", pos: "v phrase", unit: "Unit 6", meaning: "lên lầu / xuống lầu", ex: "Go upstairs. It's on the first floor." },
+        { word: "corridor", pos: "n", unit: "Unit 6", meaning: "hành lang", ex: "Go along the corridor and turn left." },
 
-        // True / False Reading (Exercise 14)
-        { id: "ex14-1", unit: "Unit 4", cat: "grammar", section: "True / False", type: "tf", prompt: "Đọc đoạn văn của Lan: 'I go to school at seven.' -> Nhận định: She goes to school at six o'clock.", answer: false, explain: "FALSE — Lan đi học lúc 7 giờ (seven), không phải 6 giờ." },
-        { id: "ex14-2", unit: "Unit 1", cat: "grammar", section: "True / False", type: "tf", prompt: "Đọc đoạn văn của Lan: 'My favourite subject is Music.' -> Nhận định: Her favourite subject is Music.", answer: true, explain: "TRUE — Môn yêu thích của Lan là Music." },
-        { id: "ex14-3", unit: "Unit 4", cat: "grammar", section: "True / False", type: "tf", prompt: "Đọc đoạn văn của Lan: 'On Mondays, I have Maths, English and Music.' -> Nhận định: She has Maths, English and Music on Mondays.", answer: true, explain: "TRUE — Vào thứ Hai Lan có Maths, English và Music." },
-        { id: "ex14-4", unit: "Unit 4", cat: "grammar", section: "True / False", type: "tf", prompt: "Đọc đoạn văn của Lan: 'On Saturdays, I usually play football with my brother.' -> Nhận định: She plays football with her friends on Saturdays.", answer: false, explain: "FALSE — Lan chơi bóng đá với anh/em trai (brother), không phải bạn bè." },
-        { id: "ex14-5", unit: "Unit 4", cat: "grammar", section: "True / False", type: "tf", prompt: "Đọc đoạn văn của Lan: 'On Sundays, I always listen to music at home.' -> Nhận định: She listens to music at school on Sundays.", answer: false, explain: "FALSE — Lan nghe nhạc ở nhà (at home) vào Chủ nhật." },
+        { word: "do projects", pos: "v phrase", unit: "Unit 7", meaning: "làm dự án", ex: "She likes doing projects." },
+        { word: "play games", pos: "v phrase", unit: "Unit 7", meaning: "chơi trò chơi", ex: "He likes playing games." },
+        { word: "read books", pos: "v phrase", unit: "Unit 7", meaning: "đọc sách", ex: "He likes reading books because it's interesting." },
+        { word: "solve maths problems", pos: "v phrase", unit: "Unit 7", meaning: "giải bài toán", ex: "Solving maths problems is useful." },
+        { word: "interesting", pos: "adj", unit: "Unit 7", meaning: "thú vị", ex: "He likes reading books because it's interesting." },
+        { word: "useful", pos: "adj", unit: "Unit 7", meaning: "hữu ích", ex: "Solving maths problems is useful." },
+        { word: "easy / difficult", pos: "adj", unit: "Unit 7", meaning: "dễ / khó", ex: "She thinks reading books is easy." },
+        { word: "fun", pos: "adj / n", unit: "Unit 7", meaning: "vui nhộn / niềm vui", ex: "He thinks playing games is fun." },
+        { word: "good for group work", pos: "adj phrase", unit: "Unit 7", meaning: "tốt cho làm việc nhóm", ex: "Doing projects is good for group work." },
 
-        // Drag & Drop Sentence Ordering (Exercise 15)
-        { id: "ex15-1", unit: "Unit 6", cat: "grammar", section: "Drag & Drop Sentence", type: "dragdrop", prompt: "Kéo thả hoặc bấm các thẻ từ để sắp xếp thành câu đúng:", tokens: ["library", "is", "The", "ground floor", "on", "the", "."], joinWith: " ", answer: "The library is on the ground floor .", explain: "Câu đúng: The library is on the ground floor." },
-        { id: "ex15-2", unit: "Unit 4", cat: "grammar", section: "Drag & Drop Sentence", type: "dragdrop", prompt: "Kéo thả hoặc bấm các thẻ từ để sắp xếp thành câu hỏi đúng:", tokens: ["she", "What", "like", "in", "free time", "does", "her", "?"], joinWith: " ", answer: "What does she like in her free time ?", explain: "Câu hỏi đúng: What does she like in her free time?" },
-        { id: "ex15-3", unit: "Unit 8", cat: "grammar", section: "Drag & Drop Sentence", type: "dragdrop", prompt: "Kéo thả hoặc bấm các thẻ từ để sắp xếp thành câu hỏi đúng:", tokens: ["crayons", "Whose", "these", "are", "?"], joinWith: " ", answer: "Whose crayons are these ?", explain: "Câu hỏi đúng: Whose crayons are these?" },
-        { id: "ex15-4", unit: "Unit 9", cat: "grammar", section: "Drag & Drop Sentence", type: "dragdrop", prompt: "Kéo thả hoặc bấm các thẻ từ để sắp xếp thành câu đúng:", tokens: ["were", "We", "aquarium", "at", "yesterday", "the", "."], joinWith: " ", answer: "We were at the aquarium yesterday .", explain: "Câu đúng: We were at the aquarium yesterday." },
-        { id: "ex15-5", unit: "Unit 10", cat: "grammar", section: "Drag & Drop Sentence", type: "dragdrop", prompt: "Kéo thả hoặc bấm các thẻ từ để sắp xếp thành câu hỏi đúng:", tokens: ["Hills", "go", "Did", "Ba Na", "they", "to", "?"], joinWith: " ", answer: "Did they go to Ba Na Hills ?", explain: "Câu hỏi đúng: Did they go to Ba Na Hills?" },
+        { word: "crayon", pos: "n", unit: "Unit 8", meaning: "bút sáp màu", ex: "Whose crayon is this? – It's Bill's." },
+        { word: "glue stick", pos: "n", unit: "Unit 8", meaning: "hồ dán", ex: "Pass me the glue stick, please." },
+        { word: "pencil sharpener", pos: "n", unit: "Unit 8", meaning: "gọt bút chì", ex: "It's Mai's pencil sharpener." },
+        { word: "set square", pos: "n", unit: "Unit 8", meaning: "thước ê-ke", ex: "Whose set square is this?" },
+        { word: "above", pos: "prep", unit: "Unit 8", meaning: "ở phía trên", ex: "The map is above the board." },
+        { word: "beside", pos: "prep", unit: "Unit 8", meaning: "bên cạnh", ex: "The map is beside the board." },
+        { word: "in front of", pos: "prep", unit: "Unit 8", meaning: "ở phía trước", ex: "The pens are in front of the clock." },
+        { word: "under", pos: "prep", unit: "Unit 8", meaning: "ở dưới", ex: "The cat is sleeping under the table." },
 
-        // Type Question for Underlined Part (Exercise 16)
-        { id: "ex16-1", unit: "Unit 6", cat: "grammar", section: "Type Question", type: "input", prompt: "Đặt câu hỏi cho phần gạch chân: 'The computer room is [on the third floor].'", accept: ["where is the computer room?", "where is the computer room"], explain: "Đáp án: Where is the computer room?" },
-        { id: "ex16-2", unit: "Unit 7", cat: "grammar", section: "Type Question", type: "input", prompt: "Đặt câu hỏi cho phần gạch chân: 'She likes doing projects [because she thinks it's useful].'", accept: ["why does she like doing projects?", "why does she like doing projects"], explain: "Đáp án: Why does she like doing projects?" },
-        { id: "ex16-3", unit: "Unit 8", cat: "grammar", section: "Type Question", type: "input", prompt: "Đặt câu hỏi cho phần gạch chân: 'It's [Mai's] set square.'", accept: ["whose set square is this?", "whose set square is this"], explain: "Đáp án: Whose set square is this?" },
-        { id: "ex16-4", unit: "Unit 10", cat: "grammar", section: "Type Question", type: "input", prompt: "Đặt câu hỏi cho phần gạch chân: 'They [planted trees] at Bai Dinh Pagoda.'", accept: ["what did they do at bai dinh pagoda?", "what did they do at bai dinh pagoda"], explain: "Đáp án: What did they do at Bai Dinh Pagoda?" }
+        { word: "aquarium", pos: "n", unit: "Unit 9", meaning: "thủy cung", ex: "We saw many colourful fish at the aquarium." },
+        { word: "campsite", pos: "n", unit: "Unit 9", meaning: "khu cắm trại", ex: "We were at the campsite yesterday." },
+        { word: "funfair", pos: "n", unit: "Unit 9", meaning: "hội chợ vui chơi", ex: "Were you at the funfair yesterday?" },
+        { word: "theatre", pos: "n", unit: "Unit 9", meaning: "nhà hát", ex: "We were at the theatre yesterday." },
+        { word: "dance around the campfire", pos: "v phrase", unit: "Unit 9", meaning: "nhảy quanh lửa trại", ex: "We danced around the campfire yesterday." },
+        { word: "listen to music", pos: "v phrase", unit: "Unit 9", meaning: "nghe nhạc", ex: "We listened to music together." },
+        { word: "play chess", pos: "v phrase", unit: "Unit 9", meaning: "chơi cờ vua", ex: "We played chess in the afternoon." },
+        { word: "watch the fish", pos: "v phrase", unit: "Unit 9", meaning: "ngắm cá", ex: "We watched the fish at the aquarium." },
+
+        { word: "Ba Na Hills", pos: "n", unit: "Unit 10", meaning: "Bà Nà Hills", ex: "They went to Ba Na Hills last weekend." },
+        { word: "Bai Dinh Pagoda", pos: "n", unit: "Unit 10", meaning: "Chùa Bái Đính", ex: "We planted trees at Bai Dinh Pagoda." },
+        { word: "Hoan Kiem Lake", pos: "n", unit: "Unit 10", meaning: "Hồ Hoàn Kiếm", ex: "They walked around Hoan Kiem Lake." },
+        { word: "Suoi Tien Theme Park", pos: "n", unit: "Unit 10", meaning: "Công viên văn hóa Suối Tiên", ex: "Did they go to Suoi Tien Theme Park?" },
+        { word: "old buildings", pos: "n phrase", unit: "Unit 10", meaning: "các tòa nhà cổ", ex: "They visited the old buildings on their school trip." },
+        { word: "plant trees", pos: "v phrase", unit: "Unit 10", meaning: "trồng cây", ex: "We planted trees at Bai Dinh Pagoda." },
+        { word: "play games", pos: "v phrase", unit: "Unit 10", meaning: "chơi trò chơi", ex: "They played games in the afternoon." },
+        { word: "walk around the lake", pos: "v phrase", unit: "Unit 10", meaning: "đi dạo quanh hồ", ex: "They walked around the lake in the morning." },
+        { word: "November / December", pos: "n", unit: "Unit 10", meaning: "tháng 11 / tháng 12", ex: "They visited Da Lat last December." }
       ];
 
+      const GRAMMAR_PATTERNS = [
+        {
+          unit: "Starter",
+          title: "Chào hỏi & làm quen đầu năm",
+          pattern: "Nice to see you again! | Where are you from? – I'm from Viet Nam.",
+          rule: "Dùng 'Nice to see you again!' khi gặp lại bạn bè; hỏi quê quán dùng 'Where are you from?'.",
+          ex: "Hello, Nam! Nice to see you again! – Nice to see you too!"
+        },
+        {
+          unit: "Unit 1",
+          title: "Giới thiệu bản thân & sở thích (Present Simple)",
+          pattern: "Can you tell me about yourself? – I'm in ... / I live in the ... | What's your favourite ...? – It's ...",
+          rule: "Dùng thì hiện tại đơn để giới thiệu lớp, nơi sống (in the city / in the countryside) và sở thích (favourite animal/sport/food/colour).",
+          ex: "Can you tell me about yourself? – I'm in Class 5C. I live in the countryside."
+        },
+        {
+          unit: "Unit 2",
+          title: "Nơi ở & địa chỉ nhà (Where / What's your address?)",
+          pattern: "Do you live in this / that ...? – Yes, I do. / No, I don't. | What's your address? – It's ...",
+          rule: "Hỏi nơi ở dùng 'Do you live in this/that + building/flat/house/tower?'. Hỏi địa chỉ dùng 'What's your address?'.",
+          ex: "What's your address? – It's 45 Ba Trieu Street."
+        },
+        {
+          unit: "Unit 3",
+          title: "Quốc tịch & Tính cách (Be + Adj)",
+          pattern: "What nationality is he/she? – He's/She's ... | What's he/she like? – He's/She's + adj.",
+          rule: "'What's ... like?' hỏi tính cách/phẩm chất (friendly, helpful, clever, active), đi với động từ 'to be' (is/am/are).",
+          ex: "What's she like? – She's friendly and helpful."
+        },
+        {
+          unit: "Unit 4",
+          title: "Hoạt động rảnh rỗi & cuối tuần (like + V-ing / Adverbs)",
+          pattern: "What do you like doing in your free time? – I like ... | What do you do at the weekend? – I usually/often/always/sometimes + V...",
+          rule: "Sau 'like' dùng V-ing (playing the violin, surfing the Internet). Trạng từ tần suất đứng trước động từ thường.",
+          ex: "What do you do at the weekend? – I usually listen to music."
+        },
+        {
+          unit: "Unit 5",
+          title: "Nghề nghiệp tương lai & lý do (would like to + V)",
+          pattern: "What would you like to be in the future? – I'd like to be a/an ... | Why would you like to be a ...? – Because I'd like to ...",
+          rule: "Dùng 'would like to + V nguyên mẫu' để nói mong muốn nghề nghiệp và lý do (grow flowers, report the news, teach children, write stories).",
+          ex: "Why would you like to be a gardener? – Because I'd like to grow flowers."
+        },
+        {
+          unit: "Unit 6",
+          title: "Vị trí phòng học & chỉ đường (Imperative + Prepositions)",
+          pattern: "Where's the ...? – It's on the ... floor. | Could you tell me the way to the ..., please? – Go along / past / upstairs / downstairs...",
+          rule: "Tầng lầu dùng giới từ 'on' (on the ground/first/second/third floor). Chỉ đường dùng động từ nguyên mẫu (go, turn).",
+          ex: "Could you tell me the way to the computer room, please? – Go upstairs. It's on the first floor."
+        },
+        {
+          unit: "Unit 7",
+          title: "Hoạt động ở trường & lý do (like + V-ing / think)",
+          pattern: "What school activity does he/she like? – He/She likes + V-ing. | Why does he/she like ...? – Because he/she thinks it's ...",
+          rule: "Ngôi thứ ba số ít ('he/she') thêm '-s/-es' ở 'likes / thinks'. Sau 'likes' dùng V-ing (solving maths problems, doing projects).",
+          ex: "He likes solving maths problems because he thinks it's useful."
+        },
+        {
+          unit: "Unit 8",
+          title: "Vị trí đồ vật & hỏi sở hữu (Whose / his / hers)",
+          pattern: "Where are the ...? – They're + giới từ + ... | Whose ... is this? – It's + tên's / his / hers.",
+          rule: "'his' dùng cho nam; 'hers' dùng cho nữ; đứng cuối câu. Giới từ vị trí gồm above, beside, in front of, under.",
+          ex: "Whose crayon is this? – It's Linh's. (That crayon is hers.)"
+        },
+        {
+          unit: "Unit 9",
+          title: "Địa điểm & hoạt động quá khứ (Past Simple: was/were, did)",
+          pattern: "Were you at the ... yesterday? – Yes, we were. / No, we weren't. | What did you do yesterday? – We + V-ed / V2...",
+          rule: "Dùng 'was/were' cho địa điểm trong quá khứ; câu hỏi/trả lời hoạt động quá khứ dùng 'did' và động từ dạng quá khứ (danced, listened, played, watched).",
+          ex: "What did you do yesterday? – We danced around the campfire."
+        },
+        {
+          unit: "Unit 10",
+          title: "Chuyến đi của trường trong quá khứ (Did they go to...?)",
+          pattern: "Did they go to ...? – Yes, they did. / No, they didn't. | What did they do there? – They + V-ed / V2...",
+          rule: "Sau 'Did' luôn dùng động từ nguyên mẫu ('go'). Trả lời hoạt động đã làm dùng thì quá khứ đơn (visited, planted, played, walked).",
+          ex: "Did they go to Ba Na Hills? – Yes, they did. They visited the old buildings."
+        }
+      ];
+
+      const BASE_QUESTIONS = [
+        { id: "ex3-1", unit: "Unit 1", cat: "vocab", gameKind: "mc", section: "Odd One Out", type: "mc", prompt: "Chọn từ khác loại (Odd one out):", options: ["swimming", "map", "table tennis", "baseball"], answer: 1, explain: "'map' (bản đồ) là đồ dùng; 'swimming', 'table tennis', 'baseball' là môn thể thao." },
+        { id: "ex3-2", unit: "Unit 3", cat: "vocab", gameKind: "mc", section: "Odd One Out", type: "mc", prompt: "Chọn từ khác loại (Odd one out):", options: ["Vietnamese", "Japanese", "dolphin", "American"], answer: 2, explain: "'dolphin' (cá heo) là con vật; các từ còn lại là quốc tịch." },
+        { id: "ex3-3", unit: "Unit 8", cat: "vocab", gameKind: "mc", section: "Odd One Out", type: "mc", prompt: "Chọn từ khác loại (Odd one out):", options: ["above", "under", "friendly", "beside"], answer: 2, explain: "'friendly' là tính từ chỉ tính cách; 'above', 'under', 'beside' là giới từ vị trí." },
+        { id: "ex3-4", unit: "Unit 9", cat: "vocab", gameKind: "mc", section: "Odd One Out", type: "mc", prompt: "Chọn từ khác loại (Odd one out):", options: ["aquarium", "campsite", "sandwich", "theatre"], answer: 2, explain: "'sandwich' là đồ ăn; 'aquarium', 'campsite', 'theatre' là địa điểm." },
+        { id: "ex3-5", unit: "Unit 4", cat: "vocab", gameKind: "mc", section: "Odd One Out", type: "mc", prompt: "Chọn từ khác loại (Odd one out):", options: ["always", "never", "usually", "yesterday"], answer: 3, explain: "'yesterday' chỉ thời gian quá khứ; 'always', 'never', 'usually' là trạng từ tần suất." },
+        { id: "ex3-6", unit: "Unit 2", cat: "vocab", gameKind: "mc", section: "Odd One Out", type: "mc", prompt: "Chọn từ khác loại (Odd one out):", options: ["flat", "grade", "house", "tower"], answer: 1, explain: "'grade' là khối học; 'flat', 'house', 'tower' là nơi ở/tòa nhà." },
+
+        { id: "ex4-1", unit: "Unit 3", cat: "vocab", gameKind: "dragdrop", section: "Ghép chữ cái", type: "dragdrop", prompt: "Ghép các thẻ chữ cái thành từ tiếng Anh nghĩa là 'hay giúp đỡ':", tokens: ["L", "U", "F", "P", "L", "E", "H"], joinWith: "", answer: "HELPFUL", explain: "Từ đúng: 'helpful'." },
+        { id: "ex4-2", unit: "Unit 7", cat: "vocab", gameKind: "dragdrop", section: "Ghép chữ cái", type: "dragdrop", prompt: "Ghép các thẻ chữ cái thành từ tiếng Anh nghĩa là 'thú vị':", tokens: ["G", "N", "I", "T", "S", "E", "R", "E", "T", "N", "I"], joinWith: "", answer: "INTERESTING", explain: "Từ đúng: 'interesting'." },
+        { id: "ex4-3", unit: "Unit 7", cat: "vocab", gameKind: "dragdrop", section: "Ghép chữ cái", type: "dragdrop", prompt: "Ghép các thẻ chữ cái thành từ tiếng Anh nghĩa là 'hữu ích':", tokens: ["L", "U", "F", "E", "S", "U"], joinWith: "", answer: "USEFUL", explain: "Từ đúng: 'useful'." },
+        { id: "ex4-4", unit: "Unit 8", cat: "vocab", gameKind: "dragdrop", section: "Ghép chữ cái", type: "dragdrop", prompt: "Ghép các thẻ chữ cái thành từ tiếng Anh nghĩa là 'bút sáp màu':", tokens: ["N", "O", "Y", "A", "R", "C"], joinWith: "", answer: "CRAYON", explain: "Từ đúng: 'crayon'." },
+        { id: "ex4-5", unit: "Unit 9", cat: "vocab", gameKind: "dragdrop", section: "Ghép chữ cái", type: "dragdrop", prompt: "Ghép các thẻ chữ cái thành từ tiếng Anh nghĩa là 'lửa trại':", tokens: ["E", "R", "I", "F", "P", "M", "A", "C"], joinWith: "", answer: "CAMPFIRE", explain: "Từ đúng: 'campfire'." },
+        { id: "ex4-6", unit: "Unit 10", cat: "vocab", gameKind: "dragdrop", section: "Ghép cụm từ", type: "dragdrop", prompt: "Ghép các thẻ từ thành cụm từ nghĩa là 'trồng cây':", tokens: ["plant", "trees"], joinWith: " ", answer: "plant trees", explain: "Cụm từ đúng: 'plant trees'." },
+
+        { id: "ex5-1", unit: "Unit 5", cat: "vocab", gameKind: "mc", section: "Nghĩa từ vựng", type: "mc", prompt: "'gardener' có nghĩa tiếng Việt là gì?", options: ["người làm vườn", "nông thôn", "tầng hai", "hồ dán"], answer: 0, explain: "'gardener' nghĩa là người làm vườn." },
+        { id: "ex5-3", unit: "Unit 6", cat: "vocab", gameKind: "mc", section: "Nghĩa từ vựng", type: "mc", prompt: "'second floor' có nghĩa tiếng Việt là gì?", options: ["tầng hai", "tầng trệt", "thủy cung", "các tòa nhà cổ"], answer: 0, explain: "'second floor' nghĩa là tầng hai." },
+        { id: "ex5-4", unit: "Unit 8", cat: "vocab", gameKind: "mc", section: "Nghĩa từ vựng", type: "mc", prompt: "'glue stick' có nghĩa tiếng Việt là gì?", options: ["hồ dán", "nông thôn", "tầng hai", "người làm vườn"], answer: 0, explain: "'glue stick' nghĩa là hồ dán." },
+        { id: "ex5-5", unit: "Unit 9", cat: "vocab", gameKind: "mc", section: "Nghĩa từ vựng", type: "mc", prompt: "'aquarium' có nghĩa tiếng Việt là gì?", options: ["thủy cung", "hồ dán", "các tòa nhà cổ", "nông thôn"], answer: 0, explain: "'aquarium' nghĩa là thủy cung." },
+        { id: "ex5-6", unit: "Unit 10", cat: "vocab", gameKind: "mc", section: "Nghĩa từ vựng", type: "mc", prompt: "'old buildings' có nghĩa tiếng Việt là gì?", options: ["các tòa nhà cổ", "thủy cung", "hồ dán", "người làm vườn"], answer: 0, explain: "'old buildings' nghĩa là các tòa nhà cổ." },
+
+        { id: "ex6-1", unit: "Unit 1", cat: "vocab", gameKind: "mc", section: "Điền từ vào chỗ trống", type: "mc", prompt: "I live in the _______. It is quiet and green.", options: ["countryside", "active", "yesterday", "Because"], answer: 0, explain: "Điền 'countryside' (nông thôn)." },
+        { id: "ex6-2", unit: "Unit 3", cat: "vocab", gameKind: "mc", section: "Điền từ vào chỗ trống", type: "mc", prompt: "She plays sports every day. My sister is very _______.", options: ["under", "active", "yesterday", "Because"], answer: 1, explain: "Điền 'active' (năng động)." },
+        { id: "ex6-4", unit: "Unit 9", cat: "vocab", gameKind: "mc", section: "Điền từ vào chỗ trống", type: "mc", prompt: "We saw many colourful fish at the _______.", options: ["aquarium", "above", "beside", "Australian"], answer: 0, explain: "Điền 'aquarium' (thủy cung)." },
+        { id: "ex6-5", unit: "Unit 8", cat: "vocab", gameKind: "mc", section: "Điền từ vào chỗ trống", type: "mc", prompt: "The cat is sleeping _______ the table.", options: ["under", "above", "yesterday", "Because"], answer: 0, explain: "Điền 'under' (ở dưới cái bàn)." },
+        { id: "ex6-8", unit: "Unit 9", cat: "vocab", gameKind: "mc", section: "Điền từ vào chỗ trống", type: "mc", prompt: "Mai was at the library _______.", options: ["usually", "yesterday", "active", "Because"], answer: 1, explain: "Điền 'yesterday' (hôm qua)." },
+        { id: "ex6-9", unit: "Unit 3", cat: "vocab", gameKind: "mc", section: "Điền từ vào chỗ trống", type: "mc", prompt: "Mr. Smith is _______. He comes from Sydney.", options: ["Australian", "under", "yesterday", "Because"], answer: 0, explain: "Điền 'Australian' (người Úc)." },
+
+        { id: "ex7-0", unit: "Starter", cat: "grammar", gameKind: "mc", section: "Trắc nghiệm ngữ pháp", type: "mc", prompt: "Where _______ you from? – I'm from Viet Nam.", options: ["be", "are", "is", "am"], answer: 1, explain: "Chủ ngữ 'you' đi với 'are'." },
+        { id: "ex7-1", unit: "Unit 3", cat: "grammar", gameKind: "mc", section: "Trắc nghiệm ngữ pháp", type: "mc", prompt: "What _______ she like? – She's friendly and helpful.", options: ["are", "does", "is", "do"], answer: 2, explain: "Hỏi tính cách với 'she' dùng 'What is she like?'." },
+        { id: "ex7-2", unit: "Unit 3", cat: "grammar", gameKind: "mc", section: "Trắc nghiệm ngữ pháp", type: "mc", prompt: "What nationality _______ he? – He's Japanese.", options: ["is", "do", "am", "are"], answer: 0, explain: "Chủ ngữ 'he' đi với 'is'." },
+        { id: "ex7-3", unit: "Unit 2", cat: "grammar", gameKind: "mc", section: "Trắc nghiệm ngữ pháp", type: "mc", prompt: "What's your _______? – It's 50 Hoa Binh Street.", options: ["name", "address", "age", "school"], answer: 1, explain: "Hỏi địa chỉ dùng 'address'." },
+        { id: "ex7-4", unit: "Unit 4", cat: "grammar", gameKind: "mc", section: "Trắc nghiệm ngữ pháp", type: "mc", prompt: "She often _______ the violin at the weekend.", options: ["play", "plays", "playing", "played"], answer: 1, explain: "Hiện tại đơn với 'She' -> 'plays'." },
+        { id: "ex7-5", unit: "Unit 5", cat: "grammar", gameKind: "mc", section: "Trắc nghiệm ngữ pháp", type: "mc", prompt: "What would you like to _______ in the future?", options: ["be", "is", "are", "am"], answer: 0, explain: "Sau 'would like to' dùng động từ nguyên mẫu 'be'." },
+        { id: "ex7-6", unit: "Unit 6", cat: "grammar", gameKind: "mc", section: "Trắc nghiệm ngữ pháp", type: "mc", prompt: "Go along the corridor and _______ left.", options: ["turn", "turned", "turning", "turns"], answer: 0, explain: "Câu mệnh lệnh chỉ đường dùng động từ nguyên mẫu 'turn'." },
+        { id: "ex7-7", unit: "Unit 6", cat: "grammar", gameKind: "mc", section: "Trắc nghiệm ngữ pháp", type: "mc", prompt: "Is the library _______ the second floor?", options: ["on", "at", "in", "to"], answer: 0, explain: "Dùng giới từ 'on' trước tầng: 'on the second floor'." },
+        { id: "ex7-8", unit: "Unit 7", cat: "grammar", gameKind: "mc", section: "Trắc nghiệm ngữ pháp", type: "mc", prompt: "He likes _______ maths problems because it's useful.", options: ["solve", "solves", "solving", "solved"], answer: 2, explain: "Dùng dạng V-ing 'solving' sau 'likes'." },
+        { id: "ex7-9", unit: "Unit 8", cat: "grammar", gameKind: "mc", section: "Trắc nghiệm ngữ pháp", type: "mc", prompt: "_______ crayon is this? – It's Bill's.", options: ["Who", "Where", "What", "Whose"], answer: 3, explain: "Hỏi sở hữu dùng 'Whose'." },
+        { id: "ex7-10", unit: "Unit 10", cat: "grammar", gameKind: "mc", section: "Trắc nghiệm ngữ pháp", type: "mc", prompt: "Did they _______ to Ba Na Hills last Sunday?", options: ["went", "go", "going", "goes"], answer: 1, explain: "Sau 'Did' dùng động từ nguyên mẫu 'go'." },
+
+        { id: "ex8-8", unit: "Unit 9", cat: "grammar", gameKind: "input", section: "Quá khứ đơn", type: "input", prompt: "Viết dạng quá khứ đơn của động từ: ride -> _______", accept: ["rode"], explain: "Quá khứ bất quy tắc của 'ride' là 'rode'." },
+        { id: "ex9-1", unit: "Unit 8", cat: "grammar", gameKind: "input", section: "Đại từ sở hữu", type: "input", prompt: "That is Linh's crayon. -> That crayon is _______.", accept: ["hers"], explain: "Đại từ sở hữu chỉ nữ giới (Linh) là 'hers'." },
+        { id: "ex10-1", unit: "Unit 2", cat: "grammar", gameKind: "input", section: "Sửa lỗi sai", type: "input", prompt: "Sửa lỗi sai trong câu 'Where do she live?' (Nhập từ đúng thay cho 'do')", accept: ["does"], explain: "Chủ ngữ 'she' dùng trợ động từ 'does'." },
+        { id: "ex10-3", unit: "Unit 10", cat: "grammar", gameKind: "input", section: "Sửa lỗi sai", type: "input", prompt: "Sửa lỗi sai trong câu 'Did they went to Ba Na Hills yesterday?' (Nhập từ đúng thay cho 'went')", accept: ["go"], explain: "Sau 'Did' dùng động từ nguyên mẫu 'go'." },
+
+        { id: "ex14-1", unit: "Unit 4", cat: "grammar", gameKind: "tf", section: "Đúng / Sai (Lan's Week)", type: "tf", prompt: "Đoạn văn của Lan: 'I go to school at seven.' -> Nhận định: She goes to school at six o'clock.", answer: false, explain: "FALSE — Lan đi học lúc 7 giờ (seven)." },
+        { id: "ex14-2", unit: "Unit 1", cat: "grammar", gameKind: "tf", section: "Đúng / Sai (Lan's Week)", type: "tf", prompt: "Đoạn văn của Lan: 'My favourite subject is Music.' -> Nhận định: Her favourite subject is Music.", answer: true, explain: "TRUE — Môn yêu thích của Lan là Music." },
+        { id: "ex14-4", unit: "Unit 4", cat: "grammar", gameKind: "tf", section: "Đúng / Sai (Lan's Week)", type: "tf", prompt: "Đoạn văn của Lan: 'On Saturdays, I usually play football with my brother.' -> Nhận định: She plays football with her friends on Saturdays.", answer: false, explain: "FALSE — Lan chơi bóng đá với anh/em trai (brother)." },
+        { id: "ex14-5", unit: "Unit 4", cat: "grammar", gameKind: "tf", section: "Đúng / Sai (Lan's Week)", type: "tf", prompt: "Đoạn văn của Lan: 'On Sundays, I always listen to music at home.' -> Nhận định: She listens to music at school on Sundays.", answer: false, explain: "FALSE — Lan nghe nhạc ở nhà (at home) vào Chủ nhật." },
+
+        { id: "ex15-1", unit: "Unit 6", cat: "grammar", gameKind: "dragdrop", section: "Sắp xếp câu", type: "dragdrop", prompt: "Sắp xếp các thẻ từ thành câu đúng:", tokens: ["library", "is", "The", "ground floor", "on", "the", "."], joinWith: " ", answer: "The library is on the ground floor .", explain: "Câu đúng: The library is on the ground floor." },
+        { id: "ex15-2", unit: "Unit 4", cat: "grammar", gameKind: "dragdrop", section: "Sắp xếp câu", type: "dragdrop", prompt: "Sắp xếp các thẻ từ thành câu hỏi đúng:", tokens: ["she", "What", "like", "in", "free time", "does", "her", "?"], joinWith: " ", answer: "What does she like in her free time ?", explain: "Câu hỏi đúng: What does she like in her free time?" },
+        { id: "ex15-4", unit: "Unit 9", cat: "grammar", gameKind: "dragdrop", section: "Sắp xếp câu", type: "dragdrop", prompt: "Sắp xếp các thẻ từ thành câu đúng:", tokens: ["were", "We", "aquarium", "at", "yesterday", "the", "."], joinWith: " ", answer: "We were at the aquarium yesterday .", explain: "Câu đúng: We were at the aquarium yesterday." },
+        { id: "ex15-5", unit: "Unit 10", cat: "grammar", gameKind: "dragdrop", section: "Sắp xếp câu", type: "dragdrop", prompt: "Sắp xếp các thẻ từ thành câu hỏi đúng:", tokens: ["Hills", "go", "Did", "Ba Na", "they", "to", "?"], joinWith: " ", answer: "Did they go to Ba Na Hills ?", explain: "Câu hỏi đúng: Did they go to Ba Na Hills?" },
+
+        { id: "ex16-1", unit: "Unit 6", cat: "grammar", gameKind: "input", section: "Câu hỏi phần gạch chân", type: "input", prompt: "Đặt câu hỏi cho phần gạch chân: 'The computer room is [on the third floor].'", accept: ["where is the computer room?", "where is the computer room"], explain: "Đáp án: Where is the computer room?" },
+        { id: "ex16-4", unit: "Unit 10", cat: "grammar", gameKind: "input", section: "Câu hỏi phần gạch chân", type: "input", prompt: "Đặt câu hỏi cho phần gạch chân: 'They [planted trees] at Bai Dinh Pagoda.'", accept: ["what did they do at bai dinh pagoda?", "what did they do at bai dinh pagoda"], explain: "Đáp án: What did they do at Bai Dinh Pagoda?" }
+      ];
+
+      function generateExpandedQuestions() {
+        const extra = [];
+        const allMeanings = VOCAB_LIST.map((v) => v.meaning);
+
+        VOCAB_LIST.forEach((item, idx) => {
+          const distractors = allMeanings.filter((m) => m !== item.meaning);
+          const opts = [item.meaning];
+          for (let k = 0; k < 3; k++) {
+            opts.push(distractors[(idx + k * 5) % distractors.length]);
+          }
+          const ansIdx = (idx + 1) % 4;
+          const orderedOpts = [...opts];
+          const temp = orderedOpts[0];
+          orderedOpts[0] = orderedOpts[ansIdx];
+          orderedOpts[ansIdx] = temp;
+
+          extra.push({
+            id: `gen-mc-${idx}`,
+            unit: item.unit,
+            cat: "vocab",
+            gameKind: "mc",
+            section: `Trắc nghiệm từ vựng (${item.pos})`,
+            type: "mc",
+            prompt: `Từ "${item.word}" (${item.pos}) có nghĩa là gì?`,
+            options: orderedOpts,
+            answer: ansIdx,
+            explain: `"${item.word}" (${item.pos}) nghĩa là "${item.meaning}". Ví dụ: ${item.ex}`
+          });
+
+          const cleanWord = item.word.split("/")[0].trim();
+          if (cleanWord.length >= 3 && cleanWord.length <= 16 && !cleanWord.includes(" ")) {
+            const chars = cleanWord.toUpperCase().split("");
+            const rotated = chars.map((_, cIdx) => chars[(cIdx + 2) % chars.length]);
+            extra.push({
+              id: `gen-spell-${idx}`,
+              unit: item.unit,
+              cat: "vocab",
+              gameKind: "dragdrop",
+              section: "Ghép chữ cái (Spelling)",
+              type: "dragdrop",
+              prompt: `Ghép thẻ chữ cái thành từ tiếng Anh nghĩa là "${item.meaning}" (${item.unit}):`,
+              tokens: rotated,
+              joinWith: "",
+              answer: cleanWord.toUpperCase(),
+              explain: `Đáp án đúng: "${cleanWord}" (${item.meaning}).`
+            });
+          } else {
+            extra.push({
+              id: `gen-type-${idx}`,
+              unit: item.unit,
+              cat: "vocab",
+              gameKind: "input",
+              section: "Gõ từ / cụm từ",
+              type: "input",
+              prompt: `Gõ từ hoặc cụm từ tiếng Anh nghĩa là "${item.meaning}" (${item.unit}):`,
+              accept: [cleanWord.toLowerCase(), item.word.toLowerCase()],
+              explain: `Đáp án đúng: "${cleanWord}" (${item.meaning}).`
+            });
+          }
+        });
+
+        GRAMMAR_PATTERNS.forEach((g, idx) => {
+          extra.push({
+            id: `gen-gram-tf-${idx}`,
+            unit: g.unit,
+            cat: "grammar",
+            gameKind: "tf",
+            section: "Đúng / Sai ngữ pháp",
+            type: "tf",
+            prompt: `Kiểm tra ví dụ ngữ pháp (${g.unit} – ${g.title}): "${g.ex}" có phù hợp mẫu "${g.pattern}" không?`,
+            answer: true,
+            explain: `TRUE — ${g.rule} Ví dụ: ${g.ex}`
+          });
+        });
+
+        return [...BASE_QUESTIONS, ...extra];
+      }
+
+      const QUESTIONS = generateExpandedQuestions();
+
       const SPEAKING_CARDS = [
-        { unit: "Unit 1", q: "Can you tell me about yourself?", fu: "Follow-up: What's your favourite colour?", a: "My name is Lina. I'm in Class 5A. I live in the city. / It's blue." },
-        { unit: "Unit 2", q: "Where do you live?", fu: "Follow-up: What's your address?", a: "I live at 20 Le Loi Street. / It's 50 Hoa Binh Street." },
-        { unit: "Unit 3", q: "What nationality are you?", fu: "Follow-up: What's your best friend like?", a: "I'm Vietnamese. / She's friendly and helpful." },
-        { unit: "Unit 4", q: "What do you like in your free time?", fu: "Follow-up: What do you do at the weekend?", a: "I like going for a walk. / I always read stories." },
-        { unit: "Unit 5", q: "What would you like to be in the future?", fu: "Follow-up: Why would you like to be that?", a: "I'd like to be a doctor. / Because I'd like to help people." },
-        { unit: "Unit 6", q: "Could you tell me the way to the library, please?", fu: "Follow-up: Where is your classroom?", a: "Go along the corridor and turn left. / It's on the second floor." },
-        { unit: "Unit 7", q: "What school activity do you like?", fu: "Follow-up: Why do you like it?", a: "I like doing projects. / Because I think it's useful." },
-        { unit: "Unit 8", q: "Where are the crayons?", fu: "Follow-up: Whose pencil case is this?", a: "They're beside the book. / It's Lan's." },
-        { unit: "Unit 9", q: "What did you do yesterday?", fu: "Follow-up: Were you at the funfair last weekend?", a: "I listened to music. / Yes, we were. / No, we weren't." },
-        { unit: "Unit 10", q: "Did you go to Ba Na Hills last summer?", fu: "Follow-up: What did you do there?", a: "Yes, we did. / We visited the old buildings and planted trees." }
+        { id: "sp-st-q1", unit: "Starter", cat: "grammar", role: "Câu hỏi", target: "Hello Nice to see you again", prompt: "Câu hỏi / lời chào đầu năm (Starter):", hint: "Mẫu: Hello! Nice to see you again." },
+        { id: "sp-st-a1", unit: "Starter", cat: "vocab", role: "Câu trả lời", target: "Nice to see you too", prompt: "Câu đáp lại lời chào đầu năm (Starter):", hint: "Mẫu: Nice to see you too!" },
+        { id: "sp-st-q2", unit: "Starter", cat: "grammar", role: "Câu hỏi", target: "Where are you from", prompt: "Câu hỏi quê quán (Starter):", hint: "Mẫu: Where are you from?" },
+        { id: "sp-st-a2", unit: "Starter", cat: "vocab", role: "Câu trả lời", target: "I am from Viet Nam and I study in Grade 5", prompt: "Câu trả lời quê quán & khối lớp (Starter):", hint: "Mẫu: I am from Viet Nam and I study in Grade 5." },
+
+        { id: "sp-u1-q1", unit: "Unit 1", cat: "grammar", role: "Câu hỏi", target: "Can you tell me about yourself", prompt: "Câu hỏi giới thiệu bản thân (Unit 1):", hint: "Mẫu: Can you tell me about yourself?" },
+        { id: "sp-u1-a1", unit: "Unit 1", cat: "vocab", role: "Câu trả lời", target: "I am in Class 5C and I live in the countryside", prompt: "Câu trả lời lớp học & nơi sống (Unit 1):", hint: "Mẫu: I am in Class 5C and I live in the countryside." },
+        { id: "sp-u1-q2", unit: "Unit 1", cat: "grammar", role: "Câu hỏi", target: "What is your favourite animal", prompt: "Câu hỏi con vật yêu thích (Unit 1):", hint: "Mẫu: What is your favourite animal?" },
+        { id: "sp-u1-a2", unit: "Unit 1", cat: "vocab", role: "Câu trả lời", target: "My favourite animal is a dolphin", prompt: "Câu trả lời con vật yêu thích (Unit 1):", hint: "Mẫu: My favourite animal is a dolphin." },
+        { id: "sp-u1-q3", unit: "Unit 1", cat: "grammar", role: "Câu hỏi", target: "What is your favourite sport and colour", prompt: "Câu hỏi môn thể thao & màu sắc yêu thích (Unit 1):", hint: "Mẫu: What is your favourite sport and colour?" },
+        { id: "sp-u1-a3", unit: "Unit 1", cat: "vocab", role: "Câu trả lời", target: "My favourite sport is table tennis and my favourite colour is pink", prompt: "Câu trả lời môn thể thao & màu sắc (Unit 1):", hint: "Mẫu: My favourite sport is table tennis and my favourite colour is pink." },
+
+        { id: "sp-u2-q1", unit: "Unit 2", cat: "grammar", role: "Câu hỏi", target: "Do you live in this building", prompt: "Câu hỏi nơi ở (Unit 2):", hint: "Mẫu: Do you live in this building?" },
+        { id: "sp-u2-a1", unit: "Unit 2", cat: "vocab", role: "Câu trả lời", target: "Yes I do I live in a tall tower", prompt: "Câu trả lời nơi ở (Unit 2):", hint: "Mẫu: Yes, I do. I live in a tall tower." },
+        { id: "sp-u2-q2", unit: "Unit 2", cat: "grammar", role: "Câu hỏi", target: "What is your address", prompt: "Câu hỏi địa chỉ nhà (Unit 2):", hint: "Mẫu: What is your address?" },
+        { id: "sp-u2-a2", unit: "Unit 2", cat: "vocab", role: "Câu trả lời", target: "It is 50 Hoa Binh Street", prompt: "Câu trả lời địa chỉ nhà (Unit 2):", hint: "Mẫu: It is 50 Hoa Binh Street." },
+        { id: "sp-u2-q3", unit: "Unit 2", cat: "grammar", role: "Câu hỏi", target: "Do you live in that flat", prompt: "Câu hỏi sống ở căn hộ kia không (Unit 2):", hint: "Mẫu: Do you live in that flat?" },
+        { id: "sp-u2-a3", unit: "Unit 2", cat: "vocab", role: "Câu trả lời", target: "No I do not I live in a house at fifteen Ba Dinh Street", prompt: "Câu trả lời nhà riêng & số nhà (Unit 2):", hint: "Mẫu: No, I don't. I live in a house at fifteen Ba Dinh Street." },
+
+        { id: "sp-u3-q1", unit: "Unit 3", cat: "grammar", role: "Câu hỏi", target: "What nationality is she", prompt: "Câu hỏi quốc tịch bạn nữ (Unit 3):", hint: "Mẫu: What nationality is she?" },
+        { id: "sp-u3-a1", unit: "Unit 3", cat: "vocab", role: "Câu trả lời", target: "She is Australian", prompt: "Câu trả lời quốc tịch bạn nữ (Unit 3):", hint: "Mẫu: She is Australian." },
+        { id: "sp-u3-q2", unit: "Unit 3", cat: "grammar", role: "Câu hỏi", target: "What nationality is he", prompt: "Câu hỏi quốc tịch bạn nam (Unit 3):", hint: "Mẫu: What nationality is he?" },
+        { id: "sp-u3-a2", unit: "Unit 3", cat: "vocab", role: "Câu trả lời", target: "He is Japanese and my friend is Malaysian", prompt: "Câu trả lời quốc tịch bạn nam & bạn mới (Unit 3):", hint: "Mẫu: He is Japanese and my friend is Malaysian." },
+        { id: "sp-u3-q3", unit: "Unit 3", cat: "grammar", role: "Câu hỏi", target: "What is she like", prompt: "Câu hỏi tính cách bạn nữ (Unit 3):", hint: "Mẫu: What is she like?" },
+        { id: "sp-u3-a3", unit: "Unit 3", cat: "vocab", role: "Câu trả lời", target: "She is friendly and helpful", prompt: "Câu trả lời tính cách bạn nữ (Unit 3):", hint: "Mẫu: She is friendly and helpful." },
+        { id: "sp-u3-q4", unit: "Unit 3", cat: "grammar", role: "Câu hỏi", target: "What is he like", prompt: "Câu hỏi tính cách bạn nam (Unit 3):", hint: "Mẫu: What is he like?" },
+        { id: "sp-u3-a4", unit: "Unit 3", cat: "vocab", role: "Câu trả lời", target: "He is active and clever", prompt: "Câu trả lời tính cách bạn nam (Unit 3):", hint: "Mẫu: He is active and clever." },
+
+        { id: "sp-u4-q1", unit: "Unit 4", cat: "grammar", role: "Câu hỏi", target: "What do you like doing in your free time", prompt: "Câu hỏi hoạt động lúc rảnh rỗi (Unit 4):", hint: "Mẫu: What do you like doing in your free time?" },
+        { id: "sp-u4-a1", unit: "Unit 4", cat: "vocab", role: "Câu trả lời", target: "I like surfing the Internet and playing the violin", prompt: "Câu trả lời hoạt động lúc rảnh rỗi (Unit 4):", hint: "Mẫu: I like surfing the Internet and playing the violin." },
+        { id: "sp-u4-q2", unit: "Unit 4", cat: "grammar", role: "Câu hỏi", target: "What do you do at the weekend", prompt: "Câu hỏi hoạt động cuối tuần (Unit 4):", hint: "Mẫu: What do you do at the weekend?" },
+        { id: "sp-u4-a2", unit: "Unit 4", cat: "vocab", role: "Câu trả lời", target: "I usually water the flowers and go for a walk", prompt: "Câu trả lời hoạt động cuối tuần (Unit 4):", hint: "Mẫu: I usually water the flowers and go for a walk." },
+
+        { id: "sp-u5-q1", unit: "Unit 5", cat: "grammar", role: "Câu hỏi", target: "What would you like to be in the future", prompt: "Câu hỏi nghề nghiệp tương lai (Unit 5):", hint: "Mẫu: What would you like to be in the future?" },
+        { id: "sp-u5-a1", unit: "Unit 5", cat: "vocab", role: "Câu trả lời", target: "I would like to be a gardener", prompt: "Câu trả lời nghề nghiệp tương lai (Unit 5):", hint: "Mẫu: I would like to be a gardener." },
+        { id: "sp-u5-q2", unit: "Unit 5", cat: "grammar", role: "Câu hỏi", target: "Why would you like to be a gardener", prompt: "Câu hỏi lý do chọn nghề làm vườn (Unit 5):", hint: "Mẫu: Why would you like to be a gardener?" },
+        { id: "sp-u5-a2", unit: "Unit 5", cat: "vocab", role: "Câu trả lời", target: "Because I would like to grow flowers", prompt: "Câu trả lời lý do trồng hoa (Unit 5):", hint: "Mẫu: Because I would like to grow flowers." },
+        { id: "sp-u5-q3", unit: "Unit 5", cat: "grammar", role: "Câu hỏi", target: "Why would you like to be a writer", prompt: "Câu hỏi lý do chọn nghề nhà văn (Unit 5):", hint: "Mẫu: Why would you like to be a writer?" },
+        { id: "sp-u5-a3", unit: "Unit 5", cat: "vocab", role: "Câu trả lời", target: "Because I would like to write stories and teach children", prompt: "Câu trả lời viết truyện & dạy trẻ em (Unit 5):", hint: "Mẫu: Because I would like to write stories and teach children." },
+
+        { id: "sp-u6-q1", unit: "Unit 6", cat: "grammar", role: "Câu hỏi", target: "Where is the music room", prompt: "Câu hỏi vị trí phòng âm nhạc (Unit 6):", hint: "Mẫu: Where is the music room?" },
+        { id: "sp-u6-a1", unit: "Unit 6", cat: "vocab", role: "Câu trả lời", target: "It is on the second floor", prompt: "Câu trả lời vị trí tầng hai (Unit 6):", hint: "Mẫu: It is on the second floor." },
+        { id: "sp-u6-q2", unit: "Unit 6", cat: "grammar", role: "Câu hỏi", target: "Could you tell me the way to the library please", prompt: "Câu hỏi chỉ đường đi tới thư viện (Unit 6):", hint: "Mẫu: Could you tell me the way to the library, please?" },
+        { id: "sp-u6-a2", unit: "Unit 6", cat: "vocab", role: "Câu trả lời", target: "Go along the corridor and turn left", prompt: "Câu trả lời đi dọc hành lang & rẽ trái (Unit 6):", hint: "Mẫu: Go along the corridor and turn left." },
+        { id: "sp-u6-q3", unit: "Unit 6", cat: "grammar", role: "Câu hỏi", target: "Where is the art room", prompt: "Câu hỏi vị trí phòng mỹ thuật (Unit 6):", hint: "Mẫu: Where is the art room?" },
+        { id: "sp-u6-a3", unit: "Unit 6", cat: "vocab", role: "Câu trả lời", target: "Go past the library and go upstairs It is on the third floor", prompt: "Câu trả lời đi ngang thư viện & lên lầu (Unit 6):", hint: "Mẫu: Go past the library and go upstairs. It is on the third floor." },
+
+        { id: "sp-u7-q1", unit: "Unit 7", cat: "grammar", role: "Câu hỏi", target: "What school activity does he like", prompt: "Câu hỏi hoạt động ở trường bạn nam thích (Unit 7):", hint: "Mẫu: What school activity does he like?" },
+        { id: "sp-u7-a1", unit: "Unit 7", cat: "vocab", role: "Câu trả lời", target: "He likes solving maths problems and playing games", prompt: "Câu trả lời giải toán & chơi trò chơi (Unit 7):", hint: "Mẫu: He likes solving maths problems and playing games." },
+        { id: "sp-u7-q2", unit: "Unit 7", cat: "grammar", role: "Câu hỏi", target: "Why does she like reading books", prompt: "Câu hỏi lý do thích đọc sách (Unit 7):", hint: "Mẫu: Why does she like reading books?" },
+        { id: "sp-u7-a2", unit: "Unit 7", cat: "vocab", role: "Câu trả lời", target: "Because she thinks it is interesting and useful", prompt: "Câu trả lời lý do thú vị & hữu ích (Unit 7):", hint: "Mẫu: Because she thinks it is interesting and useful." },
+        { id: "sp-u7-q3", unit: "Unit 7", cat: "grammar", role: "Câu hỏi", target: "What school activity does she like", prompt: "Câu hỏi hoạt động ở trường bạn nữ thích (Unit 7):", hint: "Mẫu: What school activity does she like?" },
+        { id: "sp-u7-a3", unit: "Unit 7", cat: "vocab", role: "Câu trả lời", target: "She likes doing projects because it is good for group work", prompt: "Câu trả lời làm dự án & làm việc nhóm (Unit 7):", hint: "Mẫu: She likes doing projects because it is good for group work." },
+
+        { id: "sp-u8-q1", unit: "Unit 8", cat: "grammar", role: "Câu hỏi", target: "Where is the map and where are the pens", prompt: "Câu hỏi vị trí bản đồ và cây bút (Unit 8):", hint: "Mẫu: Where is the map and where are the pens?" },
+        { id: "sp-u8-a1", unit: "Unit 8", cat: "vocab", role: "Câu trả lời", target: "The map is above the board and the pens are in front of the clock", prompt: "Câu trả lời giới từ vị trí (Unit 8):", hint: "Mẫu: The map is above the board and the pens are in front of the clock." },
+        { id: "sp-u8-q2", unit: "Unit 8", cat: "grammar", role: "Câu hỏi", target: "Whose crayon is this", prompt: "Câu hỏi bút sáp màu của ai (Unit 8):", hint: "Mẫu: Whose crayon is this?" },
+        { id: "sp-u8-a2", unit: "Unit 8", cat: "vocab", role: "Câu trả lời", target: "It is Linh is crayon That crayon is hers", prompt: "Câu trả lời sở hữu của bạn nữ (Unit 8):", hint: "Mẫu: It is Linh's crayon. That crayon is hers." },
+        { id: "sp-u8-q3", unit: "Unit 8", cat: "grammar", role: "Câu hỏi", target: "Whose set square is this", prompt: "Câu hỏi thước ê-ke của ai (Unit 8):", hint: "Mẫu: Whose set square is this?" },
+        { id: "sp-u8-a3", unit: "Unit 8", cat: "vocab", role: "Câu trả lời", target: "It is Bill is set square That glue stick is his", prompt: "Câu trả lời sở hữu của bạn nam (Unit 8):", hint: "Mẫu: It is Bill's set square. That glue stick is his." },
+
+        { id: "sp-u9-q1", unit: "Unit 9", cat: "grammar", role: "Câu hỏi", target: "Were you at the funfair yesterday", prompt: "Câu hỏi hôm qua có ở hội chợ không (Unit 9):", hint: "Mẫu: Were you at the funfair yesterday?" },
+        { id: "sp-u9-a1", unit: "Unit 9", cat: "vocab", role: "Câu trả lời", target: "No we were not We were at the aquarium", prompt: "Câu trả lời địa điểm thủy cung hôm qua (Unit 9):", hint: "Mẫu: No, we weren't. We were at the aquarium." },
+        { id: "sp-u9-q2", unit: "Unit 9", cat: "grammar", role: "Câu hỏi", target: "What did you do yesterday", prompt: "Câu hỏi hoạt động đã làm hôm qua (Unit 9):", hint: "Mẫu: What did you do yesterday?" },
+        { id: "sp-u9-a2", unit: "Unit 9", cat: "vocab", role: "Câu trả lời", target: "We danced around the campfire and watched the fish", prompt: "Câu trả lời nhảy quanh lửa trại & ngắm cá (Unit 9):", hint: "Mẫu: We danced around the campfire and watched the fish." },
+        { id: "sp-u9-q3", unit: "Unit 9", cat: "grammar", role: "Câu hỏi", target: "Were you at the campsite yesterday", prompt: "Câu hỏi hôm qua có ở khu cắm trại không (Unit 9):", hint: "Mẫu: Were you at the campsite yesterday?" },
+        { id: "sp-u9-a3", unit: "Unit 9", cat: "vocab", role: "Câu trả lời", target: "Yes we were We listened to music and played chess", prompt: "Câu trả lời nghe nhạc & chơi cờ vua (Unit 9):", hint: "Mẫu: Yes, we were. We listened to music and played chess." },
+
+        { id: "sp-u10-q1", unit: "Unit 10", cat: "grammar", role: "Câu hỏi", target: "Did they go to Ba Na Hills", prompt: "Câu hỏi chuyến đi Bà Nà Hills (Unit 10):", hint: "Mẫu: Did they go to Ba Na Hills?" },
+        { id: "sp-u10-a1", unit: "Unit 10", cat: "vocab", role: "Câu trả lời", target: "Yes they did They visited the old buildings", prompt: "Câu trả lời tham quan các tòa nhà cổ (Unit 10):", hint: "Mẫu: Yes, they did. They visited the old buildings." },
+        { id: "sp-u10-q2", unit: "Unit 10", cat: "grammar", role: "Câu hỏi", target: "What did they do at Bai Dinh Pagoda", prompt: "Câu hỏi hoạt động tại Chùa Bái Đính (Unit 10):", hint: "Mẫu: What did they do at Bai Dinh Pagoda?" },
+        { id: "sp-u10-a2", unit: "Unit 10", cat: "vocab", role: "Câu trả lời", target: "They planted trees and walked around the lake", prompt: "Câu trả lời trồng cây & đi dạo quanh hồ (Unit 10):", hint: "Mẫu: They planted trees and walked around the lake." },
+        { id: "sp-u10-q3", unit: "Unit 10", cat: "grammar", role: "Câu hỏi", target: "Did they go to Suoi Tien Theme Park", prompt: "Câu hỏi chuyến đi Công viên Suối Tiên (Unit 10):", hint: "Mẫu: Did they go to Suoi Tien Theme Park?" },
+        { id: "sp-u10-a3", unit: "Unit 10", cat: "vocab", role: "Câu trả lời", target: "Yes they did They played games at Hoan Kiem Lake in November", prompt: "Câu trả lời chơi trò chơi & thời gian (Unit 10):", hint: "Mẫu: Yes, they did. They played games at Hoan Kiem Lake in November." }
       ];
 
       const UNITS = ["ALL", "Starter", "Unit 1", "Unit 2", "Unit 3", "Unit 4", "Unit 5", "Unit 6", "Unit 7", "Unit 8", "Unit 9", "Unit 10"];
-      const MODE_LABELS = {
-        vocab: { title: "Từ vựng Học kỳ 1 – First Semester Review", sub: "Ôn từ vựng, nghĩa từ, ghép chữ & điền từ (Units 1–10)" },
-        grammar: { title: "Ngữ pháp Học kỳ 1 – First Semester Review", sub: "Ôn cấu trúc câu, thì quá khứ, đúng/sai & sắp xếp câu (Starter & Units 1–10)" },
-        lesson: { title: "Tổng hợp kiến thức – First Semester Review", sub: "Thẻ luyện nói Speaking & câu hỏi phụ (Units 1–10)" },
-        challenge: { title: "Thử thách – First Semester Review", sub: "Thử thách tổng hợp toàn bộ đề cương cuối Học kỳ 1" }
-      };
 
       const urlParams = new URLSearchParams(window.location.search);
-      const initialModeParam = (urlParams.get("mode") || "challenge").toLowerCase();
-      const validInitMode = MODE_LABELS[initialModeParam] ? initialModeParam : "challenge";
+      const rawMode = (urlParams.get("mode") || "vocab").toLowerCase();
+      const initMode = ["vocab", "grammar", "lesson", "challenge"].includes(rawMode) ? rawMode : "vocab";
 
       const state = {
-        activityMode: validInitMode,
+        activityMode: initMode,
+        step: initMode === "challenge" ? "GAME" : "LEARN",
         unit: "ALL",
-        view: validInitMode === "lesson" ? "SPEAKING" : "GAME",
+        gameTypeFilter: "ALL",
         pool: [],
-        index: 0, score: 0, streak: 0, bestStreak: 0, correct: 0,
-        answered: false, wrongIds: [], picked: [], soundOn: true, finished: false
+        index: 0,
+        answered: false,
+        wrongRecords: [],
+        picked: [],
+        soundOn: true,
+        hapticOn: true,
+        finished: false,
+        speechResults: {},
+        matchPairs: [],
+        matchSelectedLeft: null,
+        matchSelectedRight: null,
+        matchMatchedIds: [],
+        memoryCards: [],
+        memoryFlipped: [],
+        memoryMatchedIds: []
       };
 
       const pageTitle = document.getElementById("pageTitle");
       const pageSub = document.getElementById("pageSub");
-      const hudStats = document.getElementById("hudStats");
-      const progressFill = document.getElementById("progressFill");
       const stage = document.getElementById("stage");
       const soundBtn = document.getElementById("soundBtn");
+      const quickFullscreenBtn = document.getElementById("quickFullscreenBtn");
+      const openMenuBtn = document.getElementById("openMenuBtn");
+      const closeMenuBtn = document.getElementById("closeMenuBtn");
+      const menuBackdrop = document.getElementById("menuBackdrop");
+      const menuDrawer = document.getElementById("menuDrawer");
 
+      // ==================== 2. AUDIO, HAPTIC & TOUCH RIPPLE ====================
       let audioCtx = null;
       function playSound(kind) {
         if (!state.soundOn) return;
@@ -249,225 +768,498 @@
           audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
           if (audioCtx.state === "suspended") audioCtx.resume();
           const now = audioCtx.currentTime;
-          const osc = audioCtx.createOscillator();
-          const gain = audioCtx.createGain();
-          osc.connect(gain); gain.connect(audioCtx.destination);
+
+          const tone = (freq, start, dur, type = "sine", vol = 0.08, endFreq = null) => {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = type;
+            osc.frequency.setValueAtTime(freq, now + start);
+            if (endFreq) osc.frequency.exponentialRampToValueAtTime(endFreq, now + start + dur);
+            gain.gain.setValueAtTime(vol, now + start);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + start + dur);
+            osc.connect(gain); gain.connect(audioCtx.destination);
+            osc.start(now + start); osc.stop(now + start + dur + 0.02);
+          };
+
           if (kind === "click") {
-            osc.type = "triangle"; osc.frequency.setValueAtTime(520, now);
-            gain.gain.setValueAtTime(0.08, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
-            osc.start(now); osc.stop(now + 0.07);
+            tone(640, 0, 0.05, "triangle", 0.06, 760);
+          } else if (kind === "flip") {
+            tone(420, 0, 0.06, "sine", 0.07, 680);
           } else if (kind === "ok") {
-            osc.type = "sine"; osc.frequency.setValueAtTime(587.33, now); osc.frequency.setValueAtTime(880, now + 0.11);
-            gain.gain.setValueAtTime(0.14, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
-            osc.start(now); osc.stop(now + 0.3);
+            tone(523.25, 0, 0.11, "sine", 0.12);
+            tone(659.25, 0.09, 0.12, "sine", 0.12);
+            tone(783.99, 0.18, 0.22, "triangle", 0.13);
           } else if (kind === "err") {
-            osc.type = "sawtooth"; osc.frequency.setValueAtTime(240, now); osc.frequency.linearRampToValueAtTime(160, now + 0.22);
-            gain.gain.setValueAtTime(0.1, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
-            osc.start(now); osc.stop(now + 0.26);
-          } else if (kind === "win") {
-            osc.type = "triangle"; osc.frequency.setValueAtTime(523.25, now); osc.frequency.setValueAtTime(659.25, now + 0.1); osc.frequency.setValueAtTime(783.99, now + 0.2);
-            gain.gain.setValueAtTime(0.14, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.38);
-            osc.start(now); osc.stop(now + 0.4);
+            tone(280, 0, 0.14, "sawtooth", 0.09, 175);
+            tone(190, 0.13, 0.16, "sawtooth", 0.08, 130);
+          } else if (kind === "complete") {
+            tone(523.25, 0, 0.1, "triangle", 0.12);
+            tone(659.25, 0.1, 0.1, "triangle", 0.12);
+            tone(783.99, 0.2, 0.12, "triangle", 0.12);
+            tone(1046.5, 0.32, 0.3, "sine", 0.14);
           }
         } catch (_) {}
       }
 
-      function pulseButton(el) {
-        if (!el) return;
-        el.classList.add("pressed");
-        setTimeout(() => el.classList.remove("pressed"), 140);
+      function triggerHaptic(pattern = 12) {
+        if (!state.hapticOn || !("vibrate" in navigator)) return;
+        try { navigator.vibrate(pattern); } catch (_) {}
       }
+
+      function feedbackTouch(soundKind = "click", hapticPattern = 12) {
+        playSound(soundKind);
+        triggerHaptic(hapticPattern);
+      }
+
+      document.addEventListener("pointerdown", (e) => {
+        const targetBtn = e.target.closest(".btn, .step-btn, .unit-chip-btn, .match-tile, .memory-card, .mini-speak-btn");
+        if (!targetBtn || targetBtn.disabled) return;
+        const rect = targetBtn.getBoundingClientRect();
+        const dot = document.createElement("span");
+        dot.className = "ripple-dot";
+        const size = Math.max(rect.width, rect.height);
+        dot.style.width = `${size}px`;
+        dot.style.height = `${size}px`;
+        dot.style.left = `${e.clientX - rect.left - size / 2}px`;
+        dot.style.top = `${e.clientY - rect.top - size / 2}px`;
+        targetBtn.appendChild(dot);
+        setTimeout(() => dot.remove(), 480);
+      });
+
+      function speakEnglish(text) {
+        if (!state.soundOn || !("speechSynthesis" in window)) return;
+        try {
+          window.speechSynthesis.cancel();
+          const utter = new SpeechSynthesisUtterance(text);
+          utter.lang = "en-GB";
+          utter.rate = 0.92;
+          window.speechSynthesis.speak(utter);
+        } catch (_) {}
+      }
+
+      function syncSettingsButtons() {
+        soundBtn.textContent = state.soundOn ? "🔊 Âm thanh: Bật" : "🔇 Âm thanh: Tắt";
+        const mSound = document.getElementById("menuSoundBtn");
+        if (mSound) mSound.textContent = state.soundOn ? "🔊 Hiệu ứng âm thanh: Bật" : "🔇 Hiệu ứng âm thanh: Tắt";
+        const mHaptic = document.getElementById("menuHapticBtn");
+        if (mHaptic) mHaptic.textContent = state.hapticOn ? "📳 Phản hồi cảm ứng (Rung): Bật" : "📴 Phản hồi cảm ứng (Rung): Tắt";
+        const isFs = Boolean(document.fullscreenElement);
+        quickFullscreenBtn.textContent = isFs ? "🗗 Thoát Full Screen" : "⛶ Full Screen";
+        const mFs = document.getElementById("menuFullscreenBtn");
+        if (mFs) mFs.textContent = isFs ? "🗗 Thoát Full Screen" : "⛶ Bật Full Screen";
+      }
+
+      function toggleFullscreen() {
+        feedbackTouch("click", 16);
+        try {
+          if (!document.fullscreenElement) {
+            document.documentElement.requestFullscreen?.().catch(() => {});
+          } else {
+            document.exitFullscreen?.().catch(() => {});
+          }
+        } catch (_) {}
+        setTimeout(syncSettingsButtons, 150);
+      }
+
+      function setMenuOpen(open) {
+        feedbackTouch("click", 10);
+        menuDrawer.classList.toggle("open", open);
+        menuBackdrop.classList.toggle("open", open);
+        syncSettingsButtons();
+      }
+
+      openMenuBtn.addEventListener("click", () => setMenuOpen(true));
+      closeMenuBtn.addEventListener("click", () => setMenuOpen(false));
+      menuBackdrop.addEventListener("click", () => setMenuOpen(false));
+      quickFullscreenBtn.addEventListener("click", toggleFullscreen);
+      document.addEventListener("fullscreenchange", syncSettingsButtons);
 
       soundBtn.addEventListener("click", () => {
         state.soundOn = !state.soundOn;
-        soundBtn.textContent = state.soundOn ? "🔊 Âm thanh: Bật" : "🔇 Âm thanh: Tắt";
-        if (state.soundOn) playSound("click");
+        syncSettingsButtons();
+        if (state.soundOn) feedbackTouch("click", 12);
       });
 
-      const norm = (s) => String(s || "").trim().toLowerCase().replace(/\s+/g, " ");
+      document.querySelectorAll(".menu-topic-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          feedbackTouch("click", 10);
+          const wrap = document.getElementById(btn.dataset.topic);
+          if (!wrap) return;
+          wrap.classList.toggle("expanded");
+          const arrow = btn.querySelector("span:last-child");
+          if (arrow) arrow.textContent = wrap.classList.contains("expanded") ? "▾" : "▸";
+        });
+      });
 
-      function buildPool(actMode, unit) {
-        let base = [...QUESTIONS];
-        if (actMode === "vocab") base = base.filter((q) => q.cat === "vocab");
-        else if (actMode === "grammar") base = base.filter((q) => q.cat === "grammar");
-        if (unit !== "ALL") {
-          const uFiltered = base.filter((q) => q.unit.split("&").map((x) => x.trim()).includes(unit));
-          if (uFiltered.length) base = uFiltered;
+      document.getElementById("menuFullscreenBtn").addEventListener("click", toggleFullscreen);
+      document.getElementById("menuSoundBtn").addEventListener("click", () => {
+        state.soundOn = !state.soundOn;
+        syncSettingsButtons();
+        if (state.soundOn) feedbackTouch("click", 12);
+      });
+      document.getElementById("menuHapticBtn").addEventListener("click", () => {
+        state.hapticOn = !state.hapticOn;
+        syncSettingsButtons();
+        feedbackTouch("click", 22);
+      });
+      document.getElementById("menuGoLearnBtn").addEventListener("click", () => {
+        feedbackTouch("click", 12);
+        state.step = "LEARN";
+        setMenuOpen(false);
+        render();
+      });
+      document.getElementById("menuGoGameBtn").addEventListener("click", () => {
+        feedbackTouch("click", 12);
+        setMenuOpen(false);
+        startGameSession();
+      });
+      document.getElementById("menuGoSpeakBtn").addEventListener("click", () => {
+        feedbackTouch("click", 12);
+        state.step = "SPEAKING";
+        setMenuOpen(false);
+        render();
+      });
+      document.getElementById("menuAiErrorsBtn").addEventListener("click", () => {
+        feedbackTouch("click", 12);
+        setMenuOpen(false);
+        renderAiErrorsView();
+      });
+      document.getElementById("menuResetSessionBtn").addEventListener("click", () => {
+        feedbackTouch("click", 15);
+        setMenuOpen(false);
+        startGameSession();
+      });
+
+      // ==================== 3. AI TUTOR DIAGNOSTIC ====================
+      function analyzeErrorWithAI(q, userAnsText) {
+        const promptLower = (q.prompt || "").toLowerCase();
+        const ansStr = Array.isArray(q.accept) ? q.accept[0] : (q.options ? q.options[q.answer] : String(q.answer));
+
+        let diagnosis = "AI nhận thấy bạn chọn chưa khớp với cấu trúc hoặc từ khóa của câu hỏi.";
+        let tip = "Hãy đọc lại từ khóa trong câu hỏi và đối chiếu với quy tắc ngữ pháp/từ vựng của Unit.";
+
+        if (promptLower.includes("do she live")) {
+          diagnosis = "Lỗi trợ động từ ngôi thứ 3 số ít: Chủ ngữ 'she' (hoặc he/it) ở hiện tại đơn dùng trợ động từ 'does', không dùng 'do'.";
+          tip = "Mẹo AI: She / He / It + DOES + V nguyên mẫu.";
+        } else if (promptLower.includes("did they went")) {
+          diagnosis = "Lỗi chia động từ sau trợ động từ 'Did': Sau 'Did', động từ chính luôn ở dạng nguyên mẫu ('go'), không chia quá khứ ('went').";
+          tip = "Mẹo AI: Câu hỏi/phủ định có 'Did' -> Động từ trở về nguyên mẫu (go, play, visit).";
+        } else if (q.id === "ex8-8" || promptLower.includes("quá khứ đơn")) {
+          diagnosis = "Lỗi động từ bất quy tắc: 'ride' không thêm '-ed' mà đổi nguyên âm thành 'rode'.";
+          tip = "Mẹo AI: Học cặp bất quy tắc thường gặp: ride -> rode, go -> went.";
+        } else if (q.id === "ex9-1" || promptLower.includes("linh's")) {
+          diagnosis = "Lỗi đại từ sở hữu: Linh là tên bạn nữ nên đại từ sở hữu đứng cuối câu là 'hers' (còn 'his' dùng cho bạn nam).";
+          tip = "Mẹo AI: Nam -> his | Nữ -> hers.";
+        } else if (promptLower.includes("second floor")) {
+          diagnosis = "Lỗi giới từ chỉ tầng lầu: Trước số thứ tự của tầng (first, second, third, ground floor) dùng giới từ 'on'.";
+          tip = "Mẹo AI: ON the second floor / ON the ground floor.";
+        } else if (promptLower.includes("likes") && promptLower.includes("maths")) {
+          diagnosis = "Lỗi dạng động từ sau 'like/likes': Khi nói về sở thích làm việc gì, dùng 'like + V-ing' ('solving').";
+          tip = "Mẹo AI: like / likes + V-ing (solving, reading, playing).";
+        } else if (q.section === "Odd One Out") {
+          diagnosis = "Lỗi phân loại nhóm từ: Ba từ cùng một nhóm ngữ nghĩa (thể thao/quốc tịch/vị trí/nơi ở), chỉ một từ thuộc nhóm khác.";
+          tip = "Mẹo AI: Gọi tên nhóm chung của 3 từ giống nhau trước khi loại trừ.";
         }
-        return base.length ? base : [...QUESTIONS];
+
+        return {
+          questionPrompt: q.prompt,
+          unit: q.unit,
+          userAnswer: userAnsText || "(chưa nhập/bỏ qua)",
+          correctAnswer: ansStr,
+          diagnosis,
+          tip,
+          explain: q.explain
+        };
       }
 
-      function startSession(customList = null) {
-        const info = MODE_LABELS[state.activityMode] || MODE_LABELS.challenge;
-        pageTitle.textContent = info.title;
-        pageSub.textContent = info.sub;
-        state.view = state.activityMode === "lesson" ? "SPEAKING" : "GAME";
-        state.pool = customList && customList.length ? [...customList] : buildPool(state.activityMode, state.unit);
-        state.index = 0; state.score = 0; state.streak = 0; state.bestStreak = 0; state.correct = 0;
-        state.answered = false; state.wrongIds = []; state.picked = []; state.finished = false;
+      // ==================== 4. DUOLINGO-STYLE SPEECH COLORING ====================
+      function normalizeWord(w) {
+        return String(w || "").toLowerCase().replace(/[^a-z0-9']/g, "");
+      }
+
+      function levenshtein(a, b) {
+        const m = a.length, n = b.length;
+        const dp = Array.from({ length: m + 1 }, () => Array(n + 1).fill(0));
+        for (let i = 0; i <= m; i++) dp[i][0] = i;
+        for (let j = 0; j <= n; j++) dp[0][j] = j;
+        for (let i = 1; i <= m; i++) {
+          for (let j = 1; j <= n; j++) {
+            const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+            dp[i][j] = Math.min(dp[i - 1][j] + 1, dp[i][j - 1] + 1, dp[i - 1][j - 1] + cost);
+          }
+        }
+        return dp[m][n];
+      }
+
+      function scoreSpokenPhrase(targetPhrase, spokenPhrase) {
+        const targetWords = targetPhrase.split(/\s+/).filter(Boolean);
+        const spokenWords = spokenPhrase.trim().split(/\s+/).filter(Boolean);
+
+        return targetWords.map((tWord, idx) => {
+          const cleanT = normalizeWord(tWord);
+          const candidate = spokenWords[idx] || spokenWords.find((sw) => {
+            const c = normalizeWord(sw);
+            return c && Math.abs(c.length - cleanT.length) <= 2 && levenshtein(c, cleanT) <= Math.max(1, Math.floor(cleanT.length * 0.45));
+          });
+
+          if (!candidate) return { word: tWord, level: "red" };
+          const cleanS = normalizeWord(candidate);
+          if (cleanS === cleanT) return { word: tWord, level: "green" };
+          const dist = levenshtein(cleanS, cleanT);
+          const ratio = dist / Math.max(cleanT.length, 1);
+          if (dist === 1 || ratio <= 0.25) return { word: candidate, level: "yellow" };
+          if (ratio <= 0.55) return { word: candidate, level: "orange" };
+          return { word: candidate, level: "red" };
+        });
+      }
+
+      function startSpeechRecognition(cardId, targetPhrase, onDone) {
+        const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (!SpeechRec) {
+          onDone(null, "Trình duyệt chưa hỗ trợ SpeechRecognition trực tiếp. Bạn có thể nhập câu thử bên dưới để kiểm tra.");
+          return;
+        }
+        try {
+          const rec = new SpeechRec();
+          rec.lang = "en-US";
+          rec.interimResults = false;
+          rec.maxAlternatives = 1;
+          rec.onresult = (event) => {
+            const transcript = event.results[0][0].transcript || "";
+            const colored = scoreSpokenPhrase(targetPhrase, transcript);
+            state.speechResults[cardId] = colored;
+            feedbackTouch("ok", 16);
+            onDone(colored, `Đã nghe: "${transcript}"`);
+          };
+          rec.onerror = () => {
+            feedbackTouch("err", [20, 40, 20]);
+            onDone(null, "Không nhận diện được giọng nói hoặc micro bị từ chối. Hãy thử lại hoặc nhập câu bên dưới.");
+          };
+          rec.start();
+        } catch (_) {
+          onDone(null, "Không thể khởi động micro trên thiết bị này.");
+        }
+      }
+
+      // ==================== 5. POOL & MINI-GAME BUILDERS ====================
+      const norm = (s) => String(s || "").trim().toLowerCase().replace(/\s+/g, " ");
+
+      function filterByUnit(list, unit) {
+        if (unit === "ALL") return list;
+        return list.filter((item) => {
+          const parts = String(item.unit || "").split("&").map((p) => p.trim());
+          return parts.includes(unit);
+        });
+      }
+
+      function shuffleArray(arr) {
+        const copy = [...arr];
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
+      }
+
+      function buildQuestionPool(mode, unit, gameType = state.gameTypeFilter) {
+        let base = [...QUESTIONS];
+        if (mode === "vocab") base = base.filter((q) => q.cat === "vocab");
+        else if (mode === "grammar") base = base.filter((q) => q.cat === "grammar");
+
+        if (gameType && gameType !== "ALL" && gameType !== "matching" && gameType !== "memory") {
+          const byType = base.filter((q) => q.gameKind === gameType);
+          if (byType.length) base = byType;
+        }
+
+        const filtered = filterByUnit(base, unit);
+        return filtered.length ? filtered : base;
+      }
+
+      function initMatchingRound() {
+        const unitVocab = filterByUnit(VOCAB_LIST, state.unit);
+        const source = unitVocab.length >= 4 ? unitVocab : VOCAB_LIST;
+        const selected = shuffleArray(source).slice(0, 6);
+        state.matchPairs = selected.map((item, idx) => ({
+          id: `mp-${idx}`,
+          en: item.word,
+          vi: item.meaning,
+          unit: item.unit
+        }));
+        state.matchSelectedLeft = null;
+        state.matchSelectedRight = null;
+        state.matchMatchedIds = [];
+        state.answered = false;
+      }
+
+      function initMemoryRound() {
+        const unitVocab = filterByUnit(VOCAB_LIST, state.unit);
+        const source = unitVocab.length >= 4 ? unitVocab : VOCAB_LIST;
+        const selected = shuffleArray(source).slice(0, 6);
+        const cards = [];
+        selected.forEach((item, idx) => {
+          const pairId = `mem-${idx}`;
+          cards.push({ uid: `${pairId}-a`, pairId, label: item.word, side: "en", say: item.word.split("/")[0].trim() });
+          cards.push({ uid: `${pairId}-b`, pairId, label: item.meaning, side: "vi", say: "" });
+        });
+        state.memoryCards = shuffleArray(cards);
+        state.memoryFlipped = [];
+        state.memoryMatchedIds = [];
+        state.answered = false;
+      }
+
+      function syncHeaderMeta() {
+        const titles = {
+          vocab: ["Từ vựng Global Success 5", "Danh sách từ vựng → Trò chơi & bài tập → Luyện Speaking"],
+          grammar: ["Ngữ pháp Global Success 5", "Mẫu câu & cấu trúc → Trò chơi tương tác → Luyện Speaking"],
+          lesson: ["Tổ hợp kiến thức Học kỳ 1", "Tổng hợp Từ vựng, Ngữ pháp, Speaking & Trò chơi hỗn hợp"],
+          challenge: ["Thử thách Học kỳ 1", "Chuỗi trò chơi & bài tập tương tác"]
+        };
+        const [t, s] = titles[state.activityMode] || titles.vocab;
+        pageTitle.textContent = t;
+        pageSub.textContent = s;
+        syncSettingsButtons();
+      }
+
+      function startGameSession(customPool = null) {
+        state.step = "GAME";
+        if (state.gameTypeFilter === "matching") {
+          initMatchingRound();
+        } else if (state.gameTypeFilter === "memory") {
+          initMemoryRound();
+        } else {
+          state.pool = customPool && customPool.length
+            ? [...customPool]
+            : buildQuestionPool(state.activityMode, state.unit, state.gameTypeFilter);
+          state.index = 0;
+          state.answered = false;
+          state.picked = [];
+          state.finished = false;
+        }
         render();
       }
 
-      function updateHud() {
-        const total = Math.max(state.pool.length, 1);
-        const pos = Math.min(state.index + 1, state.pool.length);
-        const pct = state.finished ? 100 : Math.round((state.index / total) * 100);
-        progressFill.style.width = `${pct}%`;
-        hudStats.innerHTML = `
-          <span class="pill">⭐ Điểm: ${state.score}</span>
-          <span class="pill">🔥 Chuỗi: ${state.streak}</span>
-          <span class="pill">${state.view === "GAME" ? `📝 Câu: ${pos}/${state.pool.length}` : "🗣 Speaking"}</span>
-        `;
-      }
-
-      function recordAnswer(isOk) {
-        if (state.answered) return;
-        state.answered = true;
-        const q = state.pool[state.index];
-        if (isOk) {
-          state.correct += 1; state.streak += 1;
-          state.bestStreak = Math.max(state.bestStreak, state.streak);
-          state.score += 100 + Math.min(state.streak - 1, 3) * 25;
-          playSound("ok");
-        } else {
-          state.streak = 0;
-          if (!state.wrongIds.includes(q.id)) state.wrongIds.push(q.id);
-          playSound("err");
-        }
-        updateHud();
-      }
-
+      // ==================== 6. RENDERERS ====================
       function renderControls() {
         return `
           <div class="controls-bar">
             <div>
-              <label for="actSelect">Phần ôn tập</label>
-              <select id="actSelect">
-                <option value="vocab" ${state.activityMode === "vocab" ? "selected" : ""}>Từ vựng Học kỳ 1</option>
-                <option value="grammar" ${state.activityMode === "grammar" ? "selected" : ""}>Ngữ pháp Học kỳ 1</option>
-                <option value="lesson" ${state.activityMode === "lesson" ? "selected" : ""}>Tổng hợp kiến thức (Speaking)</option>
-                <option value="challenge" ${state.activityMode === "challenge" ? "selected" : ""}>Thử thách (Toàn bộ)</option>
+              <label for="modeSelect">Phần ôn tập</label>
+              <select id="modeSelect">
+                <option value="vocab" ${state.activityMode === "vocab" ? "selected" : ""}>📖 Từ vựng (Danh sách → Game → Speaking)</option>
+                <option value="grammar" ${state.activityMode === "grammar" ? "selected" : ""}>💡 Ngữ pháp (Cấu trúc → Game → Speaking)</option>
+                <option value="lesson" ${state.activityMode === "lesson" ? "selected" : ""}>🧩 Tổ hợp kiến thức (Tất cả)</option>
+                <option value="challenge" ${state.activityMode === "challenge" ? "selected" : ""}>🏆 Thử thách (Bài tập tương tác)</option>
               </select>
             </div>
             <div>
-              <label for="unitSelect">Chọn Unit</label>
+              <label for="unitSelect">Lọc theo Unit</label>
               <select id="unitSelect">
                 ${UNITS.map((u) => `<option value="${u}" ${state.unit === u ? "selected" : ""}>${u === "ALL" ? "Tất cả (Starter & Units 1–10)" : u}</option>`).join("")}
               </select>
             </div>
             <div>
-              <label for="viewSelect">Chế độ hiển thị</label>
-              <select id="viewSelect">
-                <option value="GAME" ${state.view === "GAME" ? "selected" : ""}>Trò chơi tương tác</option>
-                <option value="SPEAKING" ${state.view === "SPEAKING" ? "selected" : ""}>Thẻ luyện nói (Speaking)</option>
+              <label for="gameTypeSelect">Loại trò chơi</label>
+              <select id="gameTypeSelect">
+                <option value="ALL" ${state.gameTypeFilter === "ALL" ? "selected" : ""}>🎲 Tất cả trò chơi &amp; bài tập</option>
+                <option value="mc" ${state.gameTypeFilter === "mc" ? "selected" : ""}>☑️ Trắc nghiệm &amp; Odd One Out</option>
+                <option value="dragdrop" ${state.gameTypeFilter === "dragdrop" ? "selected" : ""}>🧩 Ghép chữ &amp; Sắp xếp câu</option>
+                <option value="matching" ${state.gameTypeFilter === "matching" ? "selected" : ""}>🔗 Nối cặp Từ – Nghĩa</option>
+                <option value="memory" ${state.gameTypeFilter === "memory" ? "selected" : ""}>🃏 Lật thẻ ghi nhớ</option>
+                <option value="input" ${state.gameTypeFilter === "input" ? "selected" : ""}>⌨️ Gõ đáp án / Sửa lỗi</option>
+                <option value="tf" ${state.gameTypeFilter === "tf" ? "selected" : ""}>✔✘ Đúng / Sai (True / False)</option>
               </select>
             </div>
           </div>
+
+          <div class="step-tabs">
+            ${state.activityMode !== "challenge" ? `<button type="button" class="step-btn ${state.step === "LEARN" ? "active" : ""}" id="tabLearn">1. Kiến thức đã học</button>` : ""}
+            <button type="button" class="step-btn ${state.step === "GAME" ? "active" : ""}" id="tabGame">${state.activityMode === "challenge" ? "Bài tập & trò chơi thử thách" : "2. Trò chơi & Bài tập"}</button>
+            <button type="button" class="step-btn ${state.step === "SPEAKING" ? "active" : ""}" id="tabSpeak">${state.activityMode === "challenge" ? "Speaking" : "3. Luyện Speaking (Ghi âm)"}</button>
+          </div>
         `;
       }
 
-      function bindControls() {
-        document.getElementById("actSelect").addEventListener("change", (e) => {
-          playSound("click");
+      function bindCommonControls() {
+        document.getElementById("modeSelect").addEventListener("change", (e) => {
+          feedbackTouch("click", 10);
           state.activityMode = e.target.value;
-          startSession();
+          state.step = state.activityMode === "challenge" ? "GAME" : "LEARN";
+          state.pool = buildQuestionPool(state.activityMode, state.unit, state.gameTypeFilter);
+          state.index = 0; state.finished = false; state.answered = false;
+          syncHeaderMeta();
+          render();
         });
+
         document.getElementById("unitSelect").addEventListener("change", (e) => {
-          playSound("click");
+          feedbackTouch("click", 10);
           state.unit = e.target.value;
-          if (state.view === "SPEAKING") renderSpeaking();
-          else startSession();
+          if (state.gameTypeFilter === "matching") initMatchingRound();
+          else if (state.gameTypeFilter === "memory") initMemoryRound();
+          else state.pool = buildQuestionPool(state.activityMode, state.unit, state.gameTypeFilter);
+          state.index = 0; state.finished = false; state.answered = false;
+          render();
         });
-        document.getElementById("viewSelect").addEventListener("change", (e) => {
-          playSound("click");
-          state.view = e.target.value;
-          if (state.view === "SPEAKING") renderSpeaking();
-          else startSession();
+
+        document.getElementById("gameTypeSelect").addEventListener("change", (e) => {
+          feedbackTouch("click", 10);
+          state.gameTypeFilter = e.target.value;
+          state.step = "GAME";
+          startGameSession();
         });
+
+        const tabLearn = document.getElementById("tabLearn");
+        if (tabLearn) tabLearn.addEventListener("click", () => { feedbackTouch("click", 12); state.step = "LEARN"; render(); });
+        document.getElementById("tabGame").addEventListener("click", () => { feedbackTouch("click", 12); startGameSession(); });
+        document.getElementById("tabSpeak").addEventListener("click", () => { feedbackTouch("click", 12); state.step = "SPEAKING"; render(); });
       }
 
-      function renderSpeaking() {
-        updateHud();
-        const cards = state.unit === "ALL" ? SPEAKING_CARDS : SPEAKING_CARDS.filter((c) => c.unit === state.unit);
-        const list = cards.length ? cards : SPEAKING_CARDS;
-        stage.innerHTML = `
-          <div>
-            ${renderControls()}
-            <div class="speaking-grid">
-              ${list.map((c) => `
-                <article class="speak-card">
-                  <div class="speak-unit">${c.unit}</div>
-                  <div class="speak-q">${c.q}</div>
-                  <div class="speak-fu">${c.fu}</div>
-                  <div class="speak-a">Gợi ý: ${c.a}</div>
+      function renderLearnSection() {
+        const vocabItems = filterByUnit(VOCAB_LIST, state.unit);
+        const grammarItems = filterByUnit(GRAMMAR_PATTERNS, state.unit);
+        const showVocab = state.activityMode === "vocab" || state.activityMode === "lesson";
+        const showGrammar = state.activityMode === "grammar" || state.activityMode === "lesson";
+
+        let content = "";
+
+        if (showVocab) {
+          const listToShow = vocabItems.length ? vocabItems : VOCAB_LIST;
+          content += `
+            <h2 class="section-title">📖 Danh sách từ vựng &amp; từ loại Global Success 5</h2>
+            <p class="section-sub">Xem từ, từ loại (n, adj, adv, prep, v phrase...), nghĩa tiếng Việt và ví dụ trước khi vào trò chơi &amp; luyện nói.</p>
+            <div class="vocab-grid">
+              ${listToShow.map((v, idx) => `
+                <article class="vocab-card">
+                  <div class="vocab-top">
+                    <span class="vocab-word">${v.word}</span>
+                    <span class="pos-badge">${v.pos}</span>
+                  </div>
+                  <div class="unit-badge">${v.unit}</div>
+                  <div class="vocab-meaning">${v.meaning}</div>
+                  <div class="vocab-ex">"${v.ex}"</div>
+                  <button type="button" class="mini-speak-btn" data-say="${v.word.replace(/"/g, "&quot;")}" id="say-v-${idx}">🔊 Nghe từ</button>
                 </article>
               `).join("")}
             </div>
-          </div>
-          <div class="bottom-actions">
-            <button type="button" class="btn primary" id="startGameBtn">▶ Chơi bài tập tương tác</button>
-          </div>
-        `;
-        bindControls();
-        document.getElementById("startGameBtn").addEventListener("click", (e) => {
-          pulseButton(e.currentTarget); playSound("click");
-          state.view = "GAME";
-          state.pool = buildPool(state.activityMode, state.unit);
-          state.index = 0; state.answered = false; state.finished = false;
-          render();
-        });
-      }
+          `;
+        }
 
-      function renderSummary() {
-        state.finished = true; updateHud(); playSound("win");
-        const total = Math.max(state.pool.length, 1);
-        const acc = Math.round((state.correct / total) * 100);
-        const missed = QUESTIONS.filter((q) => state.wrongIds.includes(q.id));
-        stage.innerHTML = `
-          <div>
-            ${renderControls()}
-            <h2 style="font-size:clamp(1.7rem, 2.8vw, 2.4rem); color:var(--primary-dark);">Hoàn thành lượt luyện tập!</h2>
-            <div class="summary-grid">
-              <div class="stat-box"><strong>${state.score}</strong><span>Tổng điểm</span></div>
-              <div class="stat-box"><strong>${acc}%</strong><span>Đúng ${state.correct}/${state.pool.length}</span></div>
-              <div class="stat-box"><strong>${state.bestStreak}</strong><span>Chuỗi đúng nhất</span></div>
-            </div>
-          </div>
-          <div class="bottom-actions">
-            ${missed.length ? `<button type="button" class="btn primary" id="retryWrongBtn">Ôn lại ${missed.length} câu sai</button>` : ""}
-            <button type="button" class="btn" id="restartAllBtn">Làm lại từ đầu</button>
-          </div>
-        `;
-        bindControls();
-        const retryBtn = document.getElementById("retryWrongBtn");
-        if (retryBtn) retryBtn.addEventListener("click", (e) => { pulseButton(e.currentTarget); playSound("click"); startSession(missed); });
-        document.getElementById("restartAllBtn").addEventListener("click", (e) => { pulseButton(e.currentTarget); playSound("click"); startSession(); });
-      }
-
-      function render() {
-        updateHud();
-        if (state.view === "SPEAKING") { renderSpeaking(); return; }
-        if (state.index >= state.pool.length) { renderSummary(); return; }
-
-        const q = state.pool[state.index];
-        state.answered = false; state.picked = [];
-
-        let bodyHtml = "";
-        if (q.type === "mc") {
-          bodyHtml = `<div class="choices-grid">${q.options.map((opt, idx) => `<button type="button" class="btn choice-btn mc-opt" data-idx="${idx}">${String.fromCharCode(65 + idx)}. ${opt}</button>`).join("")}</div>`;
-        } else if (q.type === "tf") {
-          bodyHtml = `<div class="choices-grid"><button type="button" class="btn choice-btn tf-opt" data-val="true">✔ TRUE (Đúng)</button><button type="button" class="btn choice-btn tf-opt" data-val="false">✘ FALSE (Sai)</button></div>`;
-        } else if (q.type === "input") {
-          bodyHtml = `<div class="input-row"><input type="text" id="textAnsInput" placeholder="Nhập đáp án tại đây..." autocomplete="off" /><button type="button" class="btn primary" id="checkTextBtn">Kiểm tra</button></div>`;
-        } else {
-          bodyHtml = `
-            <div class="dd-zone-label">Khu vực đáp án (kéo thẻ vào hoặc bấm chọn/bỏ chọn):</div>
-            <div class="drop-tray" id="dropTray"></div>
-            <div class="dd-zone-label">Ngân hàng thẻ:</div>
-            <div class="drag-bank" id="dragBank">${q.tokens.map((tok, idx) => `<button type="button" class="token-chip bank-chip" draggable="true" data-idx="${idx}">${tok}</button>`).join("")}</div>
-            <div style="display:flex; flex-wrap:wrap; gap:12px;">
-              <button type="button" class="btn" id="clearTrayBtn">Xóa hết</button>
-              <button type="button" class="btn primary" id="checkTrayBtn">Kiểm tra đáp án</button>
+        if (showGrammar) {
+          const gToShow = grammarItems.length ? grammarItems : GRAMMAR_PATTERNS;
+          content += `
+            <h2 class="section-title">💡 Mẫu câu &amp; cấu trúc ngữ pháp (Starter &amp; Units 1–10)</h2>
+            <p class="section-sub">Nắm vững mẫu câu hỏi/trả lời, cách chia động từ và quy tắc ngữ pháp trước khi làm bài tập tương tác.</p>
+            <div class="grammar-list">
+              ${gToShow.map((g) => `
+                <article class="grammar-card">
+                  <div class="vocab-top">
+                    <strong>${g.title}</strong>
+                    <span class="unit-badge">${g.unit}</span>
+                  </div>
+                  <div class="grammar-pattern">${g.pattern}</div>
+                  <div class="grammar-rule">${g.rule}</div>
+                  <div class="grammar-ex">Ví dụ: ${g.ex}</div>
+                </article>
+              `).join("")}
             </div>
           `;
         }
@@ -475,23 +1267,484 @@
         stage.innerHTML = `
           <div>
             ${renderControls()}
-            <div class="q-header"><span>${q.unit} • ${q.section}</span><span>CÂU ${state.index + 1} / ${state.pool.length}</span></div>
+            ${content}
+          </div>
+          <div class="bottom-actions">
+            <button type="button" class="btn primary" id="goToGameBtn">▶ Chuyển sang Trò chơi &amp; Bài tập</button>
+            <button type="button" class="btn teal" id="goToSpeakBtn">🎤 Luyện Speaking ngay</button>
+          </div>
+        `;
+
+        bindCommonControls();
+        stage.querySelectorAll(".mini-speak-btn").forEach((b) => {
+          b.addEventListener("click", () => { feedbackTouch("flip", 10); speakEnglish(b.dataset.say); });
+        });
+        document.getElementById("goToGameBtn").addEventListener("click", () => { feedbackTouch("click", 12); startGameSession(); });
+        document.getElementById("goToSpeakBtn").addEventListener("click", () => { feedbackTouch("click", 12); state.step = "SPEAKING"; render(); });
+      }
+
+      function renderSpeakingCardHtml(c) {
+        const saved = state.speechResults[c.id];
+        const wordsHtml = saved && saved.length
+          ? saved.map((item) => `<span class="duo-word duo-${item.level}">${item.word}</span>`).join("")
+          : `<span style="color:#64748b; font-size:1.12rem;">Bấm "Ghi âm" hoặc nhập câu thử để kiểm tra...</span>`;
+        return `
+          <article class="speak-card" data-cid="${c.id}">
+            <div class="vocab-top">
+              <span class="speak-unit">${c.unit} • ${c.role}</span>
+              <button type="button" class="mini-speak-btn" onclick="window.__speakText('${c.target.replace(/'/g, "\\'")}')">🔊 Nghe mẫu</button>
+            </div>
+            <div class="speak-q">${c.prompt}</div>
+            <div class="speak-a">${c.hint}</div>
+            <div style="display:flex; flex-wrap:wrap; gap:10px;">
+              <button type="button" class="btn primary rec-btn" data-id="${c.id}" data-target="${c.target.replace(/"/g, "&quot;")}" style="padding:10px 16px; font-size:1.12rem;">🎙 Ghi âm</button>
+              <input type="text" class="sim-input" data-id="${c.id}" data-target="${c.target.replace(/"/g, "&quot;")}" placeholder="Hoặc nhập câu nói thử..." style="flex:1; min-width:190px; padding:10px 14px; font-size:1.12rem;" />
+              <button type="button" class="btn sim-btn" data-id="${c.id}" style="padding:10px 14px; font-size:1.12rem;">Chấm</button>
+            </div>
+            <div class="duo-result" id="duo-${c.id}">${wordsHtml}</div>
+            <div class="speak-a status-msg" id="st-${c.id}" style="font-size:1.08rem; color:#475569;"></div>
+          </article>
+        `;
+      }
+
+      function renderSpeakingSection() {
+        const filtered = filterByUnit(SPEAKING_CARDS, state.unit);
+        const list = filtered.length ? filtered : SPEAKING_CARDS;
+
+        const unitChipsHtml = `
+          <div class="unit-quick-bar" role="group" aria-label="Chọn Unit luyện Speaking">
+            ${UNITS.map((u) => {
+              const label = u === "ALL" ? "Tất cả Unit" : u;
+              return `<button type="button" class="unit-chip-btn ${state.unit === u ? "active" : ""}" data-unit="${u}">${label}</button>`;
+            }).join("")}
+          </div>
+        `;
+
+        let cardsContentHtml = "";
+        if (state.unit === "ALL") {
+          const orderedUnits = ["Starter", "Unit 1", "Unit 2", "Unit 3", "Unit 4", "Unit 5", "Unit 6", "Unit 7", "Unit 8", "Unit 9", "Unit 10"];
+          cardsContentHtml = orderedUnits.map((uName) => {
+            const uCards = list.filter((c) => c.unit === uName);
+            if (!uCards.length) return "";
+            return `
+              <section class="unit-group-block">
+                <h3 class="unit-group-header">${uName} – Câu hỏi &amp; Câu trả lời</h3>
+                <div class="speaking-grid">
+                  ${uCards.map(renderSpeakingCardHtml).join("")}
+                </div>
+              </section>
+            `;
+          }).join("");
+        } else {
+          cardsContentHtml = `
+            <section class="unit-group-block">
+              <h3 class="unit-group-header">${state.unit} – Câu hỏi &amp; Câu trả lời</h3>
+              <div class="speaking-grid">
+                ${list.map(renderSpeakingCardHtml).join("")}
+              </div>
+            </section>
+          `;
+        }
+
+        stage.innerHTML = `
+          <div>
+            ${renderControls()}
+            <h2 class="section-title">🎤 Luyện Speaking theo từng Unit</h2>
+            ${unitChipsHtml}
+            ${cardsContentHtml}
+          </div>
+          <div class="bottom-actions">
+            <button type="button" class="btn" id="backLearnBtn">← Quay lại kiến thức</button>
+            <button type="button" class="btn primary" id="toGameFromSpeakBtn">▶ Làm bài tập</button>
+          </div>
+        `;
+
+        window.__speakText = (txt) => { feedbackTouch("flip", 10); speakEnglish(txt); };
+        bindCommonControls();
+
+        stage.querySelectorAll(".unit-chip-btn").forEach((chip) => {
+          chip.addEventListener("click", () => {
+            feedbackTouch("click", 12);
+            state.unit = chip.dataset.unit;
+            renderSpeakingSection();
+          });
+        });
+
+        stage.querySelectorAll(".rec-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            feedbackTouch("flip", 16);
+            const cid = btn.dataset.id;
+            const target = btn.dataset.target;
+            const stEl = document.getElementById(`st-${cid}`);
+            const boxEl = document.getElementById(`duo-${cid}`);
+            stEl.textContent = "Đang nghe... hãy nói rõ từng từ tiếng Anh.";
+            startSpeechRecognition(cid, target, (colored, msg) => {
+              stEl.textContent = msg;
+              if (colored) {
+                boxEl.innerHTML = colored.map((w) => `<span class="duo-word duo-${w.level}">${w.word}</span>`).join("");
+              }
+            });
+          });
+        });
+
+        stage.querySelectorAll(".sim-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            feedbackTouch("ok", 14);
+            const cid = btn.dataset.id;
+            const input = stage.querySelector(`.sim-input[data-id="${cid}"]`);
+            const target = input.dataset.target;
+            const colored = scoreSpokenPhrase(target, input.value);
+            state.speechResults[cid] = colored;
+            document.getElementById(`duo-${cid}`).innerHTML =
+              colored.map((w) => `<span class="duo-word duo-${w.level}">${w.word}</span>`).join("");
+            document.getElementById(`st-${cid}`).textContent = `Đã chấm câu thử: "${input.value}"`;
+          });
+        });
+
+        const backBtn = document.getElementById("backLearnBtn");
+        if (backBtn) backBtn.addEventListener("click", () => { feedbackTouch("click", 12); state.step = "LEARN"; render(); });
+        document.getElementById("toGameFromSpeakBtn").addEventListener("click", () => { feedbackTouch("click", 12); startGameSession(); });
+      }
+
+      function renderMatchingGame() {
+        if (!state.matchPairs.length) initMatchingRound();
+        const rightItems = shuffleArray(state.matchPairs);
+        const allDone = state.matchMatchedIds.length === state.matchPairs.length;
+
+        stage.innerHTML = `
+          <div>
+            ${renderControls()}
+            <div class="q-header">
+              <span>${state.unit === "ALL" ? "Tất cả Unit" : state.unit} • Nối cặp Từ tiếng Anh – Nghĩa tiếng Việt</span>
+            </div>
+            <p class="q-prompt">Chọn một từ tiếng Anh ở cột trái và nối với nghĩa tiếng Việt đúng ở cột phải:</p>
+            <div class="match-board">
+              <div class="match-col">
+                <div class="match-col-title">🇬🇧 Tiếng Anh</div>
+                ${state.matchPairs.map((p) => {
+                  const isMatched = state.matchMatchedIds.includes(p.id);
+                  const isSel = state.matchSelectedLeft === p.id;
+                  return `<button type="button" class="match-tile m-left ${isMatched ? "matched" : ""} ${isSel ? "selected" : ""}" data-id="${p.id}" ${isMatched ? "disabled" : ""}>${p.en} <span style="font-size:0.95rem; color:var(--teal);">(${p.unit})</span></button>`;
+                }).join("")}
+              </div>
+              <div class="match-col">
+                <div class="match-col-title">🇻🇳 Nghĩa tiếng Việt</div>
+                ${rightItems.map((p) => {
+                  const isMatched = state.matchMatchedIds.includes(p.id);
+                  const isSel = state.matchSelectedRight === p.id;
+                  return `<button type="button" class="match-tile m-right ${isMatched ? "matched" : ""} ${isSel ? "selected" : ""}" data-id="${p.id}" ${isMatched ? "disabled" : ""}>${p.vi}</button>`;
+                }).join("")}
+              </div>
+            </div>
+            <div id="matchFeedback">${allDone ? `<div class="feedback ok"><strong>Tuyệt vời!</strong> Bạn đã nối đúng toàn bộ cặp từ. Bấm "Ván mới" để chơi tiếp.</div>` : ""}</div>
+          </div>
+          <div class="bottom-actions">
+            <button type="button" class="btn" id="newMatchBtn">🔄 Ván nối cặp mới</button>
+            <button type="button" class="btn primary" id="switchToQuizBtn">▶ Chuyển sang câu hỏi</button>
+          </div>
+        `;
+
+        bindCommonControls();
+
+        const checkMatchPair = () => {
+          if (!state.matchSelectedLeft || !state.matchSelectedRight) return;
+          const lId = state.matchSelectedLeft;
+          const rId = state.matchSelectedRight;
+          state.matchSelectedLeft = null;
+          state.matchSelectedRight = null;
+
+          if (lId === rId) {
+            state.matchMatchedIds.push(lId);
+            const doneAll = state.matchMatchedIds.length === state.matchPairs.length;
+            feedbackTouch(doneAll ? "complete" : "ok", doneAll ? [20, 40, 30] : 16);
+            const pairObj = state.matchPairs.find((x) => x.id === lId);
+            if (pairObj) speakEnglish(pairObj.en.split("/")[0].trim());
+            renderMatchingGame();
+          } else {
+            feedbackTouch("err", [25, 45, 25]);
+            const pairObj = state.matchPairs.find((x) => x.id === lId);
+            if (pairObj && !state.wrongRecords.some((r) => r.question.id === `mp-${pairObj.id}`)) {
+              state.wrongRecords.push({
+                question: {
+                  id: `mp-${pairObj.id}`,
+                  unit: pairObj.unit,
+                  cat: "vocab",
+                  section: "Nối cặp từ vựng",
+                  type: "mc",
+                  prompt: `Nghĩa tiếng Việt đúng của "${pairObj.en}" là gì?`,
+                  options: [pairObj.vi, "đáp án khác"],
+                  answer: 0,
+                  explain: `"${pairObj.en}" nghĩa là "${pairObj.vi}".`
+                },
+                userAnswer: "Nối nhầm cặp"
+              });
+            }
+            const lBtn = stage.querySelector(`.m-left[data-id="${lId}"]`);
+            const rBtn = stage.querySelector(`.m-right[data-id="${rId}"]`);
+            if (lBtn) lBtn.classList.add("wrong-flash");
+            if (rBtn) rBtn.classList.add("wrong-flash");
+            setTimeout(() => renderMatchingGame(), 420);
+          }
+        };
+
+        stage.querySelectorAll(".m-left").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            feedbackTouch("flip", 10);
+            state.matchSelectedLeft = btn.dataset.id;
+            stage.querySelectorAll(".m-left").forEach((b) => b.classList.remove("selected"));
+            btn.classList.add("selected");
+            checkMatchPair();
+          });
+        });
+
+        stage.querySelectorAll(".m-right").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            feedbackTouch("flip", 10);
+            state.matchSelectedRight = btn.dataset.id;
+            stage.querySelectorAll(".m-right").forEach((b) => b.classList.remove("selected"));
+            btn.classList.add("selected");
+            checkMatchPair();
+          });
+        });
+
+        document.getElementById("newMatchBtn").addEventListener("click", () => { feedbackTouch("click", 12); initMatchingRound(); renderMatchingGame(); });
+        document.getElementById("switchToQuizBtn").addEventListener("click", () => {
+          feedbackTouch("click", 12);
+          state.gameTypeFilter = "ALL";
+          startGameSession();
+        });
+      }
+
+      function renderMemoryGame() {
+        if (!state.memoryCards.length) initMemoryRound();
+        const totalPairs = state.memoryCards.length / 2;
+        const allMatched = state.memoryMatchedIds.length === totalPairs;
+
+        stage.innerHTML = `
+          <div>
+            ${renderControls()}
+            <div class="q-header">
+              <span>${state.unit === "ALL" ? "Tất cả Unit" : state.unit} • Lật thẻ ghi nhớ Từ vựng – Nghĩa</span>
+            </div>
+            <p class="q-prompt">Lật 2 thẻ để ghép cặp từ tiếng Anh và nghĩa tiếng Việt tương ứng:</p>
+            <div class="memory-grid">
+              ${state.memoryCards.map((card) => {
+                const isMatched = state.memoryMatchedIds.includes(card.pairId);
+                const isFlipped = isMatched || state.memoryFlipped.includes(card.uid);
+                return `
+                  <button type="button" class="memory-card ${isFlipped ? "revealed" : ""} ${isMatched ? "matched" : ""}" data-uid="${card.uid}" ${isMatched ? "disabled" : ""}>
+                    ${isFlipped ? card.label : "🃏 Lật thẻ"}
+                  </button>
+                `;
+              }).join("")}
+            </div>
+            ${allMatched ? `<div class="feedback ok"><strong>Hoàn hảo!</strong> Bạn đã lật và ghép đúng tất cả cặp thẻ.</div>` : ""}
+          </div>
+          <div class="bottom-actions">
+            <button type="button" class="btn" id="newMemBtn">🔄 Ván lật thẻ mới</button>
+            <button type="button" class="btn primary" id="switchFromMemBtn">▶ Chuyển sang câu hỏi</button>
+          </div>
+        `;
+
+        bindCommonControls();
+
+        stage.querySelectorAll(".memory-card").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            if (state.memoryFlipped.length >= 2) return;
+            const uid = btn.dataset.uid;
+            if (state.memoryFlipped.includes(uid)) return;
+            feedbackTouch("flip", 10);
+            state.memoryFlipped.push(uid);
+            const cardObj = state.memoryCards.find((c) => c.uid === uid);
+            if (cardObj && cardObj.say) speakEnglish(cardObj.say);
+            renderMemoryGame();
+
+            if (state.memoryFlipped.length === 2) {
+              const [u1, u2] = state.memoryFlipped;
+              const c1 = state.memoryCards.find((c) => c.uid === u1);
+              const c2 = state.memoryCards.find((c) => c.uid === u2);
+              setTimeout(() => {
+                if (c1 && c2 && c1.pairId === c2.pairId) {
+                  state.memoryMatchedIds.push(c1.pairId);
+                  const doneAll = state.memoryMatchedIds.length === totalPairs;
+                  feedbackTouch(doneAll ? "complete" : "ok", doneAll ? [20, 40, 30] : 16);
+                } else {
+                  feedbackTouch("err", [25, 45, 25]);
+                }
+                state.memoryFlipped = [];
+                renderMemoryGame();
+              }, 650);
+            }
+          });
+        });
+
+        document.getElementById("newMemBtn").addEventListener("click", () => { feedbackTouch("click", 12); initMemoryRound(); renderMemoryGame(); });
+        document.getElementById("switchFromMemBtn").addEventListener("click", () => {
+          feedbackTouch("click", 12);
+          state.gameTypeFilter = "ALL";
+          startGameSession();
+        });
+      }
+
+      function renderAiErrorsView() {
+        const items = state.wrongRecords;
+        let body = "";
+        if (!items.length) {
+          body = `
+            <div class="ai-box">
+              <span class="ai-badge">🤖 AI Gia sư</span>
+              <p>Hiện chưa có câu trả lời sai nào trong phiên này! Hãy làm bài tập để AI theo dõi và phân tích lỗi sai giúp bạn.</p>
+            </div>
+          `;
+        } else {
+          body = `
+            <div class="ai-box">
+              <span class="ai-badge">🤖 AI Can thiệp &amp; Phân tích lỗi sai</span>
+              <p>AI đã phân tích từng câu sai, chỉ ra nguyên nhân và mẹo ghi nhớ nhanh cho bạn:</p>
+              ${items.map((rec, i) => {
+                const diag = analyzeErrorWithAI(rec.question, rec.userAnswer);
+                return `
+                  <div class="ai-error-item">
+                    <div><strong>Lỗi ${i + 1} (${diag.unit}):</strong> ${diag.questionPrompt}</div>
+                    <div style="margin-top:6px; color:#dc2626;"><strong>Bạn chọn/nhập:</strong> ${diag.userAnswer} | <strong style="color:#15803d;">Đáp án đúng:</strong> ${diag.correctAnswer}</div>
+                    <div style="margin-top:8px;"><strong>🔍 AI chẩn đoán:</strong> ${diag.diagnosis}</div>
+                    <div style="margin-top:6px; color:#0f766e;"><strong>💡 Mẹo nhớ:</strong> ${diag.tip}</div>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          `;
+        }
+
+        stage.innerHTML = `
+          <div>
+            ${renderControls()}
+            ${body}
+          </div>
+          <div class="bottom-actions">
+            ${items.length ? `<button type="button" class="btn primary" id="practiceErrorsNowBtn">🔁 Luyện lại câu sai ngay</button>` : ""}
+            <button type="button" class="btn" id="backFromAiBtn">← Quay lại</button>
+          </div>
+        `;
+        bindCommonControls();
+        const pBtn = document.getElementById("practiceErrorsNowBtn");
+        if (pBtn) pBtn.addEventListener("click", () => { feedbackTouch("click", 14); startGameSession(items.map((r) => r.question)); });
+        document.getElementById("backFromAiBtn").addEventListener("click", () => { feedbackTouch("click", 12); state.step = "GAME"; render(); });
+      }
+
+      function renderSummary() {
+        state.finished = true;
+        feedbackTouch("complete", [25, 45, 35]);
+
+        stage.innerHTML = `
+          <div>
+            ${renderControls()}
+            <h2 class="section-title">🎉 Hoàn thành lượt bài tập!</h2>
+            <p class="section-sub">Bạn đã đi hết lượt câu hỏi hiện tại. Có thể luyện lại, chuyển sang Speaking hoặc mở Menu để xem phân tích lỗi sai.</p>
+          </div>
+          <div class="bottom-actions">
+            ${state.wrongRecords.length ? `<button type="button" class="btn primary" id="retryWrongBtn">🔁 Luyện lại câu sai</button>` : ""}
+            <button type="button" class="btn teal" id="speakAfterQuizBtn">🎤 Luyện Speaking</button>
+            <button type="button" class="btn" id="restartBtn">Làm lại</button>
+          </div>
+        `;
+        bindCommonControls();
+        const retryBtn = document.getElementById("retryWrongBtn");
+        if (retryBtn) {
+          retryBtn.addEventListener("click", () => {
+            feedbackTouch("click", 14);
+            startGameSession(state.wrongRecords.map((r) => r.question));
+          });
+        }
+        document.getElementById("speakAfterQuizBtn").addEventListener("click", () => { feedbackTouch("click", 12); state.step = "SPEAKING"; render(); });
+        document.getElementById("restartBtn").addEventListener("click", () => { feedbackTouch("click", 12); startGameSession(); });
+      }
+
+      function recordAnswer(q, isOk, userAnsText) {
+        if (state.answered) return;
+        state.answered = true;
+        if (isOk) {
+          feedbackTouch("ok", 16);
+        } else {
+          if (!state.wrongRecords.some((r) => r.question.id === q.id)) {
+            state.wrongRecords.push({ question: q, userAnswer: userAnsText });
+          }
+          feedbackTouch("err", [25, 45, 25]);
+        }
+      }
+
+      function renderGameQuestion() {
+        if (state.gameTypeFilter === "matching") {
+          renderMatchingGame();
+          return;
+        }
+        if (state.gameTypeFilter === "memory") {
+          renderMemoryGame();
+          return;
+        }
+
+        if (!state.pool.length) state.pool = buildQuestionPool(state.activityMode, state.unit, state.gameTypeFilter);
+        if (state.index >= state.pool.length) { renderSummary(); return; }
+
+        const q = state.pool[state.index];
+        state.answered = false;
+        state.picked = [];
+
+        let bodyHtml = "";
+        if (q.type === "mc") {
+          bodyHtml = `<div class="choices-grid">${q.options.map((opt, idx) => `<button type="button" class="btn choice-btn mc-opt" data-idx="${idx}">${String.fromCharCode(65 + idx)}. ${opt}</button>`).join("")}</div>`;
+        } else if (q.type === "tf") {
+          bodyHtml = `<div class="choices-grid"><button type="button" class="btn choice-btn tf-opt" data-val="true">✔ TRUE (Đúng)</button><button type="button" class="btn choice-btn tf-opt" data-val="false">✘ FALSE (Sai)</button></div>`;
+        } else if (q.type === "input") {
+          bodyHtml = `<div class="input-row"><input type="text" id="textAnsInput" placeholder="Nhập đáp án..." autocomplete="off" /><button type="button" class="btn primary" id="checkTextBtn">Kiểm tra</button></div>`;
+        } else {
+          bodyHtml = `
+            <div class="dd-zone-label">Khu vực đáp án (kéo thẻ vào hoặc bấm chọn/bỏ):</div>
+            <div class="drop-tray" id="dropTray"></div>
+            <div class="dd-zone-label">Ngân hàng thẻ:</div>
+            <div class="drag-bank" id="dragBank">${q.tokens.map((tok, idx) => `<button type="button" class="token-chip bank-chip" draggable="true" data-idx="${idx}">${tok}</button>`).join("")}</div>
+            <div style="display:flex; flex-wrap:wrap; gap:12px;">
+              <button type="button" class="btn" id="clearTrayBtn">Xóa hết</button>
+              <button type="button" class="btn primary" id="checkTrayBtn">Kiểm tra</button>
+            </div>
+          `;
+        }
+
+        stage.innerHTML = `
+          <div>
+            ${renderControls()}
+            <div class="q-header"><span>${q.unit} • ${q.section}</span></div>
             <p class="q-prompt">${q.prompt}</p>
             ${bodyHtml}
             <div id="feedbackArea"></div>
           </div>
           <div class="bottom-actions">
-            <button type="button" class="btn" id="resetBtn">Làm lại</button>
+            <button type="button" class="btn" id="resetGameBtn">Làm lại lượt này</button>
             <button type="button" class="btn primary" id="nextBtn" disabled>${state.index + 1 === state.pool.length ? "Xem kết quả" : "Câu tiếp theo →"}</button>
           </div>
         `;
 
-        bindControls();
+        bindCommonControls();
         const feedbackArea = document.getElementById("feedbackArea");
         const nextBtn = document.getElementById("nextBtn");
-        const showResult = (ok) => {
-          recordAnswer(ok);
-          feedbackArea.innerHTML = `<div class="feedback ${ok ? "ok" : "err"}"><strong>${ok ? "Chính xác!" : "Chưa đúng!"}</strong> ${q.explain}</div>`;
+
+        const finishQuestion = (ok, userAnsText) => {
+          recordAnswer(q, ok, userAnsText);
+          let aiHtml = "";
+          if (!ok) {
+            const diag = analyzeErrorWithAI(q, userAnsText);
+            aiHtml = `
+              <div class="ai-box">
+                <span class="ai-badge">🤖 AI Hỗ trợ sửa lỗi</span>
+                <div><strong>Chẩn đoán:</strong> ${diag.diagnosis}</div>
+                <div style="margin-top:6px;"><strong>💡 Mẹo nhớ:</strong> ${diag.tip}</div>
+              </div>
+            `;
+          }
+          feedbackArea.innerHTML = `
+            <div class="feedback ${ok ? "ok" : "err"}"><strong>${ok ? "Chính xác!" : "Chưa đúng!"}</strong> ${q.explain}</div>
+            ${aiHtml}
+          `;
           nextBtn.disabled = false;
         };
 
@@ -500,13 +1753,12 @@
           opts.forEach((btn) => {
             btn.addEventListener("click", () => {
               if (state.answered) return;
-              pulseButton(btn);
-              const picked = Number(btn.dataset.idx);
-              const ok = picked === q.answer;
+              const pickedIdx = Number(btn.dataset.idx);
+              const ok = pickedIdx === q.answer;
               opts.forEach((b) => (b.disabled = true));
               opts[q.answer].classList.add("ok");
               if (!ok) btn.classList.add("err");
-              showResult(ok);
+              finishQuestion(ok, q.options[pickedIdx]);
             });
           });
         } else if (q.type === "tf") {
@@ -514,15 +1766,14 @@
           tfBtns.forEach((btn) => {
             btn.addEventListener("click", () => {
               if (state.answered) return;
-              pulseButton(btn);
-              const picked = btn.dataset.val === "true";
-              const ok = picked === q.answer;
+              const pickedBool = btn.dataset.val === "true";
+              const ok = pickedBool === q.answer;
               tfBtns.forEach((b) => (b.disabled = true));
               tfBtns.forEach((b) => {
                 if ((b.dataset.val === "true") === q.answer) b.classList.add("ok");
                 else if (b === btn && !ok) b.classList.add("err");
               });
-              showResult(ok);
+              finishQuestion(ok, pickedBool ? "TRUE" : "FALSE");
             });
           });
         } else if (q.type === "input") {
@@ -530,27 +1781,25 @@
           const checkBtn = document.getElementById("checkTextBtn");
           const runCheck = () => {
             if (state.answered) return;
-            pulseButton(checkBtn);
             const ok = q.accept.map(norm).includes(norm(input.value));
             input.disabled = true; checkBtn.disabled = true;
-            showResult(ok);
+            finishQuestion(ok, input.value);
           };
           checkBtn.addEventListener("click", runCheck);
           input.addEventListener("keydown", (e) => { if (e.key === "Enter") runCheck(); });
         } else {
           const dropTray = document.getElementById("dropTray");
-          const dragBank = document.getElementById("dragBank");
           const bankChips = stage.querySelectorAll(".bank-chip");
           const clearBtn = document.getElementById("clearTrayBtn");
           const checkBtn = document.getElementById("checkTrayBtn");
 
           const addToken = (idx) => {
             if (state.answered || state.picked.includes(idx)) return;
-            playSound("click"); state.picked.push(idx); syncBoard();
+            feedbackTouch("flip", 10); state.picked.push(idx); syncBoard();
           };
           const removeToken = (idx) => {
             if (state.answered) return;
-            playSound("click"); state.picked = state.picked.filter((x) => x !== idx); syncBoard();
+            feedbackTouch("flip", 10); state.picked = state.picked.filter((x) => x !== idx); syncBoard();
           };
           const syncBoard = () => {
             bankChips.forEach((chip, idx) => {
@@ -559,11 +1808,9 @@
               chip.draggable = !state.answered && !used;
               chip.style.opacity = used ? "0.35" : "1";
             });
-            dropTray.innerHTML = state.picked.map((idx) => `<button type="button" class="token-chip tray-chip" draggable="true" data-idx="${idx}" ${state.answered ? "disabled" : ""}>${q.tokens[idx]}</button>`).join("");
+            dropTray.innerHTML = state.picked.map((idx) => `<button type="button" class="token-chip tray-chip" data-idx="${idx}" ${state.answered ? "disabled" : ""}>${q.tokens[idx]}</button>`).join("");
             dropTray.querySelectorAll(".tray-chip").forEach((chip) => {
-              const idx = Number(chip.dataset.idx);
-              chip.addEventListener("click", () => removeToken(idx));
-              chip.addEventListener("dragstart", (e) => e.dataTransfer.setData("text/plain", String(idx)));
+              chip.addEventListener("click", () => removeToken(Number(chip.dataset.idx)));
             });
           };
           bankChips.forEach((chip) => {
@@ -578,30 +1825,31 @@
             const idx = Number(e.dataTransfer.getData("text/plain"));
             if (!Number.isNaN(idx)) addToken(idx);
           });
-          dragBank.addEventListener("dragover", (e) => { if (!state.answered) { e.preventDefault(); dragBank.classList.add("drag-over"); } });
-          dragBank.addEventListener("dragleave", () => dragBank.classList.remove("drag-over"));
-          dragBank.addEventListener("drop", (e) => {
-            e.preventDefault(); dragBank.classList.remove("drag-over");
-            const idx = Number(e.dataTransfer.getData("text/plain"));
-            if (!Number.isNaN(idx)) removeToken(idx);
-          });
-          clearBtn.addEventListener("click", () => { if (!state.answered) { pulseButton(clearBtn); playSound("click"); state.picked = []; syncBoard(); } });
+          clearBtn.addEventListener("click", () => { if (!state.answered) { feedbackTouch("click", 10); state.picked = []; syncBoard(); } });
           checkBtn.addEventListener("click", () => {
             if (state.answered) return;
-            pulseButton(checkBtn);
             const formed = state.picked.map((i) => q.tokens[i]).join(q.joinWith);
             const ok = norm(formed) === norm(q.answer);
             clearBtn.disabled = true; checkBtn.disabled = true;
-            showResult(ok); syncBoard();
+            finishQuestion(ok, formed);
+            syncBoard();
           });
           syncBoard();
         }
 
-        document.getElementById("resetBtn").addEventListener("click", (e) => { pulseButton(e.currentTarget); playSound("click"); startSession(); });
-        nextBtn.addEventListener("click", (e) => { pulseButton(e.currentTarget); playSound("click"); state.index += 1; render(); });
+        document.getElementById("resetGameBtn").addEventListener("click", () => { feedbackTouch("click", 12); startGameSession(); });
+        nextBtn.addEventListener("click", () => { feedbackTouch("click", 12); state.index += 1; renderGameQuestion(); });
       }
 
-      startSession();
+      function render() {
+        syncHeaderMeta();
+        if (state.step === "LEARN") renderLearnSection();
+        else if (state.step === "SPEAKING") renderSpeakingSection();
+        else renderGameQuestion();
+      }
+
+      state.pool = buildQuestionPool(state.activityMode, state.unit, state.gameTypeFilter);
+      render();
     })();
   </script>
 </body>
