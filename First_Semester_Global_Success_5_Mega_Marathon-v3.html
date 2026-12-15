@@ -294,11 +294,12 @@
     transform: translateY(-3px);
     box-shadow: 0 10px 22px rgba(29,78,216,0.12);
   }
+  .opt-card:active { transform: scale(0.98); }
   .opt-card.selected { border-color: var(--primary); background: #eff6ff; }
   .opt-card.correct { border-color: var(--success); background: var(--success-light); }
   .opt-card.wrong { border-color: var(--danger); background: var(--danger-light); }
 
-  /* MEDIA CONTAINER (LARGE & CLEAR FOR Q21+) */
+  /* MEDIA CONTAINER */
   .svg-wrap {
     width: 100%;
     height: 280px;
@@ -374,8 +375,9 @@
   .btn-check {
     background: var(--success); color: #fff; border: none; border-radius: 12px;
     padding: 16px 28px; font-size: 32px; font-weight: 800; cursor: pointer;
+    transition: 0.15s;
   }
-  .btn-check:hover { background: #047857; }
+  .btn-check:hover { background: #047857; transform: translateY(-1px); }
 
   .word-bank { display: flex; flex-wrap: wrap; gap: 10px; }
   .word-chip {
@@ -394,7 +396,9 @@
   .placed-chip {
     background: var(--primary); color: #fff; border-radius: 9px;
     padding: 12px 20px; font-size: 38px; font-weight: 700; cursor: pointer;
+    transition: 0.12s;
   }
+  .placed-chip:hover { transform: scale(1.03); }
 
   /* SPEAKING VISUAL PANEL */
   .speaking-layout {
@@ -455,7 +459,9 @@
     width: 38px; height: 38px; border-radius: 7px; border: 1.5px solid #cbd5e1;
     background: #fff; font-size: 18px; font-weight: 800; color: #334155;
     cursor: pointer; display: flex; align-items: center; justify-content: center;
+    transition: 0.12s;
   }
+  .q-dot:hover { border-color: var(--primary); }
   .q-dot.current { border-color: #0f172a; background: #0f172a; color: #fff; transform: scale(1.12); }
   .q-dot.done-ok { background: var(--success); border-color: var(--success); color: #fff; }
   .q-dot.done-bad { background: var(--danger); border-color: var(--danger); color: #fff; }
@@ -536,6 +542,13 @@
     45% { transform: scale(1.03); box-shadow: 0 0 0 18px rgba(16, 185, 129, 0); }
     100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
   }
+  @keyframes wrongShake {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-8px); }
+    40% { transform: translateX(8px); }
+    60% { transform: translateX(-6px); }
+    80% { transform: translateX(6px); }
+  }
   @keyframes inputGlowOk {
     0% { transform: scale(0.98); background-color: #ecfdf5; border-color: #10b981; }
     50% { transform: scale(1.02); background-color: #d1fae5; border-color: #059669; box-shadow: 0 0 25px rgba(16, 185, 129, 0.55); }
@@ -543,6 +556,9 @@
   }
   .fx-correct-pop {
     animation: correctPop 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .fx-wrong-shake {
+    animation: wrongShake 0.42s ease;
   }
   .fx-writing-ok {
     animation: inputGlowOk 0.65s ease forwards !important;
@@ -568,6 +584,11 @@
     opacity: 0;
     pointer-events: none;
     transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .fx-toast.error-toast {
+    background: linear-gradient(135deg, #dc2626 0%, #ef4444 100%);
+    border-color: #fecaca;
+    box-shadow: 0 16px 38px rgba(220, 38, 38, 0.4);
   }
   .fx-toast.show {
     opacity: 1;
@@ -676,6 +697,7 @@
                 <button class="menu-item-btn active-toggle" id="btnAutoScore" style="display:none;">⚡ Tự cộng điểm (+10): ON</button>
                 <button class="menu-item-btn active-toggle" id="btnAutoNext" style="display:none;">⏭️ Tự chuyển câu mới: ON</button>
                 <button class="menu-item-btn" id="btnSwitchTurn" style="display:none;">🔄 Đổi lượt Đội A / B</button>
+                <button class="menu-item-btn active-toggle" id="btnSoundFx">🔊 Hiệu ứng âm thanh: ON</button>
                 <button class="menu-item-btn" id="btnFullScreen">🖥️ Full Screen: OFF</button>
                 <button class="menu-item-btn" id="btnShuffle">🔀 Shuffle Questions: OFF</button>
                 <button class="menu-item-btn" id="btnShowKey">👁️ Show Key &amp; Script: OFF</button>
@@ -2058,6 +2080,7 @@ function pickRandomN(arr, n) {
 }
 
 function startRandomTest30() {
+  playClickTone();
   stopSpeech();
   const listening10 = pickRandomN(QUESTIONS.filter(q => q.skill === 'LISTENING'), 10);
   const reading10 = pickRandomN(QUESTIONS.filter(q => q.skill === 'READING'), 10);
@@ -2096,6 +2119,7 @@ function stopSpeech() {
 }
 
 function speakQuestion(q, rate = 1.0, repeat = false) {
+  playClickTone();
   stopSpeech();
   const text = q.script || q.prompt;
   if (!('speechSynthesis' in window)) {
@@ -2200,6 +2224,7 @@ function renderDots() {
       ? `Câu ${idx + 1}/30 • Gốc #${q.id} (${q.skill} - Test ${q.test})`
       : `Question ${q.id} (${q.skill} - Test ${q.test})`;
     btn.addEventListener('click', () => {
+      playClickTone();
       stopSpeech();
       state.currentIndex = idx;
       state.reorderPlaced = [];
@@ -2467,8 +2492,12 @@ function attachStageListeners(q) {
   document.querySelectorAll('[data-opt-idx]').forEach(card => {
     card.addEventListener('click', () => {
       const idx = Number(card.getAttribute('data-opt-idx'));
-      state.results[q.id] = { correct: idx === q.answer, userChoice: idx };
+      const isOk = idx === q.answer;
+      state.results[q.id] = { correct: isOk, userChoice: idx };
       renderAll();
+      const chosen = document.querySelector(`[data-opt-idx="${idx}"]`);
+      if (chosen) chosen.classList.add(isOk ? 'fx-correct-pop' : 'fx-wrong-shake');
+      handleQuestionOutcome(q, isOk, false);
     });
   });
 
@@ -2476,20 +2505,25 @@ function attachStageListeners(q) {
     const inp = document.getElementById('writeWordInput');
     document.querySelectorAll('[data-bank-word]').forEach(btn => {
       btn.addEventListener('click', () => {
+        playClickTone();
         inp.value = btn.getAttribute('data-bank-word');
       });
     });
-    document.getElementById('btnCheckWrite').addEventListener('click', () => {
+    const submitWriteWord = () => {
       const val = inp.value;
       const isOk = q.accepted.includes(normalizeStr(val));
       state.results[q.id] = { correct: isOk, userChoice: val };
       renderAll();
-    });
+      handleQuestionOutcome(q, isOk, true);
+    };
+    document.getElementById('btnCheckWrite').addEventListener('click', submitWriteWord);
+    inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') submitWriteWord(); });
   }
 
   if (q.type === 'reorder') {
     document.querySelectorAll('[data-word-idx]').forEach(btn => {
       btn.addEventListener('click', () => {
+        playClickTone();
         const wIdx = Number(btn.getAttribute('data-word-idx'));
         if (!state.reorderPlaced.includes(wIdx)) {
           state.reorderPlaced.push(wIdx);
@@ -2499,12 +2533,14 @@ function attachStageListeners(q) {
     });
     document.querySelectorAll('[data-placed-pos]').forEach(chip => {
       chip.addEventListener('click', () => {
+        playClickTone();
         const pos = Number(chip.getAttribute('data-placed-pos'));
         state.reorderPlaced.splice(pos, 1);
         renderStage();
       });
     });
     document.getElementById('btnClearReorder').addEventListener('click', () => {
+      playClickTone();
       state.reorderPlaced = [];
       delete state.results[q.id];
       renderAll();
@@ -2514,25 +2550,31 @@ function attachStageListeners(q) {
       const isOk = q.accepted.includes(normalizeStr(built));
       state.results[q.id] = { correct: isOk, userChoice: built, placedIndices: [...state.reorderPlaced] };
       renderAll();
+      handleQuestionOutcome(q, isOk, true);
     });
   }
 
   if (q.type === 'write_qa') {
     const inp = document.getElementById('writeQaInput');
-    document.getElementById('btnCheckQa').addEventListener('click', () => {
+    const submitWriteQa = () => {
       const val = inp.value;
       const isOk = q.accepted.includes(normalizeStr(val));
       state.results[q.id] = { correct: isOk, userChoice: val };
       renderAll();
-    });
+      handleQuestionOutcome(q, isOk, true);
+    };
+    document.getElementById('btnCheckQa').addEventListener('click', submitWriteQa);
+    inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') submitWriteQa(); });
   }
 
   if (q.type === 'speaking') {
     document.getElementById('btnSpeakPass').addEventListener('click', () => {
       state.results[q.id] = { correct: true, userChoice: 'Completed' };
       renderAll();
+      handleQuestionOutcome(q, true, false);
     });
     document.getElementById('btnSpeakToggleSample').addEventListener('click', () => {
+      playClickTone();
       const drawer = document.getElementById('scriptDrawer');
       if (drawer) drawer.classList.toggle('show');
     });
@@ -2566,6 +2608,7 @@ document.getElementById('btnRandomTest').addEventListener('click', () => {
 
 document.querySelectorAll('#skillTabs .skill-tab').forEach(tab => {
   tab.addEventListener('click', () => {
+    playClickTone();
     document.querySelectorAll('#skillTabs .skill-tab').forEach(t => t.classList.remove('active'));
     tab.classList.add('active');
     if (state.randomTestMode) {
@@ -2581,6 +2624,7 @@ document.querySelectorAll('#skillTabs .skill-tab').forEach(tab => {
 
 document.querySelectorAll('#testTabs .test-pill').forEach(pill => {
   pill.addEventListener('click', () => {
+    playClickTone();
     document.querySelectorAll('#testTabs .test-pill').forEach(p => p.classList.remove('active'));
     pill.classList.add('active');
     if (state.randomTestMode) {
@@ -2595,30 +2639,47 @@ document.querySelectorAll('#testTabs .test-pill').forEach(pill => {
 });
 
 document.getElementById('btnShuffle').addEventListener('click', (e) => {
+  playClickTone();
   state.shuffle = !state.shuffle;
-  e.target.textContent = `🔀 Shuffle Questions: ${state.shuffle ? 'ON' : 'OFF'}`;
-  e.target.classList.toggle('active-toggle', state.shuffle);
+  e.currentTarget.textContent = `🔀 Shuffle Questions: ${state.shuffle ? 'ON' : 'OFF'}`;
+  e.currentTarget.classList.toggle('active-toggle', state.shuffle);
   applyFilters();
 });
 
 document.getElementById('btnShowKey').addEventListener('click', (e) => {
+  playClickTone();
   state.showKey = !state.showKey;
-  e.target.classList.toggle('active-toggle', state.showKey);
-  e.target.textContent = `👁️ Show Key & Script: ${state.showKey ? 'ON' : 'OFF'}`;
+  e.currentTarget.classList.toggle('active-toggle', state.showKey);
+  e.currentTarget.textContent = `👁️ Show Key & Script: ${state.showKey ? 'ON' : 'OFF'}`;
   dropdownPanel.classList.remove('open');
   renderStage();
 });
 
+const btnSoundFx = document.getElementById('btnSoundFx');
+if (btnSoundFx) {
+  btnSoundFx.addEventListener('click', () => {
+    state.soundFx = !state.soundFx;
+    btnSoundFx.classList.toggle('active-toggle', state.soundFx);
+    btnSoundFx.textContent = `🔊 Hiệu ứng âm thanh: ${state.soundFx ? 'ON' : 'OFF'}`;
+    if (state.soundFx) playClickTone();
+  });
+}
+
 document.getElementById('btnTeamA').addEventListener('click', () => {
   state.teamA += 10;
+  playSuccessChime();
+  showFxToast('🔵 Đội A +10 điểm!');
   updateScoreHeader();
 });
 document.getElementById('btnTeamB').addEventListener('click', () => {
   state.teamB += 10;
+  playSuccessChime();
+  showFxToast('🟠 Đội B +10 điểm!');
   updateScoreHeader();
 });
 
 document.getElementById('btnLoadAudio').addEventListener('click', () => {
+  playClickTone();
   document.getElementById('audioFileInput').click();
 });
 document.getElementById('audioFileInput').addEventListener('change', (e) => {
@@ -2634,6 +2695,8 @@ document.getElementById('audioFileInput').addEventListener('change', (e) => {
 
 document.getElementById('btnPrev').addEventListener('click', () => {
   if (state.currentIndex > 0) {
+    if (autoNextTimer) { clearTimeout(autoNextTimer); autoNextTimer = null; }
+    playClickTone();
     stopSpeech();
     state.currentIndex--;
     state.reorderPlaced = [];
@@ -2643,6 +2706,8 @@ document.getElementById('btnPrev').addEventListener('click', () => {
 
 document.getElementById('btnNext').addEventListener('click', () => {
   if (state.currentIndex < state.filteredList.length - 1) {
+    if (autoNextTimer) { clearTimeout(autoNextTimer); autoNextTimer = null; }
+    playClickTone();
     stopSpeech();
     state.currentIndex++;
     state.reorderPlaced = [];
@@ -2672,6 +2737,7 @@ const menuWrapper = document.getElementById('menuWrapper');
 
 btnMenuToggle.addEventListener('click', (e) => {
   e.stopPropagation();
+  playClickTone();
   dropdownPanel.classList.toggle('open');
 });
 
@@ -2706,6 +2772,7 @@ function updateFilterBadge() {
 }
 
 document.getElementById('btnResetScores').addEventListener('click', () => {
+  playClickTone();
   state.teamA = 0;
   state.teamB = 0;
   state.results = {};
@@ -2714,37 +2781,9 @@ document.getElementById('btnResetScores').addEventListener('click', () => {
   renderAll();
 });
 
-
 // ============================================================================
-// 6. CELEBRATION FX, SOUND CHIME, CONFETTI, TEAM BATTLE MODE & FULLSCREEN
+// 6. CELEBRATION FX, CONFETTI, TEAM BATTLE MODE & FULL SCREEN
 // ============================================================================
-state.battleMode = false;
-state.currentTurn = 'A';
-state.autoScore = true;
-state.autoNext = true;
-let autoNextTimer = null;
-
-function playSuccessChime() {
-  try {
-    const AudioCtx = window.AudioContext || window.webkitAudioContext;
-    if (!AudioCtx) return;
-    const ctx = new AudioCtx();
-    const notes = [523.25, 659.25, 783.99, 1046.50];
-    notes.forEach((freq, idx) => {
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.type = 'triangle';
-      osc.frequency.setValueAtTime(freq, ctx.currentTime + idx * 0.08);
-      gain.gain.setValueAtTime(0.18, ctx.currentTime + idx * 0.08);
-      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + idx * 0.08 + 0.35);
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-      osc.start(ctx.currentTime + idx * 0.08);
-      osc.stop(ctx.currentTime + idx * 0.08 + 0.36);
-    });
-  } catch (e) {}
-}
-
 function triggerConfettiBurst() {
   const colors = ['#10b981', '#f59e0b', '#3b82f6', '#ec4899', '#8b5cf6', '#ef4444'];
   const cx = window.innerWidth / 2;
@@ -2764,10 +2803,11 @@ function triggerConfettiBurst() {
   }
 }
 
-function showFxToast(msg) {
+function showFxToast(msg, isError = false) {
   const toast = document.getElementById('fxToast');
   if (!toast) return;
   toast.textContent = msg;
+  toast.classList.toggle('error-toast', isError);
   toast.classList.add('show');
   setTimeout(() => toast.classList.remove('show'), 1700);
 }
@@ -2816,17 +2856,22 @@ function handleQuestionOutcome(q, isCorrect, isWriting = false) {
     if (state.battleMode && state.autoScore) {
       if (state.currentTurn === 'A') {
         state.teamA += 10;
-        showFxToast('🎉 Chính xác! +10 điểm cho 🔵 Đội A!');
+        showFxToast('🎉 Chính xác! +10 điểm cho 🔵 Đội A!', false);
       } else {
         state.teamB += 10;
-        showFxToast('🎉 Chính xác! +10 điểm cho 🟠 Đội B!');
+        showFxToast('🎉 Chính xác! +10 điểm cho 🟠 Đội B!', false);
       }
       updateScoreHeader();
     } else {
-      showFxToast(isWriting ? '✨ Viết chính xác tuyệt vời!' : '🎉 Chính xác!');
+      showFxToast(isWriting ? '✨ Viết chính xác tuyệt vời!' : '🎉 Chính xác!', false);
     }
-  } else if (state.battleMode) {
-    showFxToast(`❌ Chưa đúng! Chuyển lượt sang ${state.currentTurn === 'A' ? '🟠 Đội B' : '🔵 Đội A'}`);
+  } else {
+    playWrongBuzz();
+    if (state.battleMode) {
+      showFxToast(`❌ Chưa đúng! Chuyển lượt sang ${state.currentTurn === 'A' ? '🟠 Đội B' : '🔵 Đội A'}`, true);
+    } else {
+      showFxToast('❌ Chưa đúng! Thử lại nhé!', true);
+    }
   }
 
   if (state.battleMode) {
@@ -2844,62 +2889,6 @@ function handleQuestionOutcome(q, isCorrect, isWriting = false) {
   }
 }
 
-// Enhance attachStageListeners to trigger FX on answer / writing / speaking actions
-const _origAttachStageListeners = attachStageListeners;
-attachStageListeners = function(q) {
-  _origAttachStageListeners(q);
-
-  document.querySelectorAll('[data-opt-idx]').forEach(card => {
-    card.addEventListener('click', () => {
-      const idx = Number(card.getAttribute('data-opt-idx'));
-      const isOk = idx === q.answer;
-      if (isOk) {
-        const chosen = document.querySelector(`[data-opt-idx="${idx}"]`);
-        if (chosen) chosen.classList.add('fx-correct-pop');
-      }
-      handleQuestionOutcome(q, isOk, false);
-    });
-  });
-
-  if (q.type === 'write_word') {
-    const inp = document.getElementById('writeWordInput');
-    const fireWriteWord = () => {
-      const isOk = q.accepted.includes(normalizeStr(inp.value));
-      handleQuestionOutcome(q, isOk, true);
-    };
-    const btn = document.getElementById('btnCheckWrite');
-    if (btn) btn.addEventListener('click', fireWriteWord);
-    if (inp) inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') fireWriteWord(); });
-  }
-
-  if (q.type === 'reorder') {
-    const btn = document.getElementById('btnCheckReorder');
-    if (btn) {
-      btn.addEventListener('click', () => {
-        const saved = state.results[q.id];
-        if (saved) handleQuestionOutcome(q, !!saved.correct, true);
-      });
-    }
-  }
-
-  if (q.type === 'write_qa') {
-    const inp = document.getElementById('writeQaInput');
-    const fireWriteQa = () => {
-      const isOk = q.accepted.includes(normalizeStr(inp.value));
-      handleQuestionOutcome(q, isOk, true);
-    };
-    const btn = document.getElementById('btnCheckQa');
-    if (btn) btn.addEventListener('click', fireWriteQa);
-    if (inp) inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') fireWriteQa(); });
-  }
-
-  if (q.type === 'speaking') {
-    const btn = document.getElementById('btnSpeakPass');
-    if (btn) btn.addEventListener('click', () => handleQuestionOutcome(q, true, false));
-  }
-};
-
-// Battle mode & Fullscreen menu buttons
 const btnBattleMode = document.getElementById('btnBattleMode');
 const btnAutoScore = document.getElementById('btnAutoScore');
 const btnAutoNext = document.getElementById('btnAutoNext');
@@ -2908,6 +2897,7 @@ const turnBadgeStrip = document.getElementById('turnBadgeStrip');
 
 if (btnBattleMode) {
   btnBattleMode.addEventListener('click', () => {
+    playClickTone();
     state.battleMode = !state.battleMode;
     btnBattleMode.classList.toggle('active-toggle', state.battleMode);
     btnBattleMode.textContent = `⚔️ Đấu đôi 2 Đội: ${state.battleMode ? 'ON' : 'OFF'}`;
@@ -2915,11 +2905,12 @@ if (btnBattleMode) {
     if (btnAutoNext) btnAutoNext.style.display = state.battleMode ? 'flex' : 'none';
     if (btnSwitchTurn) btnSwitchTurn.style.display = state.battleMode ? 'flex' : 'none';
     updateTurnUI();
-    if (state.battleMode) showFxToast('⚔️ Đã bật chế độ Đấu đôi! Lượt: 🔵 Đội A');
+    if (state.battleMode) showFxToast('⚔️ Đã bật chế độ Đấu đôi! Lượt: 🔵 Đội A', false);
   });
 }
 if (btnAutoScore) {
   btnAutoScore.addEventListener('click', () => {
+    playClickTone();
     state.autoScore = !state.autoScore;
     btnAutoScore.classList.toggle('active-toggle', state.autoScore);
     btnAutoScore.textContent = `⚡ Tự cộng điểm (+10): ${state.autoScore ? 'ON' : 'OFF'}`;
@@ -2927,12 +2918,14 @@ if (btnAutoScore) {
 }
 if (btnAutoNext) {
   btnAutoNext.addEventListener('click', () => {
+    playClickTone();
     state.autoNext = !state.autoNext;
     btnAutoNext.classList.toggle('active-toggle', state.autoNext);
     btnAutoNext.textContent = `⏭️ Tự chuyển câu mới: ${state.autoNext ? 'ON' : 'OFF'}`;
   });
 }
 function toggleTeamTurn() {
+  playClickTone();
   state.currentTurn = state.currentTurn === 'A' ? 'B' : 'A';
   updateTurnUI();
 }
