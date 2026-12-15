@@ -82,6 +82,7 @@
     .speak-card { background: var(--surface-soft); border: 2px solid var(--border); border-radius: 18px; padding: 20px; display: flex; flex-direction: column; gap: 10px; }
     .speak-unit { font-size: 1.25rem; font-weight: 700; color: var(--primary-dark); }
     .speak-q { font-size: clamp(1.3rem, 1.9vw, 1.7rem); font-weight: 700; line-height: 1.35; }
+    .speak-fu { font-size: clamp(1.1rem, 1.55vw, 1.35rem); font-weight: 600; color: var(--muted); }
     .speak-a { font-size: clamp(1.2rem, 1.75vw, 1.55rem); font-weight: 600; color: var(--teal); line-height: 1.4; }
     .summary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin: 18px 0; }
     .stat-box { background: var(--surface-soft); border: 2px solid var(--border); border-radius: 18px; padding: 20px; text-align: center; }
@@ -201,16 +202,16 @@
       ];
 
       const SPEAKING_CARDS = [
-        { unit: "Unit 1", q: "Can you tell me about yourself? / What's your favourite colour?", a: "My name is Lina. I'm in Class 5A. I live in the city. / It's blue." },
-        { unit: "Unit 2", q: "Where do you live? / What's your address?", a: "I live at 20 Le Loi Street. / It's 50 Hoa Binh Street." },
-        { unit: "Unit 3", q: "What nationality are you? / What's your best friend like?", a: "I'm Vietnamese. / She's friendly and helpful." },
-        { unit: "Unit 4", q: "What do you like in your free time? / What do you do at the weekend?", a: "I like going for a walk. / I always read stories." },
-        { unit: "Unit 5", q: "What would you like to be in the future? / Why?", a: "I'd like to be a doctor. / Because I'd like to help people." },
-        { unit: "Unit 6", q: "Could you tell me the way to the library, please? / Where is your classroom?", a: "Go along the corridor and turn left. / It's on the second floor." },
-        { unit: "Unit 7", q: "What school activity do you like? / Why do you like it?", a: "I like doing projects. / Because I think it's useful." },
-        { unit: "Unit 8", q: "Where are the crayons? / Whose pencil case is this?", a: "They're beside the book. / It's Lan's." },
-        { unit: "Unit 9", q: "What did you do yesterday? / Were you at the funfair last weekend?", a: "I listened to music. / Yes, we were. / No, we weren't." },
-        { unit: "Unit 10", q: "Did you go to Ba Na Hills last summer? / What did you do there?", a: "Yes, we did. / We visited the old buildings and planted trees." }
+        { unit: "Unit 1", q: "Can you tell me about yourself?", fu: "Follow-up: What's your favourite colour?", a: "My name is Lina. I'm in Class 5A. I live in the city. / It's blue." },
+        { unit: "Unit 2", q: "Where do you live?", fu: "Follow-up: What's your address?", a: "I live at 20 Le Loi Street. / It's 50 Hoa Binh Street." },
+        { unit: "Unit 3", q: "What nationality are you?", fu: "Follow-up: What's your best friend like?", a: "I'm Vietnamese. / She's friendly and helpful." },
+        { unit: "Unit 4", q: "What do you like in your free time?", fu: "Follow-up: What do you do at the weekend?", a: "I like going for a walk. / I always read stories." },
+        { unit: "Unit 5", q: "What would you like to be in the future?", fu: "Follow-up: Why would you like to be that?", a: "I'd like to be a doctor. / Because I'd like to help people." },
+        { unit: "Unit 6", q: "Could you tell me the way to the library, please?", fu: "Follow-up: Where is your classroom?", a: "Go along the corridor and turn left. / It's on the second floor." },
+        { unit: "Unit 7", q: "What school activity do you like?", fu: "Follow-up: Why do you like it?", a: "I like doing projects. / Because I think it's useful." },
+        { unit: "Unit 8", q: "Where are the crayons?", fu: "Follow-up: Whose pencil case is this?", a: "They're beside the book. / It's Lan's." },
+        { unit: "Unit 9", q: "What did you do yesterday?", fu: "Follow-up: Were you at the funfair last weekend?", a: "I listened to music. / Yes, we were. / No, we weren't." },
+        { unit: "Unit 10", q: "Did you go to Ba Na Hills last summer?", fu: "Follow-up: What did you do there?", a: "Yes, we did. / We visited the old buildings and planted trees." }
       ];
 
       const UNITS = ["ALL", "Starter", "Unit 1", "Unit 2", "Unit 3", "Unit 4", "Unit 5", "Unit 6", "Unit 7", "Unit 8", "Unit 9", "Unit 10"];
@@ -397,6 +398,7 @@
                 <article class="speak-card">
                   <div class="speak-unit">${c.unit}</div>
                   <div class="speak-q">${c.q}</div>
+                  <div class="speak-fu">${c.fu}</div>
                   <div class="speak-a">Gợi ý: ${c.a}</div>
                 </article>
               `).join("")}
