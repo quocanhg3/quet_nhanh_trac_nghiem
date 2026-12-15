@@ -333,7 +333,6 @@
     display: block;
     border-radius: 8px;
   }
-  /* Extra large height for Questions 21+ so images & address numbers are big & clear on TV */
   .svg-wrap.q21-media {
     height: 330px;
     border-color: #94a3b8;
@@ -471,7 +470,7 @@
     .speaking-layout { grid-template-columns: 1fr; }
   }
 
-  /* ADAPTIVE LAPTOP FIT (1366x768 / 1536x864) */
+  /* ADAPTIVE LAPTOP FIT */
   @media (max-height: 900px) {
     .top-bar { padding: 6px 14px; min-height: 52px; }
     .badge-5 { width: 36px; height: 36px; font-size: 20px; }
@@ -507,7 +506,7 @@
     .q-dot { width: 31px; height: 31px; font-size: 14px; }
   }
 
-  /* === ADDED FX & INTERACTIVE EFFECTS FROM V3 (_3) === */
+  /* === INTERACTIVE & CELEBRATION FX === */
   .turn-badge-strip {
     display: none;
     align-items: center;
@@ -742,7 +741,6 @@ function svgCard(bg, inner) {
 }
 
 const ART = {
-  // Animals & Nature
   dolphin: () => svgCard('#e0f2fe', `
     <path d="M0 135 Q80 120 160 135 T320 135 L320 190 L0 190 Z" fill="#0284c7"/>
     <path d="M95 110 C115 65, 185 55, 225 95 C238 108, 255 112, 265 108 C252 122, 232 125, 215 118 C195 140, 145 140, 115 122 L85 135 L95 110 Z" fill="#38bdf8" stroke="#0369a1" stroke-width="3"/>
@@ -765,8 +763,6 @@ const ART = {
     <circle cx="112" cy="100" r="4" fill="#fff"/>
     <text x="160" y="172" text-anchor="middle" fill="#fff" font-weight="800" font-size="24">WHALE</text>
   `),
-
-  // Places: City / Countryside / Village / Towers
   city: () => svgCard('#fef3c7', `
     <rect x="45" y="45" width="48" height="115" rx="4" fill="#3b82f6"/>
     <rect x="105" y="25" width="55" height="135" rx="4" fill="#6366f1"/>
@@ -811,8 +807,6 @@ const ART = {
     <rect x="45" y="156" width="230" height="26" rx="6" fill="#0f172a"/>
     <text x="160" y="174" text-anchor="middle" fill="#fbbf24" font-weight="900" font-size="22">${name}</text>
   `),
-
-  // Flags & Nationalities
   flagJapan: () => svgCard('#f1f5f9', `
     <rect x="65" y="26" width="190" height="114" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="3"/>
     <circle cx="160" cy="83" r="32" fill="#dc2626"/>
@@ -859,8 +853,6 @@ const ART = {
     <path d="M160 26 L160 140 M65 83 L255 83" stroke="#dc2626" stroke-width="12"/>
     <text x="160" y="168" text-anchor="middle" fill="#1e3a8a" font-weight="900" font-size="27">BRITISH</text>
   `),
-
-  // Street Sign (Extra Bold & Large for 43" TV)
   streetSign: (num, street, color) => svgCard('#f8fafc', `
     <rect x="150" y="114" width="20" height="68" rx="4" fill="#475569"/>
     <rect x="18" y="16" width="284" height="106" rx="16" fill="${color}" stroke="#0f172a" stroke-width="4"/>
@@ -868,8 +860,6 @@ const ART = {
     <text x="160" y="66" text-anchor="middle" fill="#fde047" font-weight="900" font-size="44">${num}</text>
     <text x="160" y="103" text-anchor="middle" fill="#ffffff" font-weight="900" font-size="29">${street}</text>
   `),
-
-  // Grade & Profile Badge (Redesigned for Q23 & Clear TV View)
   profileBadge: (name, grade, place, color) => svgCard('#fefce8', `
     <rect x="24" y="14" width="272" height="162" rx="18" fill="${color}" stroke="#0f172a" stroke-width="3.5"/>
     <text x="160" y="54" text-anchor="middle" fill="#ffffff" font-weight="900" font-size="34">${name}</text>
@@ -878,16 +868,12 @@ const ART = {
     <rect x="48" y="122" width="224" height="40" rx="10" fill="rgba(15,23,42,0.32)"/>
     <text x="160" y="149" text-anchor="middle" fill="#ffffff" font-weight="800" font-size="24">${place}</text>
   `),
-
-  // Grade Badge
   gradeBadge: (name, grade, color) => svgCard('#fefce8', `
     <rect x="35" y="18" width="250" height="154" rx="18" fill="${color}" stroke="#0f172a" stroke-width="3"/>
     <text x="160" y="64" text-anchor="middle" fill="#fff" font-weight="900" font-size="30">${name}</text>
     <rect x="52" y="88" width="216" height="58" rx="12" fill="#fef08a"/>
     <text x="160" y="126" text-anchor="middle" fill="#0f172a" font-weight="900" font-size="30">${grade}</text>
   `),
-
-  // Activities & Sports
   tableTennis: () => svgCard('#eff6ff', `
     <rect x="45" y="98" width="230" height="18" rx="4" fill="#1d4ed8"/>
     <line x1="160" y1="74" x2="160" y2="116" stroke="#0f172a" stroke-width="4"/>
@@ -989,8 +975,6 @@ const ART = {
     <text x="160" y="106" text-anchor="middle" fill="#fde047" font-weight="800" font-size="28">125 × 8 = 1000</text>
     <text x="160" y="172" text-anchor="middle" fill="#065f46" font-weight="800" font-size="23">SOLVE MATHS PROBLEMS</text>
   `),
-
-  // Personality Traits (Large & Clear for Q24)
   cleverBoy: () => svgCard('#fefce8', `
     <circle cx="160" cy="96" r="32" fill="#fdba74"/>
     <path d="M128 88 Q160 56 192 88" fill="#1e293b"/>
@@ -1011,16 +995,12 @@ const ART = {
     <text x="160" y="48" text-anchor="middle" font-size="38">🤝</text>
     <text x="160" y="168" text-anchor="middle" fill="#9d174d" font-weight="900" font-size="28">FRIENDLY</text>
   `),
-
-  // Jobs
   jobCard: (emoji, title, bg, fg) => svgCard(bg, `
     <circle cx="160" cy="72" r="42" fill="#fff" stroke="${fg}" stroke-width="3"/>
     <text x="160" y="88" text-anchor="middle" font-size="40">${emoji}</text>
     <rect x="26" y="132" width="268" height="40" rx="10" fill="${fg}"/>
     <text x="160" y="159" text-anchor="middle" fill="#fff" font-weight="900" font-size="24">${title}</text>
   `),
-
-  // Prepositions & Directions
   preposition: (type) => {
     if (type === 'above') return svgCard('#eff6ff', `
       <rect x="115" y="96" width="90" height="62" rx="6" fill="#92400e"/>
@@ -1062,14 +1042,11 @@ const ART = {
       <text x="160" y="178" text-anchor="middle" fill="#334155" font-weight="900" font-size="23">ON / IN THE DESK</text>
     `);
   },
-
   direction: (label, arrowPath, color) => svgCard('#f8fafc', `
     <rect x="36" y="18" width="248" height="118" rx="14" fill="#fff" stroke="${color}" stroke-width="3.5"/>
     <path d="${arrowPath}" stroke="${color}" stroke-width="11" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
     <text x="160" y="172" text-anchor="middle" fill="${color}" font-weight="900" font-size="22">${label}</text>
   `),
-
-  // Speaking Composite Illustrations
   speakingFloorMap1: () => svgCard('#f8fafc', `
     <rect x="20" y="14" width="280" height="162" rx="10" fill="#fff" stroke="#334155" stroke-width="2.5"/>
     <rect x="20" y="14" width="280" height="52" fill="#fce7f3"/>
@@ -1119,7 +1096,6 @@ const ART = {
 // ============================================================================
 const QUESTIONS = [
   // ===================== A. LISTENING (30 QUESTIONS) =====================
-  // --- TEST 1 LISTENING ---
   {
     id: 1, skill: 'LISTENING', test: 1, part: 'Part 1 • Listen & Tick', type: 'mcq',
     prompt: '1. What nationality is Sam?',
@@ -1230,8 +1206,6 @@ const QUESTIONS = [
     ],
     answer: 0
   },
-
-  // --- TEST 2 LISTENING ---
   {
     id: 11, skill: 'LISTENING', test: 2, part: 'Part 1 • Listen & Tick', type: 'mcq',
     prompt: '11. What nationality is Sam?',
@@ -1342,8 +1316,6 @@ const QUESTIONS = [
     ],
     answer: 1
   },
-
-  // --- TEST 3 LISTENING (QUESTIONS 21 - 30: RECODED WITH HIGH-CLARITY SVG + IMAGE FALLBACK, NO ZOOM BUTTON) ---
   {
     id: 21, skill: 'LISTENING', test: 3, part: 'Part 1 • Listen & Tick', type: 'mcq',
     prompt: '21. What is your address?',
@@ -1456,55 +1428,34 @@ const QUESTIONS = [
   },
 
   // ===================== B. READING (27 QUESTIONS) =====================
-  // --- TEST 1 READING ---
   {
     id: 31, skill: 'READING', test: 1, part: 'Part I • Read & Match', type: 'mcq_text',
     prompt: '31. Match the question: "What do you like doing in your free time?"',
-    options: [
-      'A. She’s Japanese.',
-      'B. I like going for a walk.',
-      'C. Because I want to help people.'
-    ],
+    options: ['A. She’s Japanese.', 'B. I like going for a walk.', 'C. Because I want to help people.'],
     answer: 1
   },
   {
     id: 32, skill: 'READING', test: 1, part: 'Part I • Read & Match', type: 'mcq_text',
     prompt: '32. Match the question: "Why would you like to be a doctor?"',
-    options: [
-      'A. Because I want to help people.',
-      'B. It’s 25 Le Loi Street.',
-      'C. It’s table tennis.'
-    ],
+    options: ['A. Because I want to help people.', 'B. It’s 25 Le Loi Street.', 'C. It’s table tennis.'],
     answer: 0
   },
   {
     id: 33, skill: 'READING', test: 1, part: 'Part I • Read & Match', type: 'mcq_text',
     prompt: '33. Match the question: "What’s your address?"',
-    options: [
-      'A. She likes reading books.',
-      'B. It’s 25 Le Loi Street.',
-      'C. I like going for a walk.'
-    ],
+    options: ['A. She likes reading books.', 'B. It’s 25 Le Loi Street.', 'C. I like going for a walk.'],
     answer: 1
   },
   {
     id: 34, skill: 'READING', test: 1, part: 'Part I • Read & Match', type: 'mcq_text',
     prompt: '34. Match the question: "What’s your favorite sport?"',
-    options: [
-      'A. She’s Japanese.',
-      'B. Because I want to help people.',
-      'C. It’s table tennis.'
-    ],
+    options: ['A. She’s Japanese.', 'B. Because I want to help people.', 'C. It’s table tennis.'],
     answer: 2
   },
   {
     id: 35, skill: 'READING', test: 1, part: 'Part I • Read & Match', type: 'mcq_text',
     prompt: '35. Match the question: "What nationality is she?"',
-    options: [
-      'A. She’s Japanese.',
-      'B. She likes reading books.',
-      'C. It’s 25 Le Loi Street.'
-    ],
+    options: ['A. She’s Japanese.', 'B. She likes reading books.', 'C. It’s 25 Le Loi Street.'],
     answer: 0
   },
   {
@@ -1532,63 +1483,37 @@ const QUESTIONS = [
     id: 39, skill: 'READING', test: 1, part: 'Part III • Read & Complete Text', type: 'mcq_text',
     passage: 'Yesterday was Sunday. Linh and her family (1) ______ at the aquarium. They watched the fish and (2) ______ many photos. Linh’s brother liked the sharks best. In the evening, they went to the theatre and listened to music.',
     prompt: '39. Choose the best words to fill blanks (1) and (2):',
-    options: [
-      'A. (1) were — (2) took',
-      'B. (1) was — (2) take',
-      'C. (1) are — (2) watched'
-    ],
+    options: ['A. (1) were — (2) took', 'B. (1) was — (2) take', 'C. (1) are — (2) watched'],
     answer: 0
   },
-
-  // --- TEST 2 READING ---
   {
     id: 40, skill: 'READING', test: 2, part: 'Part I • Read & Match', type: 'mcq_text',
     prompt: '40. Match the question: "Can you tell me about yourself?"',
-    options: [
-      'A. Yes, I do. I live on the second floor.',
-      'B. Hello, I’m Phong. I’m in Class 5A.',
-      'C. I’d like to be a reporter.'
-    ],
+    options: ['A. Yes, I do. I live on the second floor.', 'B. Hello, I’m Phong. I’m in Class 5A.', 'C. I’d like to be a reporter.'],
     answer: 1
   },
   {
     id: 41, skill: 'READING', test: 2, part: 'Part I • Read & Match', type: 'mcq_text',
     prompt: '41. Match the question: "Do you live in this flat?"',
-    options: [
-      'A. Yes, I do. I live on the second floor.',
-      'B. He’s Australian.',
-      'C. I like playing the violin.'
-    ],
+    options: ['A. Yes, I do. I live on the second floor.', 'B. He’s Australian.', 'C. I like playing the violin.'],
     answer: 0
   },
   {
     id: 42, skill: 'READING', test: 2, part: 'Part I • Read & Match', type: 'mcq_text',
     prompt: '42. Match the question: "What nationality is Tony?"',
-    options: [
-      'A. I’d like to be a reporter.',
-      'B. Hello, I’m Phong. I’m in Class 5A.',
-      'C. He’s Australian.'
-    ],
+    options: ['A. I’d like to be a reporter.', 'B. Hello, I’m Phong. I’m in Class 5A.', 'C. He’s Australian.'],
     answer: 2
   },
   {
     id: 43, skill: 'READING', test: 2, part: 'Part I • Read & Match', type: 'mcq_text',
     prompt: '43. Match the question: "What do you like doing in your free time?"',
-    options: [
-      'A. I like playing the violin.',
-      'B. Yes, I do. I live on the second floor.',
-      'C. He’s Australian.'
-    ],
+    options: ['A. I like playing the violin.', 'B. Yes, I do. I live on the second floor.', 'C. He’s Australian.'],
     answer: 0
   },
   {
     id: 44, skill: 'READING', test: 2, part: 'Part I • Read & Match', type: 'mcq_text',
     prompt: '44. Match the question: "What would you like to be in the future?"',
-    options: [
-      'A. Hello, I’m Phong. I’m in Class 5A.',
-      'B. I’d like to be a reporter.',
-      'C. I like playing the violin.'
-    ],
+    options: ['A. Hello, I’m Phong. I’m in Class 5A.', 'B. I’d like to be a reporter.', 'C. I like playing the violin.'],
     answer: 1
   },
   {
@@ -1616,63 +1541,37 @@ const QUESTIONS = [
     id: 48, skill: 'READING', test: 2, part: 'Part III • Read & Complete Text', type: 'mcq_text',
     passage: 'Yesterday was Sunday. Mai and her friends (1) ______ at the aquarium with their teacher. There were many colourful fish there. They watched the fish and took a lot of photos. In the afternoon, they went to the park. They (2) ______ chess under the trees.',
     prompt: '48. Choose the best words to fill blanks (1) and (2):',
-    options: [
-      'A. (1) were — (2) played',
-      'B. (1) was — (2) play',
-      'C. (1) went — (2) took'
-    ],
+    options: ['A. (1) were — (2) played', 'B. (1) was — (2) play', 'C. (1) went — (2) took'],
     answer: 0
   },
-
-  // --- TEST 3 READING ---
   {
     id: 49, skill: 'READING', test: 3, part: 'Part I • Read & Match', type: 'mcq_text',
     prompt: '49. Match the question: "Can you tell me about yourself?"',
-    options: [
-      'A. Because I’d like to report news.',
-      'B. I’m in Class 5C. I live in a village.',
-      'C. He likes playing chess.'
-    ],
+    options: ['A. Because I’d like to report news.', 'B. I’m in Class 5C. I live in a village.', 'C. He likes playing chess.'],
     answer: 1
   },
   {
     id: 50, skill: 'READING', test: 3, part: 'Part I • Read & Match', type: 'mcq_text',
     prompt: '50. Match the question: "Do you live in Sunset Tower?"',
-    options: [
-      'A. No, I don’t. I live in a house in Hoc Mon.',
-      'B. He is Australian. He comes from Sydney.',
-      'C. I’m in Class 5C. I live in a village.'
-    ],
+    options: ['A. No, I don’t. I live in a house in Hoc Mon.', 'B. He is Australian. He comes from Sydney.', 'C. I’m in Class 5C. I live in a village.'],
     answer: 0
   },
   {
     id: 51, skill: 'READING', test: 3, part: 'Part I • Read & Match', type: 'mcq_text',
     prompt: '51. Match the question: "What nationality is your new friend?"',
-    options: [
-      'A. Because I’d like to report news.',
-      'B. He likes playing chess.',
-      'C. He is Australian. He comes from Sydney.'
-    ],
+    options: ['A. Because I’d like to report news.', 'B. He likes playing chess.', 'C. He is Australian. He comes from Sydney.'],
     answer: 2
   },
   {
     id: 52, skill: 'READING', test: 3, part: 'Part I • Read & Match', type: 'mcq_text',
     prompt: '52. Match the question: "Why would you like to be a reporter?"',
-    options: [
-      'A. Because I’d like to report news.',
-      'B. No, I don’t. I live in a house in Hoc Mon.',
-      'C. He likes playing chess.'
-    ],
+    options: ['A. Because I’d like to report news.', 'B. No, I don’t. I live in a house in Hoc Mon.', 'C. He likes playing chess.'],
     answer: 0
   },
   {
     id: 53, skill: 'READING', test: 3, part: 'Part I • Read & Match', type: 'mcq_text',
     prompt: '53. Match the question: "What does David like doing in his free time?"',
-    options: [
-      'A. He is Australian. He comes from Sydney.',
-      'B. He likes playing chess.',
-      'C. I’m in Class 5C. I live in a village.'
-    ],
+    options: ['A. He is Australian. He comes from Sydney.', 'B. He likes playing chess.', 'C. I’m in Class 5C. I live in a village.'],
     answer: 1
   },
   {
@@ -1700,16 +1599,11 @@ const QUESTIONS = [
     id: 57, skill: 'READING', test: 3, part: 'Part III • Read & Complete Text', type: 'mcq_text',
     passage: 'Yesterday was Sunday, so Nam and his friends didn’t go to school. In the morning, they went to the (1) ______ because they wanted to see a new film. In the afternoon, they went to Nam’s grandma’s house. They had lunch there, then they (2) ______ to music and played games together.',
     prompt: '57. Choose the best words to fill blanks (1) and (2):',
-    options: [
-      'A. (1) cinema / theatre — (2) listened',
-      'B. (1) aquarium — (2) watched',
-      'C. (1) campsite — (2) danced'
-    ],
+    options: ['A. (1) cinema / theatre — (2) listened', 'B. (1) aquarium — (2) watched', 'C. (1) campsite — (2) danced'],
     answer: 0
   },
 
   // ===================== C. WRITING (21 QUESTIONS) =====================
-  // --- TEST 1 WRITING ---
   {
     id: 58, skill: 'WRITING', test: 1, part: 'Part I • Look & Write Words', type: 'write_word',
     prompt: '58. Look at the picture and write the job word (starts with "r..."):',
@@ -1785,8 +1679,6 @@ const QUESTIONS = [
     accepted: ['she likes solving maths problems', 'she likes solving maths problems.', 'she likes solving a math problem', 'she likes solving a math problem.'],
     sample: 'She likes solving maths problems.'
   },
-
-  // --- TEST 2 WRITING ---
   {
     id: 68, skill: 'WRITING', test: 2, part: 'Part I • Look & Write Words', type: 'write_word',
     prompt: '68. Choose and write the correct job words for Pictures 1, 2 & 3:',
@@ -1838,8 +1730,6 @@ const QUESTIONS = [
     accepted: ['i like reading books', 'i like reading books in my free time', 'i like reading'],
     sample: 'I like reading books (in my free time).'
   },
-
-  // --- TEST 3 WRITING ---
   {
     id: 75, skill: 'WRITING', test: 3, part: 'Part I • Look & Write Words', type: 'write_word',
     prompt: '75. Look at the picture and write the free-time activity:',
@@ -1872,7 +1762,6 @@ const QUESTIONS = [
   },
 
   // ===================== D. SPEAKING (15 QUESTIONS) =====================
-  // --- TEST 1 SPEAKING ---
   {
     id: 79, skill: 'SPEAKING', test: 1, part: 'Part 1 • Interview', type: 'speaking',
     prompt: '79. Teacher Interview: "Can you tell me about yourself? What’s your address?"',
@@ -1908,8 +1797,6 @@ const QUESTIONS = [
     svg: ART.playFootball(),
     sample: 'My favorite sport is football. I like reading books and going for a walk in my free time.'
   },
-
-  // --- TEST 2 SPEAKING ---
   {
     id: 84, skill: 'SPEAKING', test: 2, part: 'Part 1 • Interview', type: 'speaking',
     prompt: '84. Teacher Interview: "Where are you from? Do you live in a flat? Do you like pizza?"',
@@ -1945,8 +1832,6 @@ const QUESTIONS = [
     svg: ART.goForWalk(),
     sample: 'Yes, I was. I played badminton and went for a walk with my friends.'
   },
-
-  // --- TEST 3 SPEAKING ---
   {
     id: 89, skill: 'SPEAKING', test: 3, part: 'Part 1 • Interview', type: 'speaking',
     prompt: '89. Teacher Interview: "What class are you in? Where do you live? What nationality are you?"',
@@ -2207,7 +2092,7 @@ function updateScoreHeader() {
 }
 
 // ============================================================================
-// 4. RENDER ENGINE (RECODED MEDIA FROM Q21 ONWARDS, ZERO ZOOM BUTTONS)
+// 4. RENDER ENGINE
 // ============================================================================
 function renderDots() {
   const container = document.getElementById('dotsContainer');
@@ -2234,20 +2119,7 @@ function renderDots() {
   });
 }
 
-function buildOptionMediaHtml(q, opt, idx) {
-  // Questions 21+ use larger media container & clean SVG / auto-fallback image (no zoom button)
-  if (q.id >= 21) {
-    if (opt.img) {
-      return `
-        <img class="opt-img" src="${opt.img}" alt="${opt.label}"
-             onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.style.display='flex';" />
-        <div class="svg-fallback" style="display:none; width:100%; height:100%;">${opt.svg || ''}</div>
-      `;
-    }
-    return opt.svg || '';
-  }
-
-  // Questions 1 - 20
+function buildOptionMediaHtml(q, opt) {
   if (opt.img) {
     return `
       <img class="opt-img" src="${opt.img}" alt="${opt.label}"
@@ -2293,7 +2165,6 @@ function renderStage() {
 
   let bodyHtml = '';
 
-  // TYPE 1: MCQ WITH VISUAL ILLUSTRATIONS (LISTENING 3 OPTIONS)
   if (q.type === 'mcq') {
     const wrapClass = q.id >= 21 ? 'svg-wrap q21-media' : 'svg-wrap';
     bodyHtml = `<div class="options-grid-3">` + q.options.map((opt, idx) => {
@@ -2304,7 +2175,7 @@ function renderStage() {
       } else if (state.showKey && idx === q.answer) {
         cls += ' correct';
       }
-      const mediaHtml = buildOptionMediaHtml(q, opt, idx);
+      const mediaHtml = buildOptionMediaHtml(q, opt);
       return `
         <div class="${cls}" data-opt-idx="${idx}">
           <div class="${wrapClass}">${mediaHtml}</div>
@@ -2315,10 +2186,7 @@ function renderStage() {
         </div>
       `;
     }).join('') + `</div>`;
-  }
-
-  // TYPE 2: MCQ TEXT ONLY (READING MATCH / COMPLETE)
-  else if (q.type === 'mcq_text') {
+  } else if (q.type === 'mcq_text') {
     bodyHtml = `<div class="options-grid-3">` + q.options.map((optText, idx) => {
       let cls = 'opt-card';
       if (saved) {
@@ -2336,10 +2204,7 @@ function renderStage() {
         </div>
       `;
     }).join('') + `</div>`;
-  }
-
-  // TYPE 3: TRUE / FALSE (READING PART II)
-  else if (q.type === 'tf') {
+  } else if (q.type === 'tf') {
     bodyHtml = `<div class="options-grid-2">` + q.options.map((optText, idx) => {
       let cls = 'opt-card';
       if (saved) {
@@ -2357,10 +2222,7 @@ function renderStage() {
         </div>
       `;
     }).join('') + `</div>`;
-  }
-
-  // TYPE 4: WRITING - LOOK & WRITE WORD
-  else if (q.type === 'write_word') {
+  } else if (q.type === 'write_word') {
     const val = saved ? saved.userChoice : '';
     bodyHtml = `
       <div class="speaking-layout">
@@ -2377,10 +2239,7 @@ function renderStage() {
         </div>
       </div>
     `;
-  }
-
-  // TYPE 5: WRITING - REORDER WORDS (TOUCH CHIPS)
-  else if (q.type === 'reorder') {
+  } else if (q.type === 'reorder') {
     if (saved && state.reorderPlaced.length === 0 && saved.placedIndices) {
       state.reorderPlaced = [...saved.placedIndices];
     }
@@ -2405,10 +2264,7 @@ function renderStage() {
         </div>
       </div>
     `;
-  }
-
-  // TYPE 6: WRITING - GUIDED Q&A
-  else if (q.type === 'write_qa') {
+  } else if (q.type === 'write_qa') {
     const val = saved ? saved.userChoice : '';
     bodyHtml = `
       <div class="speaking-layout">
@@ -2422,10 +2278,7 @@ function renderStage() {
         </div>
       </div>
     `;
-  }
-
-  // TYPE 7: SPEAKING
-  else if (q.type === 'speaking') {
+  } else if (q.type === 'speaking') {
     bodyHtml = `
       <div class="speaking-layout">
         <div class="speaking-visual">${q.svg}</div>
@@ -2445,7 +2298,6 @@ function renderStage() {
     `;
   }
 
-  // FEEDBACK & SCRIPT DRAWER
   let fbHtml = '';
   if (saved) {
     const keyText = q.sample || (q.options && q.options[q.answer] ? (q.options[q.answer].label || q.options[q.answer]) : '');
