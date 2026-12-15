@@ -100,7 +100,24 @@
     padding: 2px 12px; border-radius: 8px; min-width: 34px; text-align: center;
   }
 
-  /* COLLAPSIBLE MENU */
+  .fs-quick-btn {
+    background: rgba(255,255,255,0.18);
+    color: #fff;
+    border: 2px solid rgba(255,255,255,0.45);
+    border-radius: 12px;
+    padding: 7px 14px;
+    font-size: 18px;
+    font-weight: 800;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: 0.15s;
+  }
+  .fs-quick-btn:hover { background: rgba(255,255,255,0.3); transform: translateY(-1px); }
+  .fs-quick-btn.active { background: #10b981; border-color: #fef08a; color: #fff; }
+
+  /* COLLAPSIBLE MENU (PARENT HEADINGS ONLY, SUB-ITEMS COLLAPSED INSIDE) */
   .menu-wrapper { position: relative; display: inline-block; }
   .menu-toggle-btn {
     background: #f59e0b;
@@ -122,7 +139,7 @@
     position: fixed;
     right: 16px;
     top: 72px;
-    width: 820px;
+    width: 440px;
     max-width: calc(100vw - 32px);
     max-height: calc(100vh - 88px);
     overflow-y: auto;
@@ -130,31 +147,52 @@
     color: #0f172a;
     border: 3px solid #1e3a8a;
     border-radius: 18px;
-    padding: 16px 18px;
+    padding: 14px;
     box-shadow: 0 24px 60px rgba(15, 23, 42, 0.42);
     z-index: 9999;
-    grid-template-columns: 1fr 1fr;
-    gap: 16px;
-    align-items: start;
+    flex-direction: column;
+    gap: 10px;
   }
-  .dropdown-panel.open { display: grid; }
-  .dropdown-panel .menu-col { display: flex; flex-direction: column; gap: 12px; }
-  @media (max-width: 860px) {
-    .dropdown-panel { grid-template-columns: 1fr; width: 440px; }
+  .dropdown-panel.open { display: flex; }
+
+  .menu-group {
+    border: 2px solid #e2e8f0;
+    border-radius: 14px;
+    background: #f8fafc;
+    overflow: hidden;
   }
-  .menu-section {
-    display: flex; flex-direction: column; gap: 6px;
-    border-bottom: 2px solid #e2e8f0; padding-bottom: 10px;
+  .menu-group-header {
+    width: 100%;
+    padding: 12px 16px;
+    background: #eff6ff;
+    color: #1e3a8a;
+    border: none;
+    font-size: 18px;
+    font-weight: 900;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: 0.15s;
   }
-  .menu-section:last-child { border-bottom: none; padding-bottom: 0; }
-  .menu-section-title {
-    font-size: 15px; font-weight: 900; text-transform: uppercase;
-    color: #1e3a8a; letter-spacing: 0.5px;
+  .menu-group-header:hover { background: #dbeafe; }
+  .menu-group-header .chev { transition: transform 0.2s ease; font-size: 16px; }
+  .menu-group.open .menu-group-header .chev { transform: rotate(180deg); }
+
+  .menu-group-body {
+    display: none;
+    padding: 10px 12px 12px;
+    background: #ffffff;
+    border-top: 2px solid #e2e8f0;
+    flex-direction: column;
+    gap: 7px;
   }
+  .menu-group.open .menu-group-body { display: flex; }
+
   .menu-list { display: flex; flex-direction: column; gap: 6px; }
   .menu-list-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
   .menu-item-btn {
-    width: 100%; text-align: left; padding: 8px 12px;
+    width: 100%; text-align: left; padding: 9px 12px;
     border-radius: 10px; border: 2px solid #cbd5e1;
     background: #f8fafc; color: #0f172a;
     font-size: 16.5px; font-weight: 800; cursor: pointer;
@@ -435,6 +473,7 @@
     .status-pill-mini { font-size: 15px; padding: 4px 10px; }
     .team-box span.lbl { font-size: 17px; }
     .team-box span.pts { font-size: 20px; }
+    .fs-quick-btn { font-size: 15px; padding: 5px 11px; }
     .menu-toggle-btn { font-size: 18px; padding: 6px 14px; }
     .dropdown-panel { top: 60px; max-height: calc(100vh - 72px); padding: 12px 14px; }
     .stage { padding: 10px 18px; gap: 10px; }
@@ -548,12 +587,11 @@
     0% { opacity: 1; transform: translate(0, 0) rotate(0deg) scale(1); }
     100% { opacity: 0; transform: translate(var(--dx), var(--dy)) rotate(720deg) scale(0.6); }
   }
-
 </style>
 </head>
 <body>
 <div class="app-shell">
-  <!-- MINIMALIST TOP HEADER WITH COLLAPSIBLE MENU LIST -->
+  <!-- MINIMALIST TOP HEADER WITH FULL SCREEN & COLLAPSIBLE MENU LIST -->
   <div class="top-bar">
     <div class="brand-area">
       <div class="badge-5">5</div>
@@ -580,13 +618,20 @@
         <span class="pts" id="studentScore" style="color:#065f46;">0/93</span>
       </div>
 
-      <!-- COLLAPSIBLE MENU DROPDOWN -->
+      <!-- DIRECT FULL SCREEN BUTTON -->
+      <button class="fs-quick-btn" id="btnFullScreenTop" title="Bật/Tắt chế độ Full Screen">🖥️ Full Screen</button>
+
+      <!-- COLLAPSIBLE MENU DROPDOWN (PARENT SECTIONS ONLY, SUB-ITEMS HIDDEN INSIDE) -->
       <div class="menu-wrapper" id="menuWrapper">
         <button class="menu-toggle-btn" id="btnMenuToggle">☰ Menu ▾</button>
         <div class="dropdown-panel" id="dropdownPanel">
-          <div class="menu-col">
-            <div class="menu-section">
-              <div class="menu-section-title">1. Chọn Kỹ Năng (Skills)</div>
+          <!-- ĐỀ MỤC LỚN 1 -->
+          <div class="menu-group" id="groupSkills">
+            <button class="menu-group-header" type="button" data-group-toggle="groupSkills">
+              <span>1. Chọn Kỹ Năng (Skills)</span>
+              <span class="chev">▾</span>
+            </button>
+            <div class="menu-group-body">
               <div class="menu-list" id="skillTabs">
                 <button class="menu-item-btn skill-tab active" data-skill="ALL"><span>🏆 All Skills Marathon</span><span>93</span></button>
                 <button class="menu-item-btn skill-tab" data-skill="LISTENING"><span>🎧 A. Listening</span><span>30</span></button>
@@ -597,9 +642,13 @@
             </div>
           </div>
 
-          <div class="menu-col">
-            <div class="menu-section">
-              <div class="menu-section-title">2. Chọn Đề (Tests)</div>
+          <!-- ĐỀ MỤC LỚN 2 -->
+          <div class="menu-group" id="groupTests">
+            <button class="menu-group-header" type="button" data-group-toggle="groupTests">
+              <span>2. Chọn Đề (Tests)</span>
+              <span class="chev">▾</span>
+            </button>
+            <div class="menu-group-body">
               <div class="menu-list" style="margin-bottom:4px;">
                 <button class="menu-item-btn" id="btnRandomTest" style="background:#fef3c7; border-color:#f59e0b; color:#92400e;">
                   <span>🎲 Random Test (30 Qs)</span>
@@ -613,9 +662,15 @@
                 <button class="menu-item-btn test-pill" data-test="3">Test 3</button>
               </div>
             </div>
+          </div>
 
-            <div class="menu-section">
-              <div class="menu-section-title">3. Chức Năng Lớp Học (Tools)</div>
+          <!-- ĐỀ MỤC LỚN 3 -->
+          <div class="menu-group" id="groupTools">
+            <button class="menu-group-header" type="button" data-group-toggle="groupTools">
+              <span>3. Chức Năng Lớp Học (Tools)</span>
+              <span class="chev">▾</span>
+            </button>
+            <div class="menu-group-body">
               <div class="menu-list">
                 <button class="menu-item-btn" id="btnBattleMode">⚔️ Đấu đôi 2 Đội: OFF</button>
                 <button class="menu-item-btn active-toggle" id="btnAutoScore" style="display:none;">⚡ Tự cộng điểm (+10): ON</button>
@@ -2493,8 +2548,18 @@ function renderAll() {
 }
 
 // ============================================================================
-// 5. GLOBAL CONTROLS & KEYBOARD SHORTCUTS
+// 5. GLOBAL CONTROLS, ACCORDION MENU, FULL SCREEN & KEYBOARD SHORTCUTS
 // ============================================================================
+document.querySelectorAll('[data-group-toggle]').forEach(hdr => {
+  hdr.addEventListener('click', (e) => {
+    e.stopPropagation();
+    playClickTone();
+    const targetId = hdr.getAttribute('data-group-toggle');
+    const grp = document.getElementById(targetId);
+    if (grp) grp.classList.toggle('open');
+  });
+});
+
 document.getElementById('btnRandomTest').addEventListener('click', () => {
   startRandomTest30();
 });
@@ -2875,21 +2940,32 @@ if (btnSwitchTurn) btnSwitchTurn.addEventListener('click', toggleTeamTurn);
 if (turnBadgeStrip) turnBadgeStrip.addEventListener('click', toggleTeamTurn);
 
 const btnFullScreen = document.getElementById('btnFullScreen');
-if (btnFullScreen) {
-  btnFullScreen.addEventListener('click', () => {
-    if (!document.fullscreenElement) {
-      document.documentElement.requestFullscreen().catch(() => {});
-    } else {
-      document.exitFullscreen().catch(() => {});
-    }
-    dropdownPanel.classList.remove('open');
-  });
-  document.addEventListener('fullscreenchange', () => {
-    const isFs = !!document.fullscreenElement;
+const btnFullScreenTop = document.getElementById('btnFullScreenTop');
+
+function toggleFullScreenMode() {
+  playClickTone();
+  if (!document.fullscreenElement) {
+    document.documentElement.requestFullscreen().catch(() => {});
+  } else {
+    document.exitFullscreen().catch(() => {});
+  }
+  dropdownPanel.classList.remove('open');
+}
+
+if (btnFullScreen) btnFullScreen.addEventListener('click', toggleFullScreenMode);
+if (btnFullScreenTop) btnFullScreenTop.addEventListener('click', toggleFullScreenMode);
+
+document.addEventListener('fullscreenchange', () => {
+  const isFs = !!document.fullscreenElement;
+  if (btnFullScreen) {
     btnFullScreen.classList.toggle('active-toggle', isFs);
     btnFullScreen.textContent = isFs ? '🖥️ Exit Full Screen: ON' : '🖥️ Full Screen: OFF';
-  });
-}
+  }
+  if (btnFullScreenTop) {
+    btnFullScreenTop.classList.toggle('active', isFs);
+    btnFullScreenTop.textContent = isFs ? '🗗 Thoát Full Screen' : '🖥️ Full Screen';
+  }
+});
 
 // Initial render
 updateTurnUI();
