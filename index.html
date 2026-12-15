@@ -963,12 +963,13 @@
     <script>
         let isVipAuthenticated = false;
         let currentGrade = 5;
+        const REVIEW_GAME_FILE = "First_Semester_Global_Success_5_First_Semester_Review.html";
 
         const GRADE_5_MARATHON_VERSIONS = [
             {
                 title: "🎮 Global Success 5 - First Semester Review (Interactive Game)",
                 desc: "Game tương tác theo đề cương HK1 (Units 1–10): Trắc nghiệm, Kéo-thả & Ghép từ, Đúng/Sai, Điền từ & Speaking.",
-                url: "First_Semester_Global_Success_5_First_Semester_Review.html",
+                url: `${REVIEW_GAME_FILE}?mode=challenge`,
                 allowedForGuest: true,
                 isV3: true
             },
@@ -1132,8 +1133,8 @@
             if (!isVipAuthenticated) {
                 html += `
                     <div class="guest-notice-banner">
-                        <p><span class="free-pill">MIỄN PHÍ TRẢI NGHIỆM</span> Tài khoản Khách hiện được mở khóa mục <strong>First Semester Review (Game &amp; V2/V3)</strong> ở cuối trang. Các mục khác yêu cầu đăng nhập và mua tài khoản.</p>
-                        <button class="login-prompt-btn" style="background:#f59e0b; color:#0f172a; border:none; padding:10px 18px; border-radius:12px; font-weight:700; cursor:pointer;" onclick="openMarathonSelector()">▶ Vào ôn tập ngay</button>
+                        <p><span class="free-pill">MIỄN PHÍ TRẢI NGHIỆM</span> Tài khoản Khách hiện được mở khóa mục <strong>First Semester Review</strong> ở cuối trang. Các Unit khác yêu cầu đăng nhập và mua tài khoản.</p>
+                        <button class="login-prompt-btn" style="background:#f59e0b; color:#0f172a; border:none; padding:10px 18px; border-radius:12px; font-weight:700; cursor:pointer;" onclick="openExercise('${REVIEW_GAME_FILE}?mode=challenge')">▶ Vào ôn tập ngay</button>
                     </div>
                 `;
             } else {
@@ -1176,32 +1177,29 @@
                     </div>`;
             }
 
-            const semPath = `exercises/lop${grade}/first-semester`;
-            const subLocked = !isVipAuthenticated;
-            const semVocabClick = subLocked ? `showPaywall('First Semester - Từ vựng Học kỳ 1')` : `openExercise('${semPath}-vocab.html')`;
-            const semGrammarClick = subLocked ? `showPaywall('First Semester - Ngữ pháp Học kỳ 1')` : `openExercise('${semPath}-grammar.html')`;
-            const semLessonClick = subLocked ? `showPaywall('First Semester - Tổng hợp kiến thức')` : `openExercise('${semPath}-lesson.html')`;
-            const semHardClick = subLocked ? `showPaywall('First Semester - Thử thách')` : `openExercise('${semPath}-hard.html')`;
-            const semReviewClick = (grade === 5 || isVipAuthenticated)
-                ? `openMarathonSelector()`
-                : `showPaywall('First Semester - Ôn tập')`;
+            const canUseReview = (grade === 5 || isVipAuthenticated);
+            const semVocabClick = canUseReview ? `openExercise('${REVIEW_GAME_FILE}?mode=vocab')` : `showPaywall('First Semester - Từ vựng Học kỳ 1')`;
+            const semGrammarClick = canUseReview ? `openExercise('${REVIEW_GAME_FILE}?mode=grammar')` : `showPaywall('First Semester - Ngữ pháp Học kỳ 1')`;
+            const semLessonClick = canUseReview ? `openExercise('${REVIEW_GAME_FILE}?mode=lesson')` : `showPaywall('First Semester - Tổng hợp kiến thức')`;
+            const semHardClick = canUseReview ? `openExercise('${REVIEW_GAME_FILE}?mode=challenge')` : `showPaywall('First Semester - Thử thách')`;
+            const semReviewClick = canUseReview ? `openMarathonSelector()` : `showPaywall('First Semester - Ôn tập')`;
 
             html += `
                 <div class="unit-card semester-card" id="first-semester-card">
                     <div>
                         <h3>
                             <span>🏆 First Semester Review</span>
-                            <span class="free-tag">${isVipAuthenticated ? '✅ Đầy đủ VIP' : '✅ Mở khóa Game &amp; V2/V3'}</span>
+                            <span class="free-tag">${canUseReview ? '✅ Đã tích hợp Game' : '🔒 Tài khoản VIP'}</span>
                         </h3>
                         <div class="topic-list">
-                            <div class="topic-btn" onclick="${semVocabClick}"><span>📖 Từ vựng Học kỳ 1</span><span>${subLocked ? '🔒' : '▶'}</span></div>
-                            <div class="topic-btn" onclick="${semGrammarClick}"><span>💡 Ngữ pháp Học kỳ 1</span><span>${subLocked ? '🔒' : '▶'}</span></div>
-                            <div class="topic-btn" onclick="${semLessonClick}"><span>📝 Tổng hợp kiến thức</span><span>${subLocked ? '🔒' : '▶'}</span></div>
+                            <div class="topic-btn" onclick="${semVocabClick}"><span>📖 Từ vựng Học kỳ 1</span><span>${canUseReview ? '▶' : '🔒'}</span></div>
+                            <div class="topic-btn" onclick="${semGrammarClick}"><span>💡 Ngữ pháp Học kỳ 1</span><span>${canUseReview ? '▶' : '🔒'}</span></div>
+                            <div class="topic-btn" onclick="${semLessonClick}"><span>📝 Tổng hợp kiến thức</span><span>${canUseReview ? '▶' : '🔒'}</span></div>
                         </div>
                     </div>
                     <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:15px;">
-                        <button class="card-btn" onclick="${semReviewClick}" style="background:#f59e0b; color:#0f172a;">▶ Ôn tập ${isVipAuthenticated ? '(Game &amp; V1–V3)' : '(Game &amp; V2–V3)'}</button>
-                        <button class="card-btn" onclick="${semHardClick}" style="background:${subLocked ? '#2f3640' : '#1e293b'};">${subLocked ? '🔒 ' : ''}Thử thách</button>
+                        <button class="card-btn" onclick="${semReviewClick}" style="background:#f59e0b; color:#0f172a;">▶ Ôn tập ${isVipAuthenticated ? '(V1–V3)' : '(V2 &amp; V3)'}</button>
+                        <button class="card-btn" onclick="${semHardClick}" style="background:${canUseReview ? '#1e293b' : '#475569'};">${canUseReview ? '▶ ' : '🔒 '}Thử thách</button>
                     </div>
                 </div>
             `;
@@ -1225,7 +1223,7 @@
 
         function goToFreeMarathon() {
             closePaywall();
-            openMarathonSelector();
+            openExercise(`${REVIEW_GAME_FILE}?mode=challenge`);
         }
 
         function openMarathonSelector() {

@@ -7,488 +7,154 @@
   <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #eef5ff;
-      --surface: #ffffff;
-      --surface-soft: #f8fafc;
-      --primary: #1d4ed8;
-      --primary-dark: #1e3a8a;
-      --teal: #0f766e;
-      --amber: #d97706;
-      --ok-bg: #dcfce7;
-      --ok-border: #16a34a;
-      --ok-text: #14532d;
-      --err-bg: #fee2e2;
-      --err-border: #dc2626;
-      --err-text: #7f1d1d;
-      --text: #0f172a;
-      --muted: #334155;
-      --border: #94a3b8;
-      --radius: 20px;
+      --bg: #eef5ff; --surface: #ffffff; --surface-soft: #f8fafc;
+      --primary: #1d4ed8; --primary-dark: #1e3a8a; --teal: #0f766e;
+      --ok-bg: #dcfce7; --ok-border: #16a34a; --ok-text: #14532d;
+      --err-bg: #fee2e2; --err-border: #dc2626; --err-text: #7f1d1d;
+      --text: #0f172a; --muted: #334155; --border: #94a3b8; --radius: 20px;
     }
-
     * { box-sizing: border-box; margin: 0; padding: 0; }
-
     html, body {
-      width: 100%;
-      height: 100%;
-      overflow-x: hidden;
+      width: 100%; height: 100%; overflow-x: hidden;
       font-family: "Quicksand", system-ui, -apple-system, sans-serif;
       background: linear-gradient(135deg, #dbeafe, var(--bg) 55%, #ccfbf1);
-      color: var(--text);
-      font-size: 20px;
+      color: var(--text); font-size: 20px;
     }
-
-    .app-shell {
-      width: 100vw;
-      min-height: 100vh;
-      padding: 18px 26px 28px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
+    .app-shell { width: 100vw; min-height: 100vh; padding: 18px 26px 28px; display: flex; flex-direction: column; gap: 14px; }
     .topbar {
-      width: 100%;
-      background: var(--surface);
-      border: 2px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px 24px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
+      width: 100%; background: var(--surface); border: 2px solid var(--border); border-radius: var(--radius);
+      padding: 16px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
       box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
     }
-
-    .topbar h1 {
-      font-size: clamp(1.65rem, 2.8vw, 2.4rem);
-      font-weight: 700;
-      color: var(--primary-dark);
-      line-height: 1.2;
-    }
-
-    .topbar p {
-      font-size: clamp(1.05rem, 1.5vw, 1.35rem);
-      color: var(--muted);
-      font-weight: 600;
-      margin-top: 4px;
-    }
-
-    .hud {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 10px;
-    }
-
+    .topbar h1 { font-size: clamp(1.65rem, 2.8vw, 2.4rem); font-weight: 700; color: var(--primary-dark); line-height: 1.2; }
+    .topbar p { font-size: clamp(1.05rem, 1.5vw, 1.35rem); color: var(--muted); font-weight: 600; margin-top: 4px; }
+    .hud { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
     .pill {
-      background: var(--surface-soft);
-      border: 2px solid var(--border);
-      border-radius: 999px;
-      padding: 10px 18px;
-      font-size: clamp(1.05rem, 1.5vw, 1.35rem);
-      font-weight: 700;
-      color: var(--text);
+      background: var(--surface-soft); border: 2px solid var(--border); border-radius: 999px;
+      padding: 10px 18px; font-size: clamp(1.05rem, 1.5vw, 1.35rem); font-weight: 700; color: var(--text);
     }
-
-    .progress-track {
-      width: 100%;
-      height: 16px;
-      background: rgba(255, 255, 255, 0.85);
-      border: 2px solid var(--border);
-      border-radius: 999px;
-      overflow: hidden;
-    }
-
-    .progress-fill {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, var(--primary), var(--teal));
-      transition: width 0.3s ease;
-    }
-
+    .progress-track { width: 100%; height: 16px; background: rgba(255, 255, 255, 0.85); border: 2px solid var(--border); border-radius: 999px; overflow: hidden; }
+    .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--primary), var(--teal)); transition: width 0.3s ease; }
     .stage {
-      width: 100%;
-      flex: 1;
-      background: var(--surface);
-      border: 2px solid var(--border);
-      border-radius: var(--radius);
-      padding: 24px 28px;
-      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 18px;
+      width: 100%; flex: 1; background: var(--surface); border: 2px solid var(--border); border-radius: var(--radius);
+      padding: 24px 28px; box-shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
+      display: flex; flex-direction: column; justify-content: space-between; gap: 18px;
     }
-
-    .controls-bar {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 14px;
-      padding-bottom: 16px;
-      border-bottom: 2px solid #e2e8f0;
-    }
-
-    .controls-bar label {
-      display: block;
-      font-size: clamp(1rem, 1.35vw, 1.2rem);
-      font-weight: 700;
-      color: var(--muted);
-      margin-bottom: 6px;
-    }
-
+    .controls-bar { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; padding-bottom: 16px; border-bottom: 2px solid #e2e8f0; }
+    .controls-bar label { display: block; font-size: clamp(1rem, 1.35vw, 1.2rem); font-weight: 700; color: var(--muted); margin-bottom: 6px; }
     select, input[type="text"] {
-      width: 100%;
-      padding: 14px 16px;
-      border-radius: 14px;
-      border: 2px solid var(--border);
-      font-family: inherit;
-      font-size: clamp(1.15rem, 1.6vw, 1.45rem);
-      font-weight: 600;
-      color: var(--text);
-      background: #fff;
+      width: 100%; padding: 14px 16px; border-radius: 14px; border: 2px solid var(--border);
+      font-family: inherit; font-size: clamp(1.15rem, 1.6vw, 1.45rem); font-weight: 600; color: var(--text); background: #fff;
     }
-
-    select:focus, input[type="text"]:focus {
-      outline: none;
-      border-color: var(--primary);
-      box-shadow: 0 0 0 4px rgba(29, 78, 216, 0.16);
-    }
-
-    .q-header {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      font-size: clamp(1.1rem, 1.5vw, 1.35rem);
-      font-weight: 700;
-      color: var(--teal);
-      margin-bottom: 8px;
-    }
-
-    .q-prompt {
-      font-size: clamp(1.55rem, 2.5vw, 2.25rem);
-      font-weight: 700;
-      line-height: 1.4;
-      color: var(--text);
-      margin-bottom: 18px;
-    }
-
+    select:focus, input[type="text"]:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 4px rgba(29, 78, 216, 0.16); }
+    .q-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; font-size: clamp(1.1rem, 1.5vw, 1.35rem); font-weight: 700; color: var(--teal); margin-bottom: 8px; }
+    .q-prompt { font-size: clamp(1.55rem, 2.5vw, 2.25rem); font-weight: 700; line-height: 1.4; color: var(--text); margin-bottom: 18px; }
     .btn {
-      border: 2px solid var(--border);
-      background: var(--surface-soft);
-      color: var(--text);
-      border-radius: 16px;
-      padding: 16px 22px;
-      font-family: inherit;
-      font-size: clamp(1.25rem, 1.9vw, 1.7rem);
-      font-weight: 700;
-      cursor: pointer;
-      transition: transform 0.12s ease, box-shadow 0.15s ease, background 0.15s ease, border-color 0.15s ease;
-      user-select: none;
+      border: 2px solid var(--border); background: var(--surface-soft); color: var(--text); border-radius: 16px;
+      padding: 16px 22px; font-family: inherit; font-size: clamp(1.25rem, 1.9vw, 1.7rem); font-weight: 700; cursor: pointer;
+      transition: transform 0.12s ease, box-shadow 0.15s ease, background 0.15s ease, border-color 0.15s ease; user-select: none;
     }
-
-    .btn:hover:not(:disabled) {
-      border-color: var(--primary);
-      background: #eff6ff;
-      transform: translateY(-2px);
-      box-shadow: 0 6px 16px rgba(29, 78, 216, 0.14);
-    }
-
-    .btn:active:not(:disabled),
-    .btn.pressed {
-      transform: scale(0.95);
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.18);
-    }
-
-    .btn.primary {
-      background: var(--primary);
-      border-color: var(--primary);
-      color: #ffffff;
-    }
-
-    .btn.primary:hover:not(:disabled) {
-      background: var(--primary-dark);
-      border-color: var(--primary-dark);
-    }
-
-    .btn.ok {
-      background: var(--ok-bg);
-      border-color: var(--ok-border);
-      color: var(--ok-text);
-    }
-
-    .btn.err {
-      background: var(--err-bg);
-      border-color: var(--err-border);
-      color: var(--err-text);
-    }
-
-    .btn:disabled {
-      opacity: 0.55;
-      cursor: not-allowed;
-    }
-
-    .choices-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 16px;
-    }
-
-    .choice-btn {
-      text-align: left;
-      padding: 20px 24px;
-      font-size: clamp(1.35rem, 2.1vw, 1.85rem);
-      line-height: 1.35;
-    }
-
-    .dd-zone-label {
-      font-size: clamp(1.1rem, 1.5vw, 1.35rem);
-      font-weight: 700;
-      color: var(--muted);
-      margin-bottom: 8px;
-    }
-
-    .drop-tray, .drag-bank {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      min-height: 84px;
-      padding: 16px;
-      border-radius: 18px;
-      margin-bottom: 16px;
-      transition: background 0.15s ease, border-color 0.15s ease;
-    }
-
-    .drop-tray {
-      background: #eff6ff;
-      border: 3px solid #3b82f6;
-    }
-
-    .drop-tray.drag-over {
-      background: #dbeafe;
-      border-color: var(--primary-dark);
-      box-shadow: inset 0 0 0 3px rgba(29, 78, 216, 0.25);
-    }
-
-    .drag-bank {
-      background: var(--surface-soft);
-      border: 3px dashed var(--border);
-    }
-
-    .drag-bank.drag-over {
-      background: #f1f5f9;
-      border-color: var(--teal);
-    }
-
-    .token-chip {
-      padding: 14px 20px;
-      font-size: clamp(1.3rem, 2vw, 1.75rem);
-      border: 2.5px solid var(--primary);
-      background: #ffffff;
-      color: var(--primary-dark);
-      border-radius: 14px;
-      font-weight: 700;
-      cursor: grab;
-    }
-
-    .token-chip:active {
-      cursor: grabbing;
-    }
-
-    .input-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
-      align-items: center;
-    }
-
-    .input-row input {
-      flex: 1;
-      min-width: 280px;
-      padding: 18px 20px;
-      font-size: clamp(1.4rem, 2.1vw, 1.85rem);
-    }
-
-    .feedback {
-      margin-top: 16px;
-      padding: 18px 22px;
-      border-radius: 16px;
-      font-size: clamp(1.25rem, 1.85vw, 1.65rem);
-      font-weight: 600;
-      line-height: 1.45;
-      animation: popFeedback 0.2s ease;
-    }
-
-    .feedback.ok {
-      background: var(--ok-bg);
-      border: 2.5px solid var(--ok-border);
-      color: var(--ok-text);
-    }
-
-    .feedback.err {
-      background: var(--err-bg);
-      border: 2.5px solid var(--err-border);
-      color: var(--err-text);
-    }
-
-    @keyframes popFeedback {
-      from { transform: scale(0.98); opacity: 0.6; }
-      to { transform: scale(1); opacity: 1; }
-    }
-
-    .bottom-actions {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 14px;
-      padding-top: 10px;
-      border-top: 2px solid #e2e8f0;
-    }
-
-    .speaking-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
-      gap: 18px;
-    }
-
-    .speak-card {
-      background: var(--surface-soft);
-      border: 2px solid var(--border);
-      border-radius: 18px;
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .speak-unit {
-      font-size: 1.25rem;
-      font-weight: 700;
-      color: var(--primary-dark);
-    }
-
-    .speak-q {
-      font-size: clamp(1.3rem, 1.9vw, 1.7rem);
-      font-weight: 700;
-      line-height: 1.35;
-    }
-
-    .speak-a {
-      font-size: clamp(1.2rem, 1.75vw, 1.55rem);
-      font-weight: 600;
-      color: var(--teal);
-      line-height: 1.4;
-    }
-
-    .summary-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 16px;
-      margin: 18px 0;
-    }
-
-    .stat-box {
-      background: var(--surface-soft);
-      border: 2px solid var(--border);
-      border-radius: 18px;
-      padding: 20px;
-      text-align: center;
-    }
-
-    .stat-box strong {
-      display: block;
-      font-size: clamp(1.8rem, 3vw, 2.5rem);
-      color: var(--primary-dark);
-    }
-
-    .stat-box span {
-      font-size: clamp(1.1rem, 1.5vw, 1.35rem);
-      font-weight: 600;
-      color: var(--muted);
-    }
+    .btn:hover:not(:disabled) { border-color: var(--primary); background: #eff6ff; transform: translateY(-2px); box-shadow: 0 6px 16px rgba(29, 78, 216, 0.14); }
+    .btn:active:not(:disabled), .btn.pressed { transform: scale(0.95); box-shadow: 0 2px 6px rgba(15, 23, 42, 0.18); }
+    .btn.primary { background: var(--primary); border-color: var(--primary); color: #ffffff; }
+    .btn.primary:hover:not(:disabled) { background: var(--primary-dark); border-color: var(--primary-dark); }
+    .btn.ok { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok-text); }
+    .btn.err { background: var(--err-bg); border-color: var(--err-border); color: var(--err-text); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .choices-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+    .choice-btn { text-align: left; padding: 20px 24px; font-size: clamp(1.35rem, 2.1vw, 1.85rem); line-height: 1.35; }
+    .dd-zone-label { font-size: clamp(1.1rem, 1.5vw, 1.35rem); font-weight: 700; color: var(--muted); margin-bottom: 8px; }
+    .drop-tray, .drag-bank { display: flex; flex-wrap: wrap; gap: 12px; min-height: 84px; padding: 16px; border-radius: 18px; margin-bottom: 16px; transition: background 0.15s ease, border-color 0.15s ease; }
+    .drop-tray { background: #eff6ff; border: 3px solid #3b82f6; }
+    .drop-tray.drag-over { background: #dbeafe; border-color: var(--primary-dark); box-shadow: inset 0 0 0 3px rgba(29, 78, 216, 0.25); }
+    .drag-bank { background: var(--surface-soft); border: 3px dashed var(--border); }
+    .drag-bank.drag-over { background: #f1f5f9; border-color: var(--teal); }
+    .token-chip { padding: 14px 20px; font-size: clamp(1.3rem, 2vw, 1.75rem); border: 2.5px solid var(--primary); background: #ffffff; color: var(--primary-dark); border-radius: 14px; font-weight: 700; cursor: grab; }
+    .token-chip:active { cursor: grabbing; }
+    .input-row { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+    .input-row input { flex: 1; min-width: 280px; padding: 18px 20px; font-size: clamp(1.4rem, 2.1vw, 1.85rem); }
+    .feedback { margin-top: 16px; padding: 18px 22px; border-radius: 16px; font-size: clamp(1.25rem, 1.85vw, 1.65rem); font-weight: 600; line-height: 1.45; animation: popFeedback 0.2s ease; }
+    .feedback.ok { background: var(--ok-bg); border: 2.5px solid var(--ok-border); color: var(--ok-text); }
+    .feedback.err { background: var(--err-bg); border: 2.5px solid var(--err-border); color: var(--err-text); }
+    @keyframes popFeedback { from { transform: scale(0.98); opacity: 0.6; } to { transform: scale(1); opacity: 1; } }
+    .bottom-actions { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; padding-top: 10px; border-top: 2px solid #e2e8f0; }
+    .speaking-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 18px; }
+    .speak-card { background: var(--surface-soft); border: 2px solid var(--border); border-radius: 18px; padding: 20px; display: flex; flex-direction: column; gap: 10px; }
+    .speak-unit { font-size: 1.25rem; font-weight: 700; color: var(--primary-dark); }
+    .speak-q { font-size: clamp(1.3rem, 1.9vw, 1.7rem); font-weight: 700; line-height: 1.35; }
+    .speak-a { font-size: clamp(1.2rem, 1.75vw, 1.55rem); font-weight: 600; color: var(--teal); line-height: 1.4; }
+    .summary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin: 18px 0; }
+    .stat-box { background: var(--surface-soft); border: 2px solid var(--border); border-radius: 18px; padding: 20px; text-align: center; }
+    .stat-box strong { display: block; font-size: clamp(1.8rem, 3vw, 2.5rem); color: var(--primary-dark); }
+    .stat-box span { font-size: clamp(1.1rem, 1.5vw, 1.35rem); font-weight: 600; color: var(--muted); }
   </style>
 </head>
 <body>
   <div class="app-shell">
     <header class="topbar">
       <div>
-        <h1>Global Success 5 – First Semester Review</h1>
-        <p>Ôn tập cuối Học kỳ 1 (Units 1–10) • Trắc nghiệm, Kéo-thả &amp; Ghép từ, Đúng/Sai, Điền từ &amp; Speaking</p>
+        <h1 id="pageTitle">Global Success 5 – First Semester Review</h1>
+        <p id="pageSub">Ôn tập cuối Học kỳ 1 (Units 1–10)</p>
       </div>
       <div class="hud">
         <div id="hudStats" style="display:flex; flex-wrap:wrap; gap:10px;"></div>
         <button type="button" class="btn" id="soundBtn" style="padding:10px 18px; font-size:1.15rem;">🔊 Âm thanh: Bật</button>
       </div>
     </header>
-
-    <div class="progress-track">
-      <div class="progress-fill" id="progressFill"></div>
-    </div>
-
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
     <main class="stage" id="stage"></main>
   </div>
 
   <script>
     (function () {
       const QUESTIONS = [
-        { id: "ex3-1", unit: "Units 1–10", section: "Odd One Out", type: "mc", prompt: "Chọn từ khác loại (Odd one out):", options: ["swimming", "map", "table tennis", "baseball"], answer: 1, explain: "'map' là đồ vật; 'swimming', 'table tennis', 'baseball' là môn thể thao." },
-        { id: "ex3-2", unit: "Unit 3", section: "Odd One Out", type: "mc", prompt: "Chọn từ khác loại (Odd one out):", options: ["Vietnamese", "Japanese", "dolphin", "American"], answer: 2, explain: "'dolphin' là con vật; các từ còn lại là quốc tịch." },
-        { id: "ex3-3", unit: "Unit 8", section: "Odd One Out", type: "mc", prompt: "Chọn từ khác loại (Odd one out):", options: ["above", "under", "friendly", "beside"], answer: 2, explain: "'friendly' là tính từ tính cách; 'above', 'under', 'beside' là giới từ vị trí." },
-        { id: "ex3-4", unit: "Unit 1 & 9", section: "Odd One Out", type: "mc", prompt: "Chọn từ khác loại (Odd one out):", options: ["aquarium", "campsite", "sandwich", "theatre"], answer: 2, explain: "'sandwich' là đồ ăn; các từ còn lại là địa điểm." },
-        { id: "ex3-5", unit: "Unit 4 & 9", section: "Odd One Out", type: "mc", prompt: "Chọn từ khác loại (Odd one out):", options: ["always", "never", "usually", "yesterday"], answer: 3, explain: "'yesterday' chỉ thời gian quá khứ; các từ còn lại là trạng từ tần suất." },
-        { id: "ex3-6", unit: "Unit 2", section: "Odd One Out", type: "mc", prompt: "Chọn từ khác loại (Odd one out):", options: ["flat", "grade", "house", "tower"], answer: 1, explain: "'grade' là khối/lớp; 'flat', 'house', 'tower' là nơi ở/tòa nhà." },
+        { id: "ex3-1", unit: "Units 1–10", cat: "vocab", section: "Odd One Out", type: "mc", prompt: "Chọn từ khác loại (Odd one out):", options: ["swimming", "map", "table tennis", "baseball"], answer: 1, explain: "'map' là đồ vật; 'swimming', 'table tennis', 'baseball' là môn thể thao." },
+        { id: "ex3-2", unit: "Unit 3", cat: "vocab", section: "Odd One Out", type: "mc", prompt: "Chọn từ khác loại (Odd one out):", options: ["Vietnamese", "Japanese", "dolphin", "American"], answer: 2, explain: "'dolphin' là con vật; các từ còn lại là quốc tịch." },
+        { id: "ex3-3", unit: "Unit 8", cat: "vocab", section: "Odd One Out", type: "mc", prompt: "Chọn từ khác loại (Odd one out):", options: ["above", "under", "friendly", "beside"], answer: 2, explain: "'friendly' là tính từ tính cách; 'above', 'under', 'beside' là giới từ vị trí." },
+        { id: "ex3-4", unit: "Unit 1 & 9", cat: "vocab", section: "Odd One Out", type: "mc", prompt: "Chọn từ khác loại (Odd one out):", options: ["aquarium", "campsite", "sandwich", "theatre"], answer: 2, explain: "'sandwich' là đồ ăn; các từ còn lại là địa điểm." },
+        { id: "ex3-5", unit: "Unit 4 & 9", cat: "vocab", section: "Odd One Out", type: "mc", prompt: "Chọn từ khác loại (Odd one out):", options: ["always", "never", "usually", "yesterday"], answer: 3, explain: "'yesterday' chỉ thời gian quá khứ; các từ còn lại là trạng từ tần suất." },
+        { id: "ex3-6", unit: "Unit 2", cat: "vocab", section: "Odd One Out", type: "mc", prompt: "Chọn từ khác loại (Odd one out):", options: ["flat", "grade", "house", "tower"], answer: 1, explain: "'grade' là khối/lớp; 'flat', 'house', 'tower' là nơi ở/tòa nhà." },
+        { id: "ex4-1", unit: "Unit 3", cat: "vocab", section: "Drag & Drop Letters", type: "dragdrop", prompt: "Kéo thả hoặc bấm các thẻ chữ cái để tạo từ đúng (hay giúp đỡ):", tokens: ["L", "U", "F", "P", "L", "E", "H"], joinWith: "", answer: "HELPFUL", explain: "Từ đúng: 'helpful'." },
+        { id: "ex4-2", unit: "Unit 7", cat: "vocab", section: "Drag & Drop Letters", type: "dragdrop", prompt: "Kéo thả hoặc bấm các thẻ chữ cái để tạo từ đúng (thú vị):", tokens: ["G", "N", "I", "T", "S", "E", "R", "E", "T", "N", "I"], joinWith: "", answer: "INTERESTING", explain: "Từ đúng: 'interesting'." },
+        { id: "ex4-3", unit: "Unit 7", cat: "vocab", section: "Drag & Drop Letters", type: "dragdrop", prompt: "Kéo thả hoặc bấm các thẻ chữ cái để tạo từ đúng (hữu ích):", tokens: ["L", "U", "F", "E", "S", "U"], joinWith: "", answer: "USEFUL", explain: "Từ đúng: 'useful'." },
+        { id: "ex4-4", unit: "Unit 8", cat: "vocab", section: "Drag & Drop Letters", type: "dragdrop", prompt: "Kéo thả hoặc bấm các thẻ chữ cái để tạo từ đúng (bút sáp màu):", tokens: ["N", "O", "Y", "A", "R", "C"], joinWith: "", answer: "CRAYON", explain: "Từ đúng: 'crayon'." },
+        { id: "ex4-5", unit: "Unit 9", cat: "vocab", section: "Drag & Drop Letters", type: "dragdrop", prompt: "Kéo thả hoặc bấm các thẻ chữ cái để tạo từ đúng (lửa trại):", tokens: ["E", "R", "I", "F", "P", "M", "A", "C"], joinWith: "", answer: "CAMPFIRE", explain: "Từ đúng: 'campfire'." },
+        { id: "ex5-1", unit: "Unit 5", cat: "vocab", section: "Vocabulary Meaning", type: "mc", prompt: "'gardener' có nghĩa tiếng Việt là gì?", options: ["người làm vườn", "nông thôn", "tầng hai", "hồ dán"], answer: 0, explain: "'gardener' nghĩa là người làm vườn." },
+        { id: "ex5-3", unit: "Unit 6", cat: "vocab", section: "Vocabulary Meaning", type: "mc", prompt: "'second floor' có nghĩa tiếng Việt là gì?", options: ["tầng hai", "tầng trệt", "thủy cung", "các tòa nhà cổ"], answer: 0, explain: "'second floor' nghĩa là tầng hai." },
+        { id: "ex5-4", unit: "Unit 8", cat: "vocab", section: "Vocabulary Meaning", type: "mc", prompt: "'glue stick' có nghĩa tiếng Việt là gì?", options: ["hồ dán", "nông thôn", "tầng hai", "người làm vườn"], answer: 0, explain: "'glue stick' nghĩa là hồ dán." },
+        { id: "ex5-5", unit: "Unit 9", cat: "vocab", section: "Vocabulary Meaning", type: "mc", prompt: "'aquarium' có nghĩa tiếng Việt là gì?", options: ["thủy cung", "hồ dán", "các tòa nhà cổ", "nông thôn"], answer: 0, explain: "'aquarium' nghĩa là thủy cung." },
+        { id: "ex5-6", unit: "Unit 10", cat: "vocab", section: "Vocabulary Meaning", type: "mc", prompt: "'old buildings' có nghĩa tiếng Việt là gì?", options: ["các tòa nhà cổ", "thủy cung", "hồ dán", "người làm vườn"], answer: 0, explain: "'old buildings' nghĩa là các tòa nhà cổ." },
+        { id: "ex6-1", unit: "Unit 1", cat: "vocab", section: "Fill in the Blank", type: "mc", prompt: "I live in the _______. It is quiet and green.", options: ["countryside", "active", "yesterday", "Because"], answer: 0, explain: "Điền 'countryside' (nông thôn)." },
+        { id: "ex6-2", unit: "Unit 3", cat: "vocab", section: "Fill in the Blank", type: "mc", prompt: "She plays sports every day. My sister is very _______.", options: ["under", "active", "yesterday", "Because"], answer: 1, explain: "Điền 'active' (năng động)." },
+        { id: "ex6-4", unit: "Unit 9", cat: "vocab", section: "Fill in the Blank", type: "mc", prompt: "We saw many colourful fish at the _______.", options: ["aquarium", "above", "beside", "Australian"], answer: 0, explain: "Điền 'aquarium' (thủy cung)." },
+        { id: "ex6-5", unit: "Unit 8", cat: "vocab", section: "Fill in the Blank", type: "mc", prompt: "The cat is sleeping _______ the table.", options: ["under", "above", "yesterday", "Because"], answer: 0, explain: "Điền 'under' (ở dưới cái bàn)." },
+        { id: "ex6-8", unit: "Unit 9", cat: "vocab", section: "Fill in the Blank", type: "mc", prompt: "Mai was at the library _______.", options: ["usually", "yesterday", "active", "Because"], answer: 1, explain: "Điền 'yesterday' (hôm qua)." },
+        { id: "ex6-9", unit: "Unit 3", cat: "vocab", section: "Fill in the Blank", type: "mc", prompt: "Mr. Smith is _______. He comes from Sydney.", options: ["Australian", "under", "yesterday", "Because"], answer: 0, explain: "Điền 'Australian' (người Úc)." },
 
-        { id: "ex4-1", unit: "Unit 3", section: "Drag & Drop Letters", type: "dragdrop", prompt: "Kéo thả hoặc bấm các thẻ chữ cái để tạo từ đúng (hay giúp đỡ):", tokens: ["L", "U", "F", "P", "L", "E", "H"], joinWith: "", answer: "HELPFUL", explain: "Từ đúng: 'helpful'." },
-        { id: "ex4-2", unit: "Unit 7", section: "Drag & Drop Letters", type: "dragdrop", prompt: "Kéo thả hoặc bấm các thẻ chữ cái để tạo từ đúng (thú vị):", tokens: ["G", "N", "I", "T", "S", "E", "R", "E", "T", "N", "I"], joinWith: "", answer: "INTERESTING", explain: "Từ đúng: 'interesting'." },
-        { id: "ex4-3", unit: "Unit 7", section: "Drag & Drop Letters", type: "dragdrop", prompt: "Kéo thả hoặc bấm các thẻ chữ cái để tạo từ đúng (hữu ích):", tokens: ["L", "U", "F", "E", "S", "U"], joinWith: "", answer: "USEFUL", explain: "Từ đúng: 'useful'." },
-        { id: "ex4-4", unit: "Unit 8", section: "Drag & Drop Letters", type: "dragdrop", prompt: "Kéo thả hoặc bấm các thẻ chữ cái để tạo từ đúng (bút sáp màu):", tokens: ["N", "O", "Y", "A", "R", "C"], joinWith: "", answer: "CRAYON", explain: "Từ đúng: 'crayon'." },
-        { id: "ex4-5", unit: "Unit 9", section: "Drag & Drop Letters", type: "dragdrop", prompt: "Kéo thả hoặc bấm các thẻ chữ cái để tạo từ đúng (lửa trại):", tokens: ["E", "R", "I", "F", "P", "M", "A", "C"], joinWith: "", answer: "CAMPFIRE", explain: "Từ đúng: 'campfire'." },
-
-        { id: "ex5-1", unit: "Unit 5", section: "Vocabulary Meaning", type: "mc", prompt: "'gardener' có nghĩa tiếng Việt là gì?", options: ["người làm vườn", "nông thôn", "tầng hai", "hồ dán"], answer: 0, explain: "'gardener' nghĩa là người làm vườn." },
-        { id: "ex5-3", unit: "Unit 6", section: "Vocabulary Meaning", type: "mc", prompt: "'second floor' có nghĩa tiếng Việt là gì?", options: ["tầng hai", "tầng trệt", "thủy cung", "các tòa nhà cổ"], answer: 0, explain: "'second floor' nghĩa là tầng hai." },
-        { id: "ex5-4", unit: "Unit 8", section: "Vocabulary Meaning", type: "mc", prompt: "'glue stick' có nghĩa tiếng Việt là gì?", options: ["hồ dán", "nông thôn", "tầng hai", "người làm vườn"], answer: 0, explain: "'glue stick' nghĩa là hồ dán." },
-        { id: "ex5-5", unit: "Unit 9", section: "Vocabulary Meaning", type: "mc", prompt: "'aquarium' có nghĩa tiếng Việt là gì?", options: ["thủy cung", "hồ dán", "các tòa nhà cổ", "nông thôn"], answer: 0, explain: "'aquarium' nghĩa là thủy cung." },
-        { id: "ex5-6", unit: "Unit 10", section: "Vocabulary Meaning", type: "mc", prompt: "'old buildings' có nghĩa tiếng Việt là gì?", options: ["các tòa nhà cổ", "thủy cung", "hồ dán", "người làm vườn"], answer: 0, explain: "'old buildings' nghĩa là các tòa nhà cổ." },
-
-        { id: "ex6-1", unit: "Unit 1", section: "Fill in the Blank", type: "mc", prompt: "I live in the _______. It is quiet and green.", options: ["countryside", "active", "yesterday", "Because"], answer: 0, explain: "Điền 'countryside' (nông thôn)." },
-        { id: "ex6-2", unit: "Unit 3", section: "Fill in the Blank", type: "mc", prompt: "She plays sports every day. My sister is very _______.", options: ["under", "active", "yesterday", "Because"], answer: 1, explain: "Điền 'active' (năng động)." },
-        { id: "ex6-4", unit: "Unit 9", section: "Fill in the Blank", type: "mc", prompt: "We saw many colourful fish at the _______.", options: ["aquarium", "above", "beside", "Australian"], answer: 0, explain: "Điền 'aquarium' (thủy cung)." },
-        { id: "ex6-5", unit: "Unit 8", section: "Fill in the Blank", type: "mc", prompt: "The cat is sleeping _______ the table.", options: ["under", "above", "yesterday", "Because"], answer: 0, explain: "Điền 'under' (ở dưới cái bàn)." },
-        { id: "ex6-8", unit: "Unit 9", section: "Fill in the Blank", type: "mc", prompt: "Mai was at the library _______.", options: ["usually", "yesterday", "active", "Because"], answer: 1, explain: "Điền 'yesterday' (hôm qua)." },
-        { id: "ex6-9", unit: "Unit 3", section: "Fill in the Blank", type: "mc", prompt: "Mr. Smith is _______. He comes from Sydney.", options: ["Australian", "under", "yesterday", "Because"], answer: 0, explain: "Điền 'Australian' (người Úc)." },
-
-        { id: "ex7-1", unit: "Unit 3", section: "Multiple Choice", type: "mc", prompt: "What _______ she like? – She's friendly and helpful.", options: ["are", "does", "is", "do"], answer: 2, explain: "Hỏi tính cách với 'she' dùng 'What is she like?'." },
-        { id: "ex7-2", unit: "Unit 3", section: "Multiple Choice", type: "mc", prompt: "What nationality _______ he? – He's Japanese.", options: ["is", "do", "am", "are"], answer: 0, explain: "Chủ ngữ 'he' đi với 'is'." },
-        { id: "ex7-3", unit: "Unit 2", section: "Multiple Choice", type: "mc", prompt: "What's your _______? – It's 50 Hoa Binh Street.", options: ["name", "address", "age", "school"], answer: 1, explain: "Hỏi địa chỉ dùng 'address'." },
-        { id: "ex7-4", unit: "Unit 4", section: "Multiple Choice", type: "mc", prompt: "She often _______ the violin at the weekend.", options: ["play", "plays", "playing", "played"], answer: 1, explain: "Hiện tại đơn với 'She' -> 'plays'." },
-        { id: "ex7-5", unit: "Unit 5", section: "Multiple Choice", type: "mc", prompt: "What would you like to _______ in the future?", options: ["be", "is", "are", "am"], answer: 0, explain: "Sau 'would like to' dùng nguyên mẫu 'be'." },
-        { id: "ex7-6", unit: "Unit 6", section: "Multiple Choice", type: "mc", prompt: "Go along the corridor and _______ left.", options: ["turn", "turned", "turning", "turns"], answer: 0, explain: "Câu chỉ đường dùng động từ nguyên mẫu 'turn'." },
-        { id: "ex7-7", unit: "Unit 6", section: "Multiple Choice", type: "mc", prompt: "Is the library _______ the second floor?", options: ["on", "at", "in", "to"], answer: 0, explain: "Dùng giới từ 'on' trước tầng: 'on the second floor'." },
-        { id: "ex7-8", unit: "Unit 7", section: "Multiple Choice", type: "mc", prompt: "He likes _______ maths problems because it's useful.", options: ["solve", "solves", "solving", "solved"], answer: 2, explain: "Dùng dạng V-ing 'solving' sau 'likes'." },
-        { id: "ex7-9", unit: "Unit 8", section: "Multiple Choice", type: "mc", prompt: "_______ crayon is this? – It's Bill's.", options: ["Who", "Where", "What", "Whose"], answer: 3, explain: "Hỏi sở hữu dùng 'Whose'." },
-        { id: "ex7-10", unit: "Unit 10", section: "Multiple Choice", type: "mc", prompt: "Did they _______ to Ba Na Hills last Sunday?", options: ["went", "go", "going", "goes"], answer: 1, explain: "Sau 'Did' dùng động từ nguyên mẫu 'go'." },
-
-        { id: "ex8-8", unit: "Unit 9", section: "Type Answer", type: "input", prompt: "Viết dạng quá khứ đơn của động từ: ride -> _______", accept: ["rode"], explain: "Đáp án: 'rode'." },
-        { id: "ex9-1", unit: "Unit 8", section: "Type Answer", type: "input", prompt: "That is Linh's crayon. -> That crayon is _______.", accept: ["hers"], explain: "Đại từ sở hữu của Linh là 'hers'." },
-        { id: "ex10-1", unit: "Unit 2", section: "Type Answer", type: "input", prompt: "Sửa lỗi sai trong câu 'Where do she live?' (Nhập từ đúng thay cho 'do')", accept: ["does"], explain: "Chủ ngữ 'she' dùng trợ động từ 'does'." },
-        { id: "ex10-3", unit: "Unit 10", section: "Type Answer", type: "input", prompt: "Sửa lỗi sai trong câu 'Did they went to Ba Na Hills yesterday?' (Nhập từ đúng thay cho 'went')", accept: ["go"], explain: "Sau 'Did' dùng động từ nguyên mẫu 'go'." },
-
-        { id: "ex14-1", unit: "Unit 1–10", section: "True / False", type: "tf", prompt: "Đọc đoạn văn của Lan: 'I go to school at seven.' -> Nhận định: She goes to school at six o'clock.", answer: false, explain: "FALSE — Lan đi học lúc 7 giờ (seven), không phải 6 giờ." },
-        { id: "ex14-2", unit: "Unit 1–10", section: "True / False", type: "tf", prompt: "Đọc đoạn văn của Lan: 'My favourite subject is Music.' -> Nhận định: Her favourite subject is Music.", answer: true, explain: "TRUE — Môn yêu thích của Lan là Music." },
-        { id: "ex14-4", unit: "Unit 1–10", section: "True / False", type: "tf", prompt: "Đọc đoạn văn của Lan: 'On Saturdays, I usually play football with my brother.' -> Nhận định: She plays football with her friends on Saturdays.", answer: false, explain: "FALSE — Lan chơi bóng đá với anh/em trai (brother), không phải bạn bè." },
-        { id: "ex14-5", unit: "Unit 1–10", section: "True / False", type: "tf", prompt: "Đọc đoạn văn của Lan: 'On Sundays, I always listen to music at home.' -> Nhận định: She listens to music at school on Sundays.", answer: false, explain: "FALSE — Lan nghe nhạc ở nhà (at home) vào Chủ nhật." },
-
-        { id: "ex15-1", unit: "Unit 6", section: "Drag & Drop Sentence", type: "dragdrop", prompt: "Kéo thả hoặc bấm các thẻ từ để sắp xếp thành câu đúng:", tokens: ["library", "is", "The", "ground floor", "on", "the", "."], joinWith: " ", answer: "The library is on the ground floor .", explain: "Câu đúng: The library is on the ground floor." },
-        { id: "ex15-2", unit: "Unit 4", section: "Drag & Drop Sentence", type: "dragdrop", prompt: "Kéo thả hoặc bấm các thẻ từ để sắp xếp thành câu hỏi đúng:", tokens: ["she", "What", "like", "in", "free time", "does", "her", "?"], joinWith: " ", answer: "What does she like in her free time ?", explain: "Câu hỏi đúng: What does she like in her free time?" },
-        { id: "ex15-4", unit: "Unit 9", section: "Drag & Drop Sentence", type: "dragdrop", prompt: "Kéo thả hoặc bấm các thẻ từ để sắp xếp thành câu đúng:", tokens: ["were", "We", "aquarium", "at", "yesterday", "the", "."], joinWith: " ", answer: "We were at the aquarium yesterday .", explain: "Câu đúng: We were at the aquarium yesterday." },
-        { id: "ex15-5", unit: "Unit 10", section: "Drag & Drop Sentence", type: "dragdrop", prompt: "Kéo thả hoặc bấm các thẻ từ để sắp xếp thành câu hỏi đúng:", tokens: ["Hills", "go", "Did", "Ba Na", "they", "to", "?"], joinWith: " ", answer: "Did they go to Ba Na Hills ?", explain: "Câu hỏi đúng: Did they go to Ba Na Hills?" },
-
-        { id: "ex16-1", unit: "Unit 6", section: "Type Question", type: "input", prompt: "Đặt câu hỏi cho phần gạch chân: 'The computer room is [on the third floor].'", accept: ["where is the computer room?", "where is the computer room"], explain: "Đáp án: Where is the computer room?" },
-        { id: "ex16-4", unit: "Unit 10", section: "Type Question", type: "input", prompt: "Đặt câu hỏi cho phần gạch chân: 'They [planted trees] at Bai Dinh Pagoda.'", accept: ["what did they do at bai dinh pagoda?", "what did they do at bai dinh pagoda"], explain: "Đáp án: What did they do at Bai Dinh Pagoda?" }
+        { id: "ex7-1", unit: "Unit 3", cat: "grammar", section: "Multiple Choice", type: "mc", prompt: "What _______ she like? – She's friendly and helpful.", options: ["are", "does", "is", "do"], answer: 2, explain: "Hỏi tính cách với 'she' dùng 'What is she like?'." },
+        { id: "ex7-2", unit: "Unit 3", cat: "grammar", section: "Multiple Choice", type: "mc", prompt: "What nationality _______ he? – He's Japanese.", options: ["is", "do", "am", "are"], answer: 0, explain: "Chủ ngữ 'he' đi với 'is'." },
+        { id: "ex7-3", unit: "Unit 2", cat: "grammar", section: "Multiple Choice", type: "mc", prompt: "What's your _______? – It's 50 Hoa Binh Street.", options: ["name", "address", "age", "school"], answer: 1, explain: "Hỏi địa chỉ dùng 'address'." },
+        { id: "ex7-4", unit: "Unit 4", cat: "grammar", section: "Multiple Choice", type: "mc", prompt: "She often _______ the violin at the weekend.", options: ["play", "plays", "playing", "played"], answer: 1, explain: "Hiện tại đơn với 'She' -> 'plays'." },
+        { id: "ex7-5", unit: "Unit 5", cat: "grammar", section: "Multiple Choice", type: "mc", prompt: "What would you like to _______ in the future?", options: ["be", "is", "are", "am"], answer: 0, explain: "Sau 'would like to' dùng nguyên mẫu 'be'." },
+        { id: "ex7-6", unit: "Unit 6", cat: "grammar", section: "Multiple Choice", type: "mc", prompt: "Go along the corridor and _______ left.", options: ["turn", "turned", "turning", "turns"], answer: 0, explain: "Câu chỉ đường dùng động từ nguyên mẫu 'turn'." },
+        { id: "ex7-7", unit: "Unit 6", cat: "grammar", section: "Multiple Choice", type: "mc", prompt: "Is the library _______ the second floor?", options: ["on", "at", "in", "to"], answer: 0, explain: "Dùng giới từ 'on' trước tầng: 'on the second floor'." },
+        { id: "ex7-8", unit: "Unit 7", cat: "grammar", section: "Multiple Choice", type: "mc", prompt: "He likes _______ maths problems because it's useful.", options: ["solve", "solves", "solving", "solved"], answer: 2, explain: "Dùng dạng V-ing 'solving' sau 'likes'." },
+        { id: "ex7-9", unit: "Unit 8", cat: "grammar", section: "Multiple Choice", type: "mc", prompt: "_______ crayon is this? – It's Bill's.", options: ["Who", "Where", "What", "Whose"], answer: 3, explain: "Hỏi sở hữu dùng 'Whose'." },
+        { id: "ex7-10", unit: "Unit 10", cat: "grammar", section: "Multiple Choice", type: "mc", prompt: "Did they _______ to Ba Na Hills last Sunday?", options: ["went", "go", "going", "goes"], answer: 1, explain: "Sau 'Did' dùng động từ nguyên mẫu 'go'." },
+        { id: "ex8-8", unit: "Unit 9", cat: "grammar", section: "Type Answer", type: "input", prompt: "Viết dạng quá khứ đơn của động từ: ride -> _______", accept: ["rode"], explain: "Đáp án: 'rode'." },
+        { id: "ex9-1", unit: "Unit 8", cat: "grammar", section: "Type Answer", type: "input", prompt: "That is Linh's crayon. -> That crayon is _______.", accept: ["hers"], explain: "Đại từ sở hữu của Linh là 'hers'." },
+        { id: "ex10-1", unit: "Unit 2", cat: "grammar", section: "Type Answer", type: "input", prompt: "Sửa lỗi sai trong câu 'Where do she live?' (Nhập từ đúng thay cho 'do')", accept: ["does"], explain: "Chủ ngữ 'she' dùng trợ động từ 'does'." },
+        { id: "ex10-3", unit: "Unit 10", cat: "grammar", section: "Type Answer", type: "input", prompt: "Sửa lỗi sai trong câu 'Did they went to Ba Na Hills yesterday?' (Nhập từ đúng thay cho 'went')", accept: ["go"], explain: "Sau 'Did' dùng động từ nguyên mẫu 'go'." },
+        { id: "ex14-1", unit: "Units 1–10", cat: "grammar", section: "True / False", type: "tf", prompt: "Đọc đoạn văn của Lan: 'I go to school at seven.' -> Nhận định: She goes to school at six o'clock.", answer: false, explain: "FALSE — Lan đi học lúc 7 giờ (seven), không phải 6 giờ." },
+        { id: "ex14-2", unit: "Units 1–10", cat: "grammar", section: "True / False", type: "tf", prompt: "Đọc đoạn văn của Lan: 'My favourite subject is Music.' -> Nhận định: Her favourite subject is Music.", answer: true, explain: "TRUE — Môn yêu thích của Lan là Music." },
+        { id: "ex14-4", unit: "Units 1–10", cat: "grammar", section: "True / False", type: "tf", prompt: "Đọc đoạn văn của Lan: 'On Saturdays, I usually play football with my brother.' -> Nhận định: She plays football with her friends on Saturdays.", answer: false, explain: "FALSE — Lan chơi bóng đá với anh/em trai (brother)." },
+        { id: "ex14-5", unit: "Units 1–10", cat: "grammar", section: "True / False", type: "tf", prompt: "Đọc đoạn văn của Lan: 'On Sundays, I always listen to music at home.' -> Nhận định: She listens to music at school on Sundays.", answer: false, explain: "FALSE — Lan nghe nhạc ở nhà (at home) vào Chủ nhật." },
+        { id: "ex15-1", unit: "Unit 6", cat: "grammar", section: "Drag & Drop Sentence", type: "dragdrop", prompt: "Kéo thả hoặc bấm các thẻ từ để sắp xếp thành câu đúng:", tokens: ["library", "is", "The", "ground floor", "on", "the", "."], joinWith: " ", answer: "The library is on the ground floor .", explain: "Câu đúng: The library is on the ground floor." },
+        { id: "ex15-2", unit: "Unit 4", cat: "grammar", section: "Drag & Drop Sentence", type: "dragdrop", prompt: "Kéo thả hoặc bấm các thẻ từ để sắp xếp thành câu hỏi đúng:", tokens: ["she", "What", "like", "in", "free time", "does", "her", "?"], joinWith: " ", answer: "What does she like in her free time ?", explain: "Câu hỏi đúng: What does she like in her free time?" },
+        { id: "ex15-4", unit: "Unit 9", cat: "grammar", section: "Drag & Drop Sentence", type: "dragdrop", prompt: "Kéo thả hoặc bấm các thẻ từ để sắp xếp thành câu đúng:", tokens: ["were", "We", "aquarium", "at", "yesterday", "the", "."], joinWith: " ", answer: "We were at the aquarium yesterday .", explain: "Câu đúng: We were at the aquarium yesterday." },
+        { id: "ex15-5", unit: "Unit 10", cat: "grammar", section: "Drag & Drop Sentence", type: "dragdrop", prompt: "Kéo thả hoặc bấm các thẻ từ để sắp xếp thành câu hỏi đúng:", tokens: ["Hills", "go", "Did", "Ba Na", "they", "to", "?"], joinWith: " ", answer: "Did they go to Ba Na Hills ?", explain: "Câu hỏi đúng: Did they go to Ba Na Hills?" },
+        { id: "ex16-1", unit: "Unit 6", cat: "grammar", section: "Type Question", type: "input", prompt: "Đặt câu hỏi cho phần gạch chân: 'The computer room is [on the third floor].'", accept: ["where is the computer room?", "where is the computer room"], explain: "Đáp án: Where is the computer room?" },
+        { id: "ex16-4", unit: "Unit 10", cat: "grammar", section: "Type Question", type: "input", prompt: "Đặt câu hỏi cho phần gạch chân: 'They [planted trees] at Bai Dinh Pagoda.'", accept: ["what did they do at bai dinh pagoda?", "what did they do at bai dinh pagoda"], explain: "Đáp án: What did they do at Bai Dinh Pagoda?" }
       ];
 
       const SPEAKING_CARDS = [
@@ -505,23 +171,28 @@
       ];
 
       const UNITS = ["ALL", "Unit 1", "Unit 2", "Unit 3", "Unit 4", "Unit 5", "Unit 6", "Unit 7", "Unit 8", "Unit 9", "Unit 10"];
-
-      const state = {
-        unit: "ALL",
-        mode: "GAME",
-        pool: [...QUESTIONS],
-        index: 0,
-        score: 0,
-        streak: 0,
-        bestStreak: 0,
-        correct: 0,
-        answered: false,
-        wrongIds: [],
-        picked: [],
-        soundOn: true,
-        finished: false
+      const MODE_LABELS = {
+        vocab: { title: "Từ vựng Học kỳ 1 – First Semester Review", sub: "Ôn từ vựng, nghĩa từ, ghép chữ & điền từ (Units 1–10)" },
+        grammar: { title: "Ngữ pháp Học kỳ 1 – First Semester Review", sub: "Ôn cấu trúc câu, thì quá khứ, đúng/sai & sắp xếp câu (Units 1–10)" },
+        lesson: { title: "Tổng hợp kiến thức – First Semester Review", sub: "Tổng hợp kiến thức trọng tâm & thẻ luyện nói Speaking (Units 1–10)" },
+        challenge: { title: "Thử thách – First Semester Review", sub: "Thử thách tổng hợp toàn bộ đề cương cuối Học kỳ 1" }
       };
 
+      const urlParams = new URLSearchParams(window.location.search);
+      const initialModeParam = (urlParams.get("mode") || "challenge").toLowerCase();
+      const validInitMode = MODE_LABELS[initialModeParam] ? initialModeParam : "challenge";
+
+      const state = {
+        activityMode: validInitMode,
+        unit: "ALL",
+        view: validInitMode === "lesson" ? "SPEAKING" : "GAME",
+        pool: [],
+        index: 0, score: 0, streak: 0, bestStreak: 0, correct: 0,
+        answered: false, wrongIds: [], picked: [], soundOn: true, finished: false
+      };
+
+      const pageTitle = document.getElementById("pageTitle");
+      const pageSub = document.getElementById("pageSub");
       const hudStats = document.getElementById("hudStats");
       const progressFill = document.getElementById("progressFill");
       const stage = document.getElementById("stage");
@@ -536,41 +207,23 @@
           const now = audioCtx.currentTime;
           const osc = audioCtx.createOscillator();
           const gain = audioCtx.createGain();
-          osc.connect(gain);
-          gain.connect(audioCtx.destination);
-
+          osc.connect(gain); gain.connect(audioCtx.destination);
           if (kind === "click") {
-            osc.type = "triangle";
-            osc.frequency.setValueAtTime(520, now);
-            gain.gain.setValueAtTime(0.08, now);
-            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
-            osc.start(now);
-            osc.stop(now + 0.07);
+            osc.type = "triangle"; osc.frequency.setValueAtTime(520, now);
+            gain.gain.setValueAtTime(0.08, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+            osc.start(now); osc.stop(now + 0.07);
           } else if (kind === "ok") {
-            osc.type = "sine";
-            osc.frequency.setValueAtTime(587.33, now);
-            osc.frequency.setValueAtTime(880, now + 0.11);
-            gain.gain.setValueAtTime(0.14, now);
-            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
-            osc.start(now);
-            osc.stop(now + 0.3);
+            osc.type = "sine"; osc.frequency.setValueAtTime(587.33, now); osc.frequency.setValueAtTime(880, now + 0.11);
+            gain.gain.setValueAtTime(0.14, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+            osc.start(now); osc.stop(now + 0.3);
           } else if (kind === "err") {
-            osc.type = "sawtooth";
-            osc.frequency.setValueAtTime(240, now);
-            osc.frequency.linearRampToValueAtTime(160, now + 0.22);
-            gain.gain.setValueAtTime(0.1, now);
-            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
-            osc.start(now);
-            osc.stop(now + 0.26);
+            osc.type = "sawtooth"; osc.frequency.setValueAtTime(240, now); osc.frequency.linearRampToValueAtTime(160, now + 0.22);
+            gain.gain.setValueAtTime(0.1, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+            osc.start(now); osc.stop(now + 0.26);
           } else if (kind === "win") {
-            osc.type = "triangle";
-            osc.frequency.setValueAtTime(523.25, now);
-            osc.frequency.setValueAtTime(659.25, now + 0.1);
-            osc.frequency.setValueAtTime(783.99, now + 0.2);
-            gain.gain.setValueAtTime(0.14, now);
-            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.38);
-            osc.start(now);
-            osc.stop(now + 0.4);
+            osc.type = "triangle"; osc.frequency.setValueAtTime(523.25, now); osc.frequency.setValueAtTime(659.25, now + 0.1); osc.frequency.setValueAtTime(783.99, now + 0.2);
+            gain.gain.setValueAtTime(0.14, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.38);
+            osc.start(now); osc.stop(now + 0.4);
           }
         } catch (_) {}
       }
@@ -589,25 +242,25 @@
 
       const norm = (s) => String(s || "").trim().toLowerCase().replace(/\s+/g, " ");
 
-      function filterUnit(u) {
-        if (u === "ALL") return [...QUESTIONS];
-        const found = QUESTIONS.filter((q) => q.unit.includes(u));
-        return found.length ? found : [...QUESTIONS];
+      function buildPool(actMode, unit) {
+        let base = [...QUESTIONS];
+        if (actMode === "vocab") base = base.filter((q) => q.cat === "vocab");
+        else if (actMode === "grammar") base = base.filter((q) => q.cat === "grammar");
+        if (unit !== "ALL") {
+          const uFiltered = base.filter((q) => q.unit.includes(unit));
+          if (uFiltered.length) base = uFiltered;
+        }
+        return base.length ? base : [...QUESTIONS];
       }
 
-      function startSession(list, unit = state.unit, mode = "GAME") {
-        state.unit = unit;
-        state.mode = mode;
-        state.pool = list.length ? [...list] : [...QUESTIONS];
-        state.index = 0;
-        state.score = 0;
-        state.streak = 0;
-        state.bestStreak = 0;
-        state.correct = 0;
-        state.answered = false;
-        state.wrongIds = [];
-        state.picked = [];
-        state.finished = false;
+      function startSession(customList = null) {
+        const info = MODE_LABELS[state.activityMode] || MODE_LABELS.challenge;
+        pageTitle.textContent = info.title;
+        pageSub.textContent = info.sub;
+        state.view = state.activityMode === "lesson" ? "SPEAKING" : "GAME";
+        state.pool = customList && customList.length ? [...customList] : buildPool(state.activityMode, state.unit);
+        state.index = 0; state.score = 0; state.streak = 0; state.bestStreak = 0; state.correct = 0;
+        state.answered = false; state.wrongIds = []; state.picked = []; state.finished = false;
         render();
       }
 
@@ -616,11 +269,10 @@
         const pos = Math.min(state.index + 1, state.pool.length);
         const pct = state.finished ? 100 : Math.round((state.index / total) * 100);
         progressFill.style.width = `${pct}%`;
-
         hudStats.innerHTML = `
           <span class="pill">⭐ Điểm: ${state.score}</span>
           <span class="pill">🔥 Chuỗi: ${state.streak}</span>
-          <span class="pill">${state.mode === "GAME" ? `📝 Câu: ${pos}/${state.pool.length}` : "🗣 Speaking"}</span>
+          <span class="pill">${state.view === "GAME" ? `📝 Câu: ${pos}/${state.pool.length}` : "🗣 Speaking"}</span>
         `;
       }
 
@@ -629,8 +281,7 @@
         state.answered = true;
         const q = state.pool[state.index];
         if (isOk) {
-          state.correct += 1;
-          state.streak += 1;
+          state.correct += 1; state.streak += 1;
           state.bestStreak = Math.max(state.bestStreak, state.streak);
           state.score += 100 + Math.min(state.streak - 1, 3) * 25;
           playSound("ok");
@@ -646,16 +297,25 @@
         return `
           <div class="controls-bar">
             <div>
+              <label for="actSelect">Phần ôn tập</label>
+              <select id="actSelect">
+                <option value="vocab" ${state.activityMode === "vocab" ? "selected" : ""}>Từ vựng Học kỳ 1</option>
+                <option value="grammar" ${state.activityMode === "grammar" ? "selected" : ""}>Ngữ pháp Học kỳ 1</option>
+                <option value="lesson" ${state.activityMode === "lesson" ? "selected" : ""}>Tổng hợp kiến thức (Speaking)</option>
+                <option value="challenge" ${state.activityMode === "challenge" ? "selected" : ""}>Thử thách (Toàn bộ)</option>
+              </select>
+            </div>
+            <div>
               <label for="unitSelect">Chọn Unit</label>
               <select id="unitSelect">
                 ${UNITS.map((u) => `<option value="${u}" ${state.unit === u ? "selected" : ""}>${u === "ALL" ? "Tất cả (Units 1–10)" : u}</option>`).join("")}
               </select>
             </div>
             <div>
-              <label for="modeSelect">Chế độ luyện tập</label>
-              <select id="modeSelect">
-                <option value="GAME" ${state.mode === "GAME" ? "selected" : ""}>Trò chơi tương tác</option>
-                <option value="SPEAKING" ${state.mode === "SPEAKING" ? "selected" : ""}>Thẻ luyện nói (Speaking)</option>
+              <label for="viewSelect">Chế độ hiển thị</label>
+              <select id="viewSelect">
+                <option value="GAME" ${state.view === "GAME" ? "selected" : ""}>Trò chơi tương tác</option>
+                <option value="SPEAKING" ${state.view === "SPEAKING" ? "selected" : ""}>Thẻ luyện nói (Speaking)</option>
               </select>
             </div>
           </div>
@@ -663,36 +323,29 @@
       }
 
       function bindControls() {
+        document.getElementById("actSelect").addEventListener("change", (e) => {
+          playSound("click");
+          state.activityMode = e.target.value;
+          startSession();
+        });
         document.getElementById("unitSelect").addEventListener("change", (e) => {
           playSound("click");
-          const nextUnit = e.target.value;
-          if (state.mode === "SPEAKING") {
-            state.unit = nextUnit;
-            renderSpeaking();
-          } else {
-            startSession(filterUnit(nextUnit), nextUnit, "GAME");
-          }
+          state.unit = e.target.value;
+          if (state.view === "SPEAKING") renderSpeaking();
+          else startSession();
         });
-
-        document.getElementById("modeSelect").addEventListener("change", (e) => {
+        document.getElementById("viewSelect").addEventListener("change", (e) => {
           playSound("click");
-          const nextMode = e.target.value;
-          if (nextMode === "SPEAKING") {
-            state.mode = "SPEAKING";
-            renderSpeaking();
-          } else {
-            startSession(filterUnit(state.unit), state.unit, "GAME");
-          }
+          state.view = e.target.value;
+          if (state.view === "SPEAKING") renderSpeaking();
+          else startSession();
         });
       }
 
       function renderSpeaking() {
         updateHud();
-        const cards = state.unit === "ALL"
-          ? SPEAKING_CARDS
-          : SPEAKING_CARDS.filter((c) => c.unit === state.unit);
+        const cards = state.unit === "ALL" ? SPEAKING_CARDS : SPEAKING_CARDS.filter((c) => c.unit === state.unit);
         const list = cards.length ? cards : SPEAKING_CARDS;
-
         stage.innerHTML = `
           <div>
             ${renderControls()}
@@ -707,26 +360,24 @@
             </div>
           </div>
           <div class="bottom-actions">
-            <button type="button" class="btn primary" id="backToGameBtn">▶ Quay lại trò chơi</button>
+            <button type="button" class="btn primary" id="startGameBtn">▶ Chơi bài tập tương tác</button>
           </div>
         `;
         bindControls();
-        document.getElementById("backToGameBtn").addEventListener("click", (e) => {
-          pulseButton(e.currentTarget);
-          playSound("click");
-          startSession(filterUnit(state.unit), state.unit, "GAME");
+        document.getElementById("startGameBtn").addEventListener("click", (e) => {
+          pulseButton(e.currentTarget); playSound("click");
+          state.view = "GAME";
+          state.pool = buildPool(state.activityMode, state.unit);
+          state.index = 0; state.answered = false; state.finished = false;
+          render();
         });
       }
 
       function renderSummary() {
-        state.finished = true;
-        updateHud();
-        playSound("win");
-
+        state.finished = true; updateHud(); playSound("win");
         const total = Math.max(state.pool.length, 1);
         const acc = Math.round((state.correct / total) * 100);
         const missed = QUESTIONS.filter((q) => state.wrongIds.includes(q.id));
-
         stage.innerHTML = `
           <div>
             ${renderControls()}
@@ -743,72 +394,32 @@
           </div>
         `;
         bindControls();
-
         const retryBtn = document.getElementById("retryWrongBtn");
-        if (retryBtn) {
-          retryBtn.addEventListener("click", (e) => {
-            pulseButton(e.currentTarget);
-            playSound("click");
-            startSession(missed, state.unit, "GAME");
-          });
-        }
-        document.getElementById("restartAllBtn").addEventListener("click", (e) => {
-          pulseButton(e.currentTarget);
-          playSound("click");
-          startSession(filterUnit(state.unit), state.unit, "GAME");
-        });
+        if (retryBtn) retryBtn.addEventListener("click", (e) => { pulseButton(e.currentTarget); playSound("click"); startSession(missed); });
+        document.getElementById("restartAllBtn").addEventListener("click", (e) => { pulseButton(e.currentTarget); playSound("click"); startSession(); });
       }
 
       function render() {
         updateHud();
-        if (state.mode === "SPEAKING") {
-          renderSpeaking();
-          return;
-        }
-        if (state.index >= state.pool.length) {
-          renderSummary();
-          return;
-        }
+        if (state.view === "SPEAKING") { renderSpeaking(); return; }
+        if (state.index >= state.pool.length) { renderSummary(); return; }
 
         const q = state.pool[state.index];
-        state.answered = false;
-        state.picked = [];
+        state.answered = false; state.picked = [];
 
         let bodyHtml = "";
         if (q.type === "mc") {
-          bodyHtml = `
-            <div class="choices-grid">
-              ${q.options.map((opt, idx) => `
-                <button type="button" class="btn choice-btn mc-opt" data-idx="${idx}">
-                  ${String.fromCharCode(65 + idx)}. ${opt}
-                </button>
-              `).join("")}
-            </div>
-          `;
+          bodyHtml = `<div class="choices-grid">${q.options.map((opt, idx) => `<button type="button" class="btn choice-btn mc-opt" data-idx="${idx}">${String.fromCharCode(65 + idx)}. ${opt}</button>`).join("")}</div>`;
         } else if (q.type === "tf") {
-          bodyHtml = `
-            <div class="choices-grid">
-              <button type="button" class="btn choice-btn tf-opt" data-val="true">✔ TRUE (Đúng)</button>
-              <button type="button" class="btn choice-btn tf-opt" data-val="false">✘ FALSE (Sai)</button>
-            </div>
-          `;
+          bodyHtml = `<div class="choices-grid"><button type="button" class="btn choice-btn tf-opt" data-val="true">✔ TRUE (Đúng)</button><button type="button" class="btn choice-btn tf-opt" data-val="false">✘ FALSE (Sai)</button></div>`;
         } else if (q.type === "input") {
-          bodyHtml = `
-            <div class="input-row">
-              <input type="text" id="textAnsInput" placeholder="Nhập đáp án tại đây..." autocomplete="off" />
-              <button type="button" class="btn primary" id="checkTextBtn">Kiểm tra</button>
-            </div>
-          `;
+          bodyHtml = `<div class="input-row"><input type="text" id="textAnsInput" placeholder="Nhập đáp án tại đây..." autocomplete="off" /><button type="button" class="btn primary" id="checkTextBtn">Kiểm tra</button></div>`;
         } else {
           bodyHtml = `
             <div class="dd-zone-label">Khu vực đáp án (kéo thẻ vào hoặc bấm chọn/bỏ chọn):</div>
             <div class="drop-tray" id="dropTray"></div>
             <div class="dd-zone-label">Ngân hàng thẻ:</div>
-            <div class="drag-bank" id="dragBank">
-              ${q.tokens.map((tok, idx) => `
-                <button type="button" class="token-chip bank-chip" draggable="true" data-idx="${idx}">${tok}</button>
-              `).join("")}
-            </div>
+            <div class="drag-bank" id="dragBank">${q.tokens.map((tok, idx) => `<button type="button" class="token-chip bank-chip" draggable="true" data-idx="${idx}">${tok}</button>`).join("")}</div>
             <div style="display:flex; flex-wrap:wrap; gap:12px;">
               <button type="button" class="btn" id="clearTrayBtn">Xóa hết</button>
               <button type="button" class="btn primary" id="checkTrayBtn">Kiểm tra đáp án</button>
@@ -819,34 +430,23 @@
         stage.innerHTML = `
           <div>
             ${renderControls()}
-            <div class="q-header">
-              <span>${q.unit} • ${q.section}</span>
-              <span>CÂU ${state.index + 1} / ${state.pool.length}</span>
-            </div>
+            <div class="q-header"><span>${q.unit} • ${q.section}</span><span>CÂU ${state.index + 1} / ${state.pool.length}</span></div>
             <p class="q-prompt">${q.prompt}</p>
             ${bodyHtml}
             <div id="feedbackArea"></div>
           </div>
-
           <div class="bottom-actions">
             <button type="button" class="btn" id="resetBtn">Làm lại</button>
-            <button type="button" class="btn primary" id="nextBtn" disabled>
-              ${state.index + 1 === state.pool.length ? "Xem kết quả" : "Câu tiếp theo →"}
-            </button>
+            <button type="button" class="btn primary" id="nextBtn" disabled>${state.index + 1 === state.pool.length ? "Xem kết quả" : "Câu tiếp theo →"}</button>
           </div>
         `;
 
         bindControls();
         const feedbackArea = document.getElementById("feedbackArea");
         const nextBtn = document.getElementById("nextBtn");
-
         const showResult = (ok) => {
           recordAnswer(ok);
-          feedbackArea.innerHTML = `
-            <div class="feedback ${ok ? "ok" : "err"}">
-              <strong>${ok ? "Chính xác!" : "Chưa đúng!"}</strong> ${q.explain}
-            </div>
-          `;
+          feedbackArea.innerHTML = `<div class="feedback ${ok ? "ok" : "err"}"><strong>${ok ? "Chính xác!" : "Chưa đúng!"}</strong> ${q.explain}</div>`;
           nextBtn.disabled = false;
         };
 
@@ -887,14 +487,11 @@
             if (state.answered) return;
             pulseButton(checkBtn);
             const ok = q.accept.map(norm).includes(norm(input.value));
-            input.disabled = true;
-            checkBtn.disabled = true;
+            input.disabled = true; checkBtn.disabled = true;
             showResult(ok);
           };
           checkBtn.addEventListener("click", runCheck);
-          input.addEventListener("keydown", (e) => {
-            if (e.key === "Enter") runCheck();
-          });
+          input.addEventListener("keydown", (e) => { if (e.key === "Enter") runCheck(); });
         } else {
           const dropTray = document.getElementById("dropTray");
           const dragBank = document.getElementById("dragBank");
@@ -903,21 +500,13 @@
           const checkBtn = document.getElementById("checkTrayBtn");
 
           const addToken = (idx) => {
-            if (state.answered) return;
-            if (!state.picked.includes(idx)) {
-              playSound("click");
-              state.picked.push(idx);
-              syncBoard();
-            }
+            if (state.answered || state.picked.includes(idx)) return;
+            playSound("click"); state.picked.push(idx); syncBoard();
           };
-
           const removeToken = (idx) => {
             if (state.answered) return;
-            playSound("click");
-            state.picked = state.picked.filter((x) => x !== idx);
-            syncBoard();
+            playSound("click"); state.picked = state.picked.filter((x) => x !== idx); syncBoard();
           };
-
           const syncBoard = () => {
             bankChips.forEach((chip, idx) => {
               const used = state.picked.includes(idx);
@@ -925,95 +514,49 @@
               chip.draggable = !state.answered && !used;
               chip.style.opacity = used ? "0.35" : "1";
             });
-
-            dropTray.innerHTML = state.picked
-              .map((idx) => `
-                <button type="button" class="token-chip tray-chip" draggable="true" data-idx="${idx}" ${state.answered ? "disabled" : ""}>
-                  ${q.tokens[idx]}
-                </button>
-              `)
-              .join("");
-
+            dropTray.innerHTML = state.picked.map((idx) => `<button type="button" class="token-chip tray-chip" draggable="true" data-idx="${idx}" ${state.answered ? "disabled" : ""}>${q.tokens[idx]}</button>`).join("");
             dropTray.querySelectorAll(".tray-chip").forEach((chip) => {
               const idx = Number(chip.dataset.idx);
               chip.addEventListener("click", () => removeToken(idx));
-              chip.addEventListener("dragstart", (e) => {
-                e.dataTransfer.setData("text/plain", String(idx));
-              });
+              chip.addEventListener("dragstart", (e) => e.dataTransfer.setData("text/plain", String(idx)));
             });
           };
-
           bankChips.forEach((chip) => {
             const idx = Number(chip.dataset.idx);
             chip.addEventListener("click", () => addToken(idx));
-            chip.addEventListener("dragstart", (e) => {
-              e.dataTransfer.setData("text/plain", String(idx));
-            });
+            chip.addEventListener("dragstart", (e) => e.dataTransfer.setData("text/plain", String(idx)));
           });
-
-          dropTray.addEventListener("dragover", (e) => {
-            if (state.answered) return;
-            e.preventDefault();
-            dropTray.classList.add("drag-over");
-          });
+          dropTray.addEventListener("dragover", (e) => { if (!state.answered) { e.preventDefault(); dropTray.classList.add("drag-over"); } });
           dropTray.addEventListener("dragleave", () => dropTray.classList.remove("drag-over"));
           dropTray.addEventListener("drop", (e) => {
-            e.preventDefault();
-            dropTray.classList.remove("drag-over");
+            e.preventDefault(); dropTray.classList.remove("drag-over");
             const idx = Number(e.dataTransfer.getData("text/plain"));
             if (!Number.isNaN(idx)) addToken(idx);
           });
-
-          dragBank.addEventListener("dragover", (e) => {
-            if (state.answered) return;
-            e.preventDefault();
-            dragBank.classList.add("drag-over");
-          });
+          dragBank.addEventListener("dragover", (e) => { if (!state.answered) { e.preventDefault(); dragBank.classList.add("drag-over"); } });
           dragBank.addEventListener("dragleave", () => dragBank.classList.remove("drag-over"));
           dragBank.addEventListener("drop", (e) => {
-            e.preventDefault();
-            dragBank.classList.remove("drag-over");
+            e.preventDefault(); dragBank.classList.remove("drag-over");
             const idx = Number(e.dataTransfer.getData("text/plain"));
             if (!Number.isNaN(idx)) removeToken(idx);
           });
-
-          clearBtn.addEventListener("click", () => {
-            if (state.answered) return;
-            pulseButton(clearBtn);
-            playSound("click");
-            state.picked = [];
-            syncBoard();
-          });
-
+          clearBtn.addEventListener("click", () => { if (!state.answered) { pulseButton(clearBtn); playSound("click"); state.picked = []; syncBoard(); } });
           checkBtn.addEventListener("click", () => {
             if (state.answered) return;
             pulseButton(checkBtn);
             const formed = state.picked.map((i) => q.tokens[i]).join(q.joinWith);
             const ok = norm(formed) === norm(q.answer);
-            clearBtn.disabled = true;
-            checkBtn.disabled = true;
-            showResult(ok);
-            syncBoard();
+            clearBtn.disabled = true; checkBtn.disabled = true;
+            showResult(ok); syncBoard();
           });
-
           syncBoard();
         }
 
-        document.getElementById("resetBtn").addEventListener("click", (e) => {
-          pulseButton(e.currentTarget);
-          playSound("click");
-          startSession(filterUnit(state.unit), state.unit, "GAME");
-        });
-
-        nextBtn.addEventListener("click", (e) => {
-          pulseButton(e.currentTarget);
-          playSound("click");
-          state.index += 1;
-          render();
-        });
+        document.getElementById("resetBtn").addEventListener("click", (e) => { pulseButton(e.currentTarget); playSound("click"); startSession(); });
+        nextBtn.addEventListener("click", (e) => { pulseButton(e.currentTarget); playSound("click"); state.index += 1; render(); });
       }
 
-      render();
+      startSession();
     })();
   </script>
 </body>
