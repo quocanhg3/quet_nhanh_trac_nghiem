@@ -660,13 +660,12 @@ function startRandomTest30() {
   renderAll();
 }
 
-let activeUtterance = null;
 function stopSpeech() {
   if ('speechSynthesis' in window) window.speechSynthesis.cancel();
   document.querySelectorAll('.btn-play').forEach(b => b.classList.remove('playing'));
 }
 
-function speakQuestion(q, rate = 1.0, repeat = false) {
+function speakQuestion(q, rate = 0.85, repeat = false) {
   stopSpeech();
   const text = q.script || q.prompt;
   if (!('speechSynthesis' in window)) return;
@@ -678,6 +677,7 @@ function speakQuestion(q, rate = 1.0, repeat = false) {
     if (enVoice) u.voice = enVoice;
     u.lang = 'en-GB';
     u.rate = rate;
+    u.pitch = 1.04;
     const btn = document.getElementById('btnPlayMain');
     if (btn) btn.classList.add('playing');
     u.onend = () => { if (btn) btn.classList.remove('playing'); if (onEndCb) onEndCb(); };
@@ -688,6 +688,10 @@ function speakQuestion(q, rate = 1.0, repeat = false) {
     if (repeat) playOnce(() => setTimeout(() => playOnce(null), 650));
     else playOnce(null);
   }, 60);
+}
+
+if ('speechSynthesis' in window) {
+  window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
 }
 
 function normalizeStr(s) {
@@ -885,9 +889,9 @@ function attachStageListeners(q) {
   const btnMain = document.getElementById('btnPlayMain');
   const btnRep = document.getElementById('btnPlayRepeat');
   const btnSlow = document.getElementById('btnPlaySlow');
-  if (btnMain) btnMain.addEventListener('click', () => speakQuestion(q, 1.0, false));
-  if (btnRep) btnRep.addEventListener('click', () => speakQuestion(q, 1.0, true));
-  if (btnSlow) btnSlow.addEventListener('click', () => speakQuestion(q, 0.72, false));
+  if (btnMain) btnMain.addEventListener('click', () => speakQuestion(q, 0.85, false));
+  if (btnRep) btnRep.addEventListener('click', () => speakQuestion(q, 0.85, true));
+  if (btnSlow) btnSlow.addEventListener('click', () => speakQuestion(q, 0.65, false));
 
   document.querySelectorAll('[data-opt-idx]').forEach(card => {
     card.addEventListener('click', () => {
