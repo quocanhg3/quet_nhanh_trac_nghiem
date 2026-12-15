@@ -422,6 +422,7 @@
             <div class="menu-section">
               <div class="menu-section-title">3. Chức Năng Lớp Học (Tools)</div>
               <div class="menu-list">
+                <button class="menu-item-btn" id="btnFullScreen">🖥️ Full Screen: OFF</button>
                 <button class="menu-item-btn" id="btnShuffle">🔀 Shuffle Questions: OFF</button>
                 <button class="menu-item-btn" id="btnShowKey">👁️ Show Key &amp; Script: OFF</button>
                 <button class="menu-item-btn" id="btnLoadAudio">🎵 Load External MP3 / M4A</button>
@@ -1011,6 +1012,16 @@ document.getElementById('btnNext').addEventListener('click', () => {
   if (state.currentIndex < state.filteredList.length - 1) { stopSpeech(); state.currentIndex++; state.reorderPlaced = []; renderAll(); }
 });
 
+const btnFullScreen = document.getElementById('btnFullScreen');
+btnFullScreen.addEventListener('click', () => {
+  if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {});
+  else document.exitFullscreen().catch(() => {});
+  dropdownPanel.classList.remove('open');
+});
+document.addEventListener('fullscreenchange', () => {
+  const isFs = !!document.fullscreenElement;
+  btnFullScreen.classList.toggle('active-toggle', isFs);
+  btnFullScreen.textContent = isFs ? '🖥️ Exit Full Screen: ON' : '🖥️ Full Screen: OFF';
 });
 
 function updateFilterBadge() {
