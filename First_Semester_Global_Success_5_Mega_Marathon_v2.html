@@ -643,18 +643,20 @@ function pickRandomN(arr, n) {
 
 function startRandomTest30() {
   stopSpeech();
-  const l10 = pickRandomN(QUESTIONS.filter(q => q.skill === 'LISTENING'), 10);
-  const r10 = pickRandomN(QUESTIONS.filter(q => q.skill === 'READING'), 10);
-  const w10 = pickRandomN(QUESTIONS.filter(q => q.skill === 'WRITING'), 10);
+  const listening10 = pickRandomN(QUESTIONS.filter(q => q.skill === 'LISTENING'), 10);
+  const reading10 = pickRandomN(QUESTIONS.filter(q => q.skill === 'READING'), 10);
+  const writing10 = pickRandomN(QUESTIONS.filter(q => q.skill === 'WRITING'), 10);
   state.randomTestMode = true;
   state.skillFilter = 'ALL';
   state.testFilter = 'RANDOM30';
-  state.filteredList = [...l10, ...r10, ...w10].sort((a, b) => a.id - b.id);
+  state.filteredList = [...listening10, ...reading10, ...writing10].sort((a, b) => a.id - b.id);
   state.currentIndex = 0;
   state.reorderPlaced = [];
   state.results = {};
   document.querySelectorAll('#skillTabs .skill-tab').forEach(t => t.classList.remove('active'));
   document.querySelectorAll('#testTabs .test-pill').forEach(p => p.classList.remove('active'));
+  const btnRnd = document.getElementById('btnRandomTest');
+  if (btnRnd) { btnRnd.style.background = '#d97706'; btnRnd.style.color = '#ffffff'; btnRnd.style.borderColor = '#92400e'; }
   updateFilterBadge();
   dropdownPanel.classList.remove('open');
   renderAll();
@@ -701,11 +703,9 @@ function normalizeStr(s) {
 function applyFilters() {
   stopSpeech();
   state.randomTestMode = false;
-  let list = QUESTIONS.filter(q => {
-    const matchSkill = state.skillFilter === 'ALL' || q.skill === state.skillFilter;
-    const matchTest = state.testFilter === 'ALL' || String(q.test) === state.testFilter;
-    return matchSkill && matchTest;
-  });
+  const btnRnd = document.getElementById('btnRandomTest');
+  if (btnRnd) { btnRnd.style.background = '#fef3c7'; btnRnd.style.color = '#92400e'; btnRnd.style.borderColor = '#f59e0b'; }
+  let list = QUESTIONS.filter(q => (state.skillFilter === 'ALL' || q.skill === state.skillFilter) && (state.testFilter === 'ALL' || String(q.test) === state.testFilter));
   if (state.shuffle) list = [...list].sort(() => Math.random() - 0.5);
   state.filteredList = list;
   state.currentIndex = 0;
@@ -713,17 +713,6 @@ function applyFilters() {
   updateFilterBadge();
   dropdownPanel.classList.remove('open');
   renderAll();
-}
-
-function updateFilterBadge() {
-  const skillNames = { ALL: 'All Skills', LISTENING: 'Listening', READING: 'Reading', WRITING: 'Writing', SPEAKING: 'Speaking' };
-  const testNames = { ALL: 'All Tests', '1': 'Test 1', '2': 'Test 2', '3': 'Test 3' };
-  const lbl = document.getElementById('activeFilterLabel');
-  if (lbl) {
-    lbl.textContent = state.randomTestMode
-      ? '🎲 Random Test (30 Qs: 10L • 10R • 10W)'
-      : `${skillNames[state.skillFilter]} • ${testNames[state.testFilter]}`;
-  }
 }
 
 function updateScoreHeader() {
@@ -965,30 +954,33 @@ function renderAll() {
   document.getElementById('btnNext').disabled = state.currentIndex >= state.filteredList.length - 1;
 }
 
+const btnMenuToggle = document.getElementById('btnMenuToggle');
+const dropdownPanel = document.getElementById('dropdownPanel');
+const menuWrapper = document.getElementById('menuWrapper');
+
+btnMenuToggle.addEventListener('click', e => { e.stopPropagation(); dropdownPanel.classList.toggle('open'); });
+document.addEventListener('click', e => { if (!menuWrapper.contains(e.target)) dropdownPanel.classList.remove('open'); });
+
 document.getElementById('btnRandomTest').addEventListener('click', startRandomTest30);
-document.querySelectorAll('#skillTabs .skill-tab').forEach(tab => {
-  tab.addEventListener('click', () => {
-    document.querySelectorAll('#skillTabs .skill-tab').forEach(t => t.classList.remove('active'));
-    tab.classList.add('active');
-    state.skillFilter = tab.getAttribute('data-skill');
-    applyFilters();
-  });
-});
-document.querySelectorAll('#testTabs .test-pill').forEach(pill => {
-  pill.addEventListener('click', () => {
-    document.querySelectorAll('#testTabs .test-pill').forEach(p => p.classList.remove('active'));
-    pill.classList.add('active');
-    state.testFilter = pill.getAttribute('data-test');
-    applyFilters();
-  });
-});
-document.getElementById('btnShuffle').addEventListener('click', (e) => {
+document.querySelectorAll('#skillTabs .skill-tab').forEach(tab => tab.addEventListener('click', () => {
+  document.querySelectorAll('#skillTabs .skill-tab').forEach(t => t.classList.remove('active'));
+  tab.classList.add('active');
+  state.skillFilter = tab.getAttribute('data-skill');
+  applyFilters();
+}));
+document.querySelectorAll('#testTabs .test-pill').forEach(pill => pill.addEventListener('click', () => {
+  document.querySelectorAll('#testTabs .test-pill').forEach(p => p.classList.remove('active'));
+  pill.classList.add('active');
+  state.testFilter = pill.getAttribute('data-test');
+  applyFilters();
+}));
+document.getElementById('btnShuffle').addEventListener('click', e => {
   state.shuffle = !state.shuffle;
   e.target.textContent = `🔀 Shuffle Questions: ${state.shuffle ? 'ON' : 'OFF'}`;
   e.target.classList.toggle('active-toggle', state.shuffle);
   applyFilters();
 });
-document.getElementById('btnShowKey').addEventListener('click', (e) => {
+document.getElementById('btnShowKey').addEventListener('click', e => {
   state.showKey = !state.showKey;
   e.target.classList.toggle('active-toggle', state.showKey);
   e.target.textContent = `👁️ Show Key & Script: ${state.showKey ? 'ON' : 'OFF'}`;
@@ -997,34 +989,36 @@ document.getElementById('btnShowKey').addEventListener('click', (e) => {
 });
 document.getElementById('btnTeamA').addEventListener('click', () => { state.teamA += 10; updateScoreHeader(); });
 document.getElementById('btnTeamB').addEventListener('click', () => { state.teamB += 10; updateScoreHeader(); });
-document.getElementById('btnResetScores').addEventListener('click', () => {
-  state.teamA = 0; state.teamB = 0; updateScoreHeader(); dropdownPanel.classList.remove('open');
-});
 document.getElementById('btnLoadAudio').addEventListener('click', () => document.getElementById('audioFileInput').click());
-document.getElementById('audioFileInput').addEventListener('change', (e) => {
+document.getElementById('audioFileInput').addEventListener('change', e => {
   const file = e.target.files[0];
   if (file) {
     document.getElementById('externalAudioPlayer').src = URL.createObjectURL(file);
     document.getElementById('externalAudioBar').style.display = 'flex';
   }
 });
+document.getElementById('btnResetScores').addEventListener('click', () => {
+  state.teamA = 0; state.teamB = 0; state.results = {}; state.reorderPlaced = [];
+  dropdownPanel.classList.remove('open');
+  renderAll();
+});
 document.getElementById('btnPrev').addEventListener('click', () => {
+  if (autoNextTimer) { clearTimeout(autoNextTimer); autoNextTimer = null; }
   if (state.currentIndex > 0) { stopSpeech(); state.currentIndex--; state.reorderPlaced = []; renderAll(); }
 });
 document.getElementById('btnNext').addEventListener('click', () => {
+  if (autoNextTimer) { clearTimeout(autoNextTimer); autoNextTimer = null; }
   if (state.currentIndex < state.filteredList.length - 1) { stopSpeech(); state.currentIndex++; state.reorderPlaced = []; renderAll(); }
 });
-document.addEventListener('keydown', (e) => {
-  if (e.target.tagName === 'INPUT') return;
-  if (e.key === 'ArrowRight') document.getElementById('btnNext').click();
-  if (e.key === 'ArrowLeft') document.getElementById('btnPrev').click();
-  if (e.key === ' ') { const btn = document.getElementById('btnPlayMain'); if (btn) { e.preventDefault(); btn.click(); } }
-  if (['1', '2', '3'].includes(e.key)) {
-    const cards = document.querySelectorAll('[data-opt-idx]');
-    const idx = Number(e.key) - 1;
-    if (cards[idx]) cards[idx].click();
-  }
+
 });
+
+function updateFilterBadge() {
+  const skillNames = { ALL: 'All Skills', LISTENING: 'Listening', READING: 'Reading', WRITING: 'Writing', SPEAKING: 'Speaking' };
+  const testNames = { ALL: 'All Tests', '1': 'Test 1', '2': 'Test 2', '3': 'Test 3' };
+  const lbl = document.getElementById('activeFilterLabel');
+  if (lbl) lbl.textContent = state.randomTestMode ? '🎲 Random Test (30 Qs: 10L • 10R • 10W)' : `${skillNames[state.skillFilter]} • ${testNames[state.testFilter]}`;
+}
 
 updateFilterBadge();
 renderAll();
