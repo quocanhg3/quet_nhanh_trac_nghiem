@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Global Success 5 - First Semester Review</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --accent: #0f766e;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --success-bg: #dcfce7;
+      --success-text: #166534;
+      --error-bg: #fee2e2;
+      --error-text: #991b1b;
+      --radius: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #fff;
+      padding: 2rem 1.25rem;
+      text-align: center;
+    }
+
+    header h1 {
+      margin: 0 0 0.4rem;
+      font-size: clamp(1.4rem, 3vw, 2.1rem);
+    }
+
+    header p {
+      margin: 0;
+      opacity: 0.92;
+      font-size: 0.98rem;
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 1.5rem auto 3rem;
+      padding: 0 1rem;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      margin-bottom: 1.25rem;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+
+    .card h2 {
+      margin: 0 0 1rem;
+      font-size: 1.2rem;
+      color: var(--primary);
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 0.5rem;
+    }
+
+    .grammar-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 0.9rem;
+    }
+
+    .grammar-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.9rem;
+    }
+
+    .grammar-box strong {
+      display: block;
+      color: var(--accent);
+      margin-bottom: 0.25rem;
+    }
+
+    .question {
+      padding: 1rem 0;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .question:last-of-type {
+      border-bottom: none;
+    }
+
+    .q-title {
+      font-weight: 600;
+      margin-bottom: 0.6rem;
+    }
+
+    .options {
+      display: grid;
+      gap: 0.45rem;
+    }
+
+    .option-label {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.5rem 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .option-label:hover {
+      background: #f1f5f9;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      max-width: 520px;
+      padding: 0.55rem 0.75rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 0.95rem;
+    }
+
+    .feedback {
+      margin-top: 0.5rem;
+      padding: 0.45rem 0.7rem;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      display: none;
+    }
+
+    .feedback.correct {
+      display: block;
+      background: var(--success-bg);
+      color: var(--success-text);
+    }
+
+    .feedback.incorrect {
+      display: block;
+      background: var(--error-bg);
+      color: var(--error-text);
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+      margin-top: 1rem;
+    }
+
+    button {
+      border: none;
+      border-radius: 8px;
+      padding: 0.7rem 1.25rem;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s, transform 0.05s;
+    }
+
+    button:active {
+      transform: scale(0.99);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background: #e2e8f0;
+      color: var(--text);
+    }
+
+    .btn-secondary:hover {
+      background: #cbd5e1;
+    }
+
+    #scoreBanner {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--accent);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Global Success 5 – First Semester Review</h1>
+    <p>Ôn tập trọng tâm Học kỳ I • Từ vựng, Ngữ pháp &amp; Vận dụng</p>
+  </header>
+
+  <main class="container">
+    <section class="card" aria-labelledby="grammar-heading">
+      <h2 id="grammar-heading">1. Tóm tắt kiến thức trọng tâm (Units 1–10)</h2>
+      <div class="grammar-grid">
+        <div class="grammar-box">
+          <strong>Thì hiện tại đơn (Present Simple)</strong>
+          <span>Ngôi thứ 3 số ít thêm <em>-s / -es</em> (ví dụ: <em>She plays badminton.</em>).</span>
+        </div>
+        <div class="grammar-box">
+          <strong>Sở thích &amp; Hoạt động (Like + V-ing)</strong>
+          <span>Dùng <em>like + V-ing</em> khi nói về sở thích (ví dụ: <em>I like drawing pictures.</em>).</span>
+        </div>
+        <div class="grammar-box">
+          <strong>Quá khứ đơn (Past Simple)</strong>
+          <span>Dùng <em>was / were</em> và động từ nguyên mẫu sau <em>Did</em> (ví dụ: <em>Did you go to the farm?</em>).</span>
+        </div>
+      </div>
+    </section>
+
+    <form id="quizForm" class="card" aria-labelledby="practice-heading">
+      <h2 id="practice-heading">2. Bài tập thực hành</h2>
+
+      <div class="question" data-q="q1" data-type="mc" data-answer="b">
+        <div class="q-title">Câu 1. Nam _______ doing projects, but he likes solving maths problems.</div>
+        <div class="options">
+          <label class="option-label"><input type="radio" name="q1" value="a" /> A. don't like</label>
+          <label class="option-label"><input type="radio" name="q1" value="b" /> B. doesn't like</label>
+          <label class="option-label"><input type="radio" name="q1" value="c" /> C. isn't like</label>
+        </div>
+        <div class="feedback" id="fb-q1"></div>
+      </div>
+
+      <div class="question" data-q="q2" data-type="mc" data-answer="c">
+        <div class="q-title">Câu 2. Where is the new music room? – It's _______ the first floor.</div>
+        <div class="options">
+          <label class="option-label"><input type="radio" name="q2" value="a" /> A. in</label>
+          <label class="option-label"><input type="radio" name="q2" value="b" /> B. at</label>
+          <label class="option-label"><input type="radio" name="q2" value="c" /> C. on</label>
+        </div>
+        <div class="feedback" id="fb-q2"></div>
+      </div>
+
+      <div class="question" data-q="q3" data-type="mc" data-answer="a">
+        <div class="q-title">Câu 3. _______ you at the eco-farm last Sunday? – Yes, I was.</div>
+        <div class="options">
+          <label class="option-label"><input type="radio" name="q3" value="a" /> A. Were</label>
+          <label class="option-label"><input type="radio" name="q3" value="b" /> B. Was</label>
+          <label class="option-label"><input type="radio" name="q3" value="c" /> C. Are</label>
+        </div>
+        <div class="feedback" id="fb-q3"></div>
+      </div>
+
+      <div class="question" data-q="q4" data-type="text" data-answers="did you go to the eco-farm last sunday?|did you go to the eco-farm last sunday">
+        <div class="q-title">Câu 4. Sắp xếp từ thành câu hỏi hoàn chỉnh: <em>eco-farm / Did / last / you / go / Sunday / to / the / ?</em></div>
+        <input type="text" name="q4" placeholder="Nhập câu trả lời của bạn..." />
+        <div class="feedback" id="fb-q4"></div>
+      </div>
+
+      <div class="actions">
+        <button type="submit" class="btn-primary">Chấm điểm &amp; Xem giải thích</button>
+        <button type="button" id="resetBtn" class="btn-secondary">Làm lại</button>
+        <span id="scoreBanner" aria-live="polite"></span>
+      </div>
+    </form>
+  </main>
+
+  <script>
+    (function () {
+      const form = document.getElementById("quizForm");
+      const resetBtn = document.getElementById("resetBtn");
+      const scoreBanner = document.getElementById("scoreBanner");
+
+      const explanations = {
+        q1: "Chủ ngữ 'Nam' là ngôi thứ 3 số ít nên phủ định hiện tại đơn dùng 'doesn't like'.",
+        q2: "Dùng giới từ 'on' trước tầng: 'on the first floor'.",
+        q3: "Chủ ngữ 'you' đi với 'Were' trong thì quá khứ đơn.",
+        q4: "Đáp án chuẩn: Did you go to the eco-farm last Sunday?"
+      };
+
+      const normalize = (str) =>
+        str.trim().toLowerCase().replace(/\s+/g, " ");
+
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+        const questions = form.querySelectorAll(".question");
+        let correctCount = 0;
+
+        questions.forEach((q) => {
+          const id = q.dataset.q;
+          const type = q.dataset.type;
+          const fb = document.getElementById("fb-" + id);
+          let isCorrect = false;
+
+          if (type === "mc") {
+            const checked = form.querySelector(`input[name="${id}"]:checked`);
+            isCorrect = Boolean(checked && checked.value === q.dataset.answer);
+          } else if (type === "text") {
+            const input = form.querySelector(`input[name="${id}"]`);
+            const accepted = (q.dataset.answers || "").split("|").map(normalize);
+            isCorrect = accepted.includes(normalize(input.value));
+          }
+
+          if (isCorrect) {
+            correctCount += 1;
+            fb.className = "feedback correct";
+            fb.textContent = "Chính xác! " + explanations[id];
+          } else {
+            fb.className = "feedback incorrect";
+            fb.textContent = "Chưa đúng. " + explanations[id];
+          }
+        });
+
+        scoreBanner.textContent = `Kết quả: ${correctCount}/${questions.length} câu đúng`;
+      });
+
+      resetBtn.addEventListener("click", function () {
+        form.reset();
+        scoreBanner.textContent = "";
+        form.querySelectorAll(".feedback").forEach((fb) => {
+          fb.className = "feedback";
+          fb.textContent = "";
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
