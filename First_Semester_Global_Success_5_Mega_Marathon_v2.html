@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Global Success 5 - Mega Marathon Hub (Rewritten Set v2)</title>
+<title>Global Success 5 - Mega Marathon Hub (Rewritten Set v2 - Fast)</title>
 <style>
   :root {
     --bg: #f0f4f8;
@@ -83,7 +83,9 @@
     border-radius: 12px;
     padding: 5px 12px;
     display: flex; align-items: center; gap: 8px;
-    cursor: pointer; user-select: none; transition: 0.15s;
+    cursor: pointer; user-select: none;
+    transition: transform 0.15s ease, background-color 0.15s ease;
+    will-change: transform;
   }
   .team-box:hover { background: rgba(255,255,255,0.28); transform: translateY(-1px); }
   .team-box span.lbl { font-weight: 800; font-size: 20px; }
@@ -126,6 +128,7 @@
     grid-template-columns: 1fr 1fr;
     gap: 16px;
     align-items: start;
+    contain: layout style;
   }
   .dropdown-panel.open { display: grid; }
   .dropdown-panel .menu-col { display: flex; flex-direction: column; gap: 12px; }
@@ -147,7 +150,7 @@
     width: 100%; text-align: left; padding: 8px 12px;
     border-radius: 10px; border: 2px solid #cbd5e1;
     background: #f8fafc; color: #0f172a; font-size: 16.5px; font-weight: 800;
-    cursor: pointer; transition: 0.12s;
+    cursor: pointer; transition: transform 0.12s ease, background-color 0.12s ease, border-color 0.12s ease;
     display: flex; align-items: center; justify-content: space-between;
   }
   .menu-item-btn:hover { border-color: #2563eb; background: #eff6ff; }
@@ -160,6 +163,7 @@
     display: flex;
     flex-direction: column;
     gap: 14px;
+    contain: layout style;
   }
   .q-meta-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
   .badges { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
@@ -177,14 +181,15 @@
     background: var(--primary); color: #fff; border: none; border-radius: 11px;
     padding: 11px 22px; font-size: 23px; font-weight: 800; cursor: pointer;
     display: inline-flex; align-items: center; gap: 8px;
-    box-shadow: 0 4px 12px rgba(29,78,216,0.28); transition: 0.15s;
+    box-shadow: 0 4px 12px rgba(29,78,216,0.28);
+    transition: transform 0.15s ease, background-color 0.15s ease;
   }
   .btn-play:hover { background: var(--primary-dark); transform: translateY(-1px); }
   .btn-play.playing { background: #059669; animation: pulse 1.2s infinite; }
   .btn-secondary {
     background: #fff; color: var(--text); border: 2px solid var(--border);
     border-radius: 11px; padding: 10px 16px; font-size: 21px; font-weight: 700;
-    cursor: pointer; transition: 0.15s;
+    cursor: pointer; transition: transform 0.15s ease, border-color 0.15s ease, color 0.15s ease;
   }
   .btn-secondary:hover { border-color: var(--primary); color: var(--primary); }
   @keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.03); } }
@@ -214,8 +219,9 @@
     border-radius: 16px;
     padding: 16px;
     cursor: pointer;
-    transition: all 0.18s ease;
+    transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
     display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+    will-change: transform;
   }
   .opt-card:hover {
     border-color: var(--primary);
@@ -228,8 +234,9 @@
     width: 100%; height: 220px;
     background: #f8fafc; border-radius: 12px; border: 1px solid #e2e8f0;
     display: flex; align-items: center; justify-content: center; overflow: hidden;
+    contain: strict;
   }
-  .svg-wrap svg { width: 100%; height: 100%; }
+  .svg-wrap svg { width: 100%; height: 100%; display: block; }
   .opt-label-row { display: flex; align-items: center; gap: 12px; }
   .opt-letter {
     width: 60px; height: 60px; border-radius: 14px;
@@ -260,7 +267,9 @@
   .word-chip {
     background: #fff; border: 3px solid #94a3b8; border-radius: 10px;
     padding: 12px 20px; font-size: 32px; font-weight: 700; cursor: pointer;
-    box-shadow: 0 2px 5px rgba(0,0,0,0.06); transition: 0.15s; user-select: none;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.06);
+    transition: transform 0.14s ease, background-color 0.14s ease, border-color 0.14s ease;
+    user-select: none;
   }
   .word-chip:hover { border-color: var(--primary); background: #eff6ff; transform: translateY(-2px); }
   .word-chip.used { opacity: 0.35; pointer-events: none; }
@@ -276,8 +285,9 @@
   .speaking-visual {
     background: #f8fafc; border: 2px solid #cbd5e1; border-radius: 18px;
     padding: 14px; display: flex; align-items: center; justify-content: center; min-height: 320px;
+    contain: layout style;
   }
-  .speaking-visual svg { width: 100%; height: 310px; }
+  .speaking-visual svg { width: 100%; height: 310px; display: block; }
   .speaking-card {
     background: #f0fdf4; border: 2px solid #86efac; border-radius: 18px;
     padding: 20px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
@@ -301,21 +311,23 @@
   .footer-nav {
     background: #f8fafc; border-top: 1px solid var(--border);
     padding: 8px 18px; display: flex; align-items: center; justify-content: space-between; gap: 14px;
+    contain: layout style;
   }
   .btn-nav {
     padding: 12px 24px; border-radius: 12px; font-size: 22px; font-weight: 800;
     cursor: pointer; border: 3px solid var(--border); background: #fff; color: #0f172a;
-    transition: 0.15s;
+    transition: transform 0.14s ease, border-color 0.14s ease, color 0.14s ease, background-color 0.14s ease;
   }
   .btn-nav:hover:not(:disabled) { border-color: var(--primary); color: var(--primary); }
   .btn-nav.primary { background: var(--primary); border-color: var(--primary); color: #fff; }
-  .btn-nav.primary:hover { background: var(--primary-dark); color: #fff; }
+  .btn-nav.primary:hover:not(:disabled) { background: var(--primary-dark); color: #fff; }
   .btn-nav:disabled { opacity: 0.45; cursor: not-allowed; }
   .dots-grid { display: flex; flex-wrap: wrap; gap: 5px; justify-content: center; max-width: 1320px; max-height: 44px; overflow-y: auto; }
   .q-dot {
     width: 34px; height: 34px; border-radius: 7px; border: 1.5px solid #cbd5e1;
     background: #fff; font-size: 16px; font-weight: 800; color: #334155;
     cursor: pointer; display: flex; align-items: center; justify-content: center;
+    transition: transform 0.12s ease, background-color 0.12s ease, color 0.12s ease;
   }
   .q-dot.current { border-color: #0f172a; background: #0f172a; color: #fff; transform: scale(1.12); }
   .q-dot.done-ok { background: var(--success); border-color: var(--success); color: #fff; }
@@ -416,8 +428,15 @@
 </div>
 
 <script>
+const svgCache = new Map();
 function svgCard(bg, inner) {
-  return `<svg viewBox="0 0 320 190" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="190" rx="12" fill="${bg}"/>${inner}</svg>`;
+  const key = bg + '|' + inner;
+  let cached = svgCache.get(key);
+  if (!cached) {
+    cached = `<svg viewBox="0 0 320 190" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="190" rx="12" fill="${bg}"/>${inner}</svg>`;
+    svgCache.set(key, cached);
+  }
+  return cached;
 }
 
 const ART = {
@@ -471,1026 +490,109 @@ const ART = {
 };
 
 const QUESTIONS = [
-  {
-    id: 1,
-    skill: "LISTENING",
-    test: 1,
-    part: "Part 1 • Listen & Tick",
-    type: "mcq",
-    prompt: "1. Which sea creature does the speaker like most?",
-    script: "Number one. I love watching the whale swim past the boat.",
-    answer: 2,
-    options: [{ label: "A shark", svg: ART.shark() }, { label: "A dolphin", svg: ART.dolphin() }, { label: "A whale", svg: ART.whale() }]
-  },
-  {
-    id: 2,
-    skill: "LISTENING",
-    test: 1,
-    part: "Part 1 • Listen & Tick",
-    type: "mcq",
-    prompt: "2. Where does the speaker plan to stay during the holiday?",
-    script: "Number two. Next weekend, I am going to stay in the countryside with my cousin.",
-    answer: 0,
-    options: [{ label: "In the countryside", svg: ART.countryside() }, { label: "In the city", svg: ART.city() }, { label: "In a small village", svg: ART.village() }]
-  },
-  {
-    id: 3,
-    skill: "LISTENING",
-    test: 1,
-    part: "Part 1 • Listen & Tick",
-    type: "mcq",
-    prompt: "3. Which building is the speaker’s home in?",
-    script: "Number three. Do you live in Sunset Building? — Yes, on the eighth floor.",
-    answer: 0,
-    options: [{ label: "Sunset Building", svg: ART.tower('SUNSET BUILDING', '#ea580c') }, { label: "King Tower", svg: ART.tower('KING TOWER', '#2563eb') }, { label: "Lotus Tower", svg: ART.tower('LOTUS TOWER', '#059669') }]
-  },
-  {
-    id: 4,
-    skill: "LISTENING",
-    test: 1,
-    part: "Part 1 • Listen & Tick",
-    type: "mcq",
-    prompt: "4. Where is Lisa from / What is her nationality?",
-    script: "Number four. Meet my penfriend, Lisa. She is Australian.",
-    answer: 2,
-    options: [{ label: "Japanese", svg: ART.flagJapan() }, { label: "Malaysian", svg: ART.flagMalaysia() }, { label: "Australian", svg: ART.flagAustralia() }]
-  },
-  {
-    id: 5,
-    skill: "LISTENING",
-    test: 1,
-    part: "Part 1 • Listen & Tick",
-    type: "mcq",
-    prompt: "5. What does the speaker enjoy doing after school?",
-    script: "Number five. After school, I really like reading books in the garden.",
-    answer: 0,
-    options: [{ label: "Reading books", svg: ART.readBooks() }, { label: "Watching cartoons", svg: ART.watchCartoon() }, { label: "Surfing the internet", svg: ART.surfInternet() }]
-  },
-  {
-    id: 6,
-    skill: "LISTENING",
-    test: 1,
-    part: "Part 2 • Listen & Circle",
-    type: "mcq",
-    prompt: "6. Where is the yellow notebook?",
-    script: "Number one. Where is the yellow notebook? — It is beside the bookcase.",
-    answer: 0,
-    options: [{ label: "Beside the bookcase", svg: ART.preposition('beside_bookcase') }, { label: "Under the bookcase", svg: ART.preposition('under_bookcase') }, { label: "Above the bookcase", svg: ART.preposition('above') }]
-  },
-  {
-    id: 7,
-    skill: "LISTENING",
-    test: 1,
-    part: "Part 2 • Listen & Circle",
-    type: "mcq",
-    prompt: "7. Where are the coloured pencils?",
-    script: "Number two. Tom, where are the coloured pencils? — They are under the desk.",
-    answer: 2,
-    options: [{ label: "Above the notebook", svg: ART.preposition('above') }, { label: "Beside the notebook", svg: ART.preposition('beside_notebook') }, { label: "Under the desk", svg: ART.preposition('under_desk') }]
-  },
-  {
-    id: 8,
-    skill: "LISTENING",
-    test: 1,
-    part: "Part 2 • Listen & Circle",
-    type: "mcq",
-    prompt: "8. How do you get to the music room?",
-    script: "Number three. Excuse me, how can I get to the music room? — Go along the corridor.",
-    answer: 0,
-    options: [{ label: "Go along the corridor", svg: ART.direction('GO ALONG CORRIDOR', 'M60 80 L250 80 M220 55 L250 80 L220 105', '#0284c7') }, { label: "Go upstairs and turn right", svg: ART.direction('GO UPSTAIRS & RIGHT', 'M95 120 L95 55 L235 55 M210 35 L235 55 L210 75', '#059669') }, { label: "Go downstairs and turn left", svg: ART.direction('GO DOWNSTAIRS & LEFT', 'M225 45 L225 110 L85 110 M110 90 L85 110 L110 130', '#dc2626') }]
-  },
-  {
-    id: 9,
-    skill: "LISTENING",
-    test: 1,
-    part: "Part 3 • Listen & Complete",
-    type: "mcq",
-    prompt: "9. Where did they watch the sea animals? — \"We were at the ______ on Saturday.\"",
-    script: "Number one. Were you at the aquarium on Saturday? — Yes, we saw dolphins and sharks.",
-    answer: 0,
-    options: [{ label: "aquarium", svg: ART.jobCard('🐠', 'AQUARIUM', '#e0f2fe', '#0284c7') }, { label: "funfair", svg: ART.jobCard('🎡', 'FUNFAIR', '#fef3c7', '#d97706') }, { label: "sports centre", svg: ART.jobCard('🏟️', 'SPORTS CENTRE', '#dcfce7', '#059669') }]
-  },
-  {
-    id: 10,
-    skill: "LISTENING",
-    test: 1,
-    part: "Part 3 • Listen & Complete",
-    type: "mcq",
-    prompt: "10. Where were you and Nam last Sunday? — \"We were at the ______.\"",
-    script: "Number two. Where were you and Nam last Sunday? — We were at the theatre watching a play.",
-    answer: 1,
-    options: [{ label: "campsite", svg: ART.jobCard('⛺', 'CAMPSITE', '#dcfce7', '#15803d') }, { label: "theatre", svg: ART.jobCard('🎭', 'THEATRE', '#f3e8ff', '#7c3aed') }, { label: "cinema", svg: ART.jobCard('🎬', 'CINEMA', '#fee2e2', '#dc2626') }]
-  },
-  {
-    id: 11,
-    skill: "LISTENING",
-    test: 2,
-    part: "Part 1 • Listen & Tick",
-    type: "mcq",
-    prompt: "11. What nationality is Ben?",
-    script: "One. Who is that boy? — That’s Ben. He is American.",
-    answer: 1,
-    options: [{ label: "Japanese", svg: ART.flagJapan() }, { label: "American", svg: ART.flagAmerica() }, { label: "Australian", svg: ART.flagAustralia() }]
-  },
-  {
-    id: 12,
-    skill: "LISTENING",
-    test: 2,
-    part: "Part 1 • Listen & Tick",
-    type: "mcq",
-    prompt: "12. What nationality is Amina?",
-    script: "Two. What nationality is Amina? — She is Malaysian.",
-    answer: 2,
-    options: [{ label: "British", svg: ART.flagBritain() }, { label: "Australian", svg: ART.flagAustralia() }, { label: "Malaysian", svg: ART.flagMalaysia() }]
-  },
-  {
-    id: 13,
-    skill: "LISTENING",
-    test: 2,
-    part: "Part 1 • Listen & Tick",
-    type: "mcq",
-    prompt: "13. What is Kate practising right now?",
-    script: "Three. What are you doing, Kate? — I am playing the violin.",
-    answer: 0,
-    options: [{ label: "Playing the violin", svg: ART.playViolin() }, { label: "Surfing the internet", svg: ART.surfInternet() }, { label: "Watching a new cartoon", svg: ART.watchCartoon() }]
-  },
-  {
-    id: 14,
-    skill: "LISTENING",
-    test: 2,
-    part: "Part 1 • Listen & Tick",
-    type: "mcq",
-    prompt: "14. What does he often do in the garden on Sundays?",
-    script: "Four. On Sundays, I often water the flowers in my yard.",
-    answer: 1,
-    options: [{ label: "Surf the internet", svg: ART.surfInternet() }, { label: "Water the flowers", svg: ART.waterFlowers() }, { label: "Go for a walk", svg: ART.goForWalk() }]
-  },
-  {
-    id: 15,
-    skill: "LISTENING",
-    test: 2,
-    part: "Part 1 • Listen & Tick",
-    type: "mcq",
-    prompt: "15. Which card shows Peter’s school details?",
-    script: "Five. Hello, I am Peter. I am in Grade 4. I live in the city.",
-    answer: 0,
-    options: [{ label: "Peter • Grade 4 • City", svg: ART.gradeBadge('PETER (CITY)', 'GRADE 4', '#64748b') }, { label: "Peter • Grade 5 • Countryside", svg: ART.gradeBadge('PETER (COUNTRYSIDE)', 'GRADE 5', '#059669') }, { label: "Peter • Grade 3 • Village", svg: ART.gradeBadge('PETER (VILLAGE)', 'GRADE 3', '#d97706') }]
-  },
-  {
-    id: 16,
-    skill: "LISTENING",
-    test: 2,
-    part: "Part 2 • Listen & Circle",
-    type: "mcq",
-    prompt: "16. How do we go to the art room?",
-    script: "One. Could you tell me the way to the art room? — Go upstairs. It is on the second floor.",
-    answer: 1,
-    options: [{ label: "On the first floor (Go downstairs)", svg: ART.direction('GO DOWNSTAIRS', 'M160 35 L160 125 M135 100 L160 125 L185 100', '#1d4ed8') }, { label: "On the second floor (Go upstairs)", svg: ART.direction('GO UPSTAIRS', 'M160 125 L160 35 M135 60 L160 35 L185 60', '#059669') }, { label: "On the ground floor", svg: ART.direction('GROUND FLOOR', 'M70 80 L250 80', '#d97706') }]
-  },
-  {
-    id: 17,
-    skill: "LISTENING",
-    test: 2,
-    part: "Part 2 • Listen & Circle",
-    type: "mcq",
-    prompt: "17. Which way leads to the school library?",
-    script: "Two. How do I get to the library? — Go downstairs and turn left.",
-    answer: 0,
-    options: [{ label: "Go downstairs and turn left", svg: ART.direction('GO DOWNSTAIRS & LEFT', 'M225 45 L225 110 L85 110 M110 90 L85 110 L110 130', '#dc2626') }, { label: "Go past the library", svg: ART.direction('GO ALONG CORRIDOR', 'M60 80 L250 80 M220 55 L250 80 L220 105', '#0284c7') }, { label: "Go past the music room and turn right", svg: ART.direction('GO UPSTAIRS & RIGHT', 'M95 120 L95 55 L235 55 M210 35 L235 55 L210 75', '#059669') }]
-  },
-  {
-    id: 18,
-    skill: "LISTENING",
-    test: 2,
-    part: "Part 2 • Listen & Circle",
-    type: "mcq",
-    prompt: "18. Where are the pens and pencils?",
-    script: "Three. Where are the pens? — They are on the desk.",
-    answer: 0,
-    options: [{ label: "On the desk", svg: ART.preposition('on_desk') }, { label: "Under the desk", svg: ART.preposition('under_desk') }, { label: "Beside the notebook", svg: ART.preposition('beside_notebook') }]
-  },
-  {
-    id: 19,
-    skill: "LISTENING",
-    test: 2,
-    part: "Part 3 • Listen & Complete",
-    type: "mcq",
-    prompt: "19. When did they visit the campsite? — \"We were at the campsite ______.\"",
-    script: "One. Were you at the campsite last Sunday? — Yes, we were.",
-    answer: 1,
-    options: [{ label: "yesterday", svg: ART.jobCard('📅', 'YESTERDAY', '#fef3c7', '#b45309') }, { label: "last Sunday", svg: ART.jobCard('🗓️', 'LAST SUNDAY', '#e0f2fe', '#0369a1') }, { label: "today", svg: ART.jobCard('⏰', 'TODAY', '#dcfce7', '#15803d') }]
-  },
-  {
-    id: 20,
-    skill: "LISTENING",
-    test: 2,
-    part: "Part 3 • Listen & Complete",
-    type: "mcq",
-    prompt: "20. Where did they pitch tents? — \"We were at the ______.\"",
-    script: "Two. Were you at the funfair? — No, we weren’t. We were at the campsite.",
-    answer: 2,
-    options: [{ label: "theatre", svg: ART.jobCard('🎭', 'THEATRE', '#f3e8ff', '#7c3aed') }, { label: "sports centre", svg: ART.jobCard('🏟️', 'SPORTS CENTRE', '#dcfce7', '#059669') }, { label: "campsite", svg: ART.jobCard('⛺', 'CAMPSITE', '#dcfce7', '#15803d') }]
-  },
-  {
-    id: 21,
-    skill: "LISTENING",
-    test: 3,
-    part: "Part 1 • Listen & Tick",
-    type: "mcq",
-    prompt: "21. What is Phong’s house number on Tay Son Street?",
-    script: "One. What is your address? — It is 67 Tay Son Street.",
-    answer: 0,
-    options: [{ label: "67 Tay Son Street", svg: ART.streetSign('67', 'TAY SON STREET', '#64748b') }, { label: "79 Tay Son Street", svg: ART.streetSign('79', 'TAY SON STREET', '#1d4ed8') }, { label: "97 Tay Son Street", svg: ART.streetSign('97', 'TAY SON STREET', '#059669') }]
-  },
-  {
-    id: 22,
-    skill: "LISTENING",
-    test: 3,
-    part: "Part 1 • Listen & Tick",
-    type: "mcq",
-    prompt: "22. Which address belongs to Mary?",
-    script: "Two. Where do you live, Mary? — At 35 London Street.",
-    answer: 1,
-    options: [{ label: "53 London Street", svg: ART.streetSign('53', 'LONDON STREET', '#dc2626') }, { label: "35 London Street", svg: ART.streetSign('35', 'LONDON STREET', '#d97706') }, { label: "63 London Street", svg: ART.streetSign('63', 'LONDON STREET', '#4f46e5') }]
-  },
-  {
-    id: 23,
-    skill: "LISTENING",
-    test: 3,
-    part: "Part 1 • Listen & Tick",
-    type: "mcq",
-    prompt: "23. What grade is Wendy studying in?",
-    script: "Three. Hi, I am Wendy. I am in Grade 5.",
-    answer: 0,
-    options: [{ label: "Wendy • Grade 5", svg: ART.gradeBadge('WENDY', 'GRADE 5', '#2563eb') }, { label: "Wendy • Grade 4", svg: ART.gradeBadge('WENDY', 'GRADE 4', '#7c3aed') }, { label: "Wendy • Grade 3", svg: ART.gradeBadge('WENDY', 'GRADE 3', '#059669') }]
-  },
-  {
-    id: 24,
-    skill: "LISTENING",
-    test: 3,
-    part: "Part 1 • Listen & Tick",
-    type: "mcq",
-    prompt: "24. What personality trait does the boy have?",
-    script: "Four. What is he like? — He is very active. He loves sports and outdoor games.",
-    answer: 0,
-    options: [{ label: "Active", svg: ART.activeBoy() }, { label: "Friendly", svg: ART.friendlyBoy() }, { label: "Clever", svg: ART.cleverBoy() }]
-  },
-  {
-    id: 25,
-    skill: "LISTENING",
-    test: 3,
-    part: "Part 1 • Listen & Tick",
-    type: "mcq",
-    prompt: "25. What is the speaker doing in the living room?",
-    script: "Five. I am listening to music with my headphones on.",
-    answer: 2,
-    options: [{ label: "Reading a storybook", svg: ART.readBooks() }, { label: "Watching a film about animals", svg: ART.watchFilm() }, { label: "Listening to music", svg: ART.listenMusic() }]
-  },
-  {
-    id: 26,
-    skill: "LISTENING",
-    test: 3,
-    part: "Part 2 • Listen & Circle",
-    type: "mcq",
-    prompt: "26. Which floor is the computer room on?",
-    script: "One. Where is the computer room? — Go upstairs. It is on the second floor.",
-    answer: 2,
-    options: [{ label: "On the ground floor", svg: ART.direction('GROUND FLOOR', 'M70 80 L250 80', '#d97706') }, { label: "On the first floor", svg: ART.direction('GO DOWNSTAIRS', 'M160 35 L160 125 M135 100 L160 125 L185 100', '#1d4ed8') }, { label: "On the second floor", svg: ART.direction('GO UPSTAIRS', 'M160 125 L160 35 M135 60 L160 35 L185 60', '#059669') }]
-  },
-  {
-    id: 27,
-    skill: "LISTENING",
-    test: 3,
-    part: "Part 2 • Listen & Circle",
-    type: "mcq",
-    prompt: "27. How does Tom walk to the music room?",
-    script: "Two. How can I get to the music room? — Go downstairs and turn left.",
-    answer: 1,
-    options: [{ label: "Go upstairs", svg: ART.direction('GO UPSTAIRS', 'M160 125 L160 35 M135 60 L160 35 L185 60', '#059669') }, { label: "Go downstairs", svg: ART.direction('GO DOWNSTAIRS', 'M160 35 L160 125 M135 100 L160 125 L185 100', '#1d4ed8') }, { label: "Go past the music room and turn right", svg: ART.direction('GO UPSTAIRS & RIGHT', 'M95 120 L95 55 L235 55 M210 35 L235 55 L210 75', '#059669') }]
-  },
-  {
-    id: 28,
-    skill: "LISTENING",
-    test: 3,
-    part: "Part 2 • Listen & Circle",
-    type: "mcq",
-    prompt: "28. Who does this set square belong to?",
-    script: "Three. Whose set square is this? — It is Lan’s.",
-    answer: 1,
-    options: [{ label: "It’s Linh’s.", svg: ART.gradeBadge('SET SQUARE', 'IT IS LINH’S', '#059669') }, { label: "It’s Lan’s.", svg: ART.gradeBadge('SET SQUARE', 'IT IS LAN’S', '#2563eb') }, { label: "It’s Hoa’s.", svg: ART.gradeBadge('SET SQUARE', 'IT IS HOA’S', '#db2777') }]
-  },
-  {
-    id: 29,
-    skill: "LISTENING",
-    test: 3,
-    part: "Part 3 • Listen & Complete",
-    type: "mcq",
-    prompt: "29. What did Ben do at the park? — \"Ben played ______ with his dad.\"",
-    script: "One. What did you do at the park? — I played chess with my dad.",
-    answer: 1,
-    options: [{ label: "football", svg: ART.playFootball() }, { label: "chess", svg: ART.playChess() }, { label: "the violin", svg: ART.playViolin() }]
-  },
-  {
-    id: 30,
-    skill: "LISTENING",
-    test: 3,
-    part: "Part 3 • Listen & Complete",
-    type: "mcq",
-    prompt: "30. What did they do at the campsite? — \"We ______ by the river.\"",
-    script: "Two. What did you do at the campsite? — We walked by the river.",
-    answer: 0,
-    options: [{ label: "walked", svg: ART.goForWalk() }, { label: "danced", svg: ART.jobCard('🔥', 'DANCED', '#fff7ed', '#ea580c') }, { label: "swam", svg: ART.swimming() }]
-  },
-  {
-    id: 31,
-    skill: "READING",
-    test: 1,
-    part: "Part I • Read & Match",
-    type: "mcq_text",
-    prompt: "31. Choose the best response to: \"What do you like doing in your free time?\"",
-    answer: 1,
-    options: ["A. She’s Japanese.", "B. I like going for a walk.", "C. Because I want to help people."]
-  },
-  {
-    id: 32,
-    skill: "READING",
-    test: 1,
-    part: "Part I • Read & Match",
-    type: "mcq_text",
-    prompt: "32. Choose the best response to: \"Why would you like to be a doctor?\"",
-    answer: 0,
-    options: ["A. Because I want to help people.", "B. It’s 25 Le Loi Street.", "C. It’s table tennis."]
-  },
-  {
-    id: 33,
-    skill: "READING",
-    test: 1,
-    part: "Part I • Read & Match",
-    type: "mcq_text",
-    prompt: "33. Choose the best response to: \"What’s your address?\"",
-    answer: 1,
-    options: ["A. She likes reading books.", "B. It’s 25 Le Loi Street.", "C. I like going for a walk."]
-  },
-  {
-    id: 34,
-    skill: "READING",
-    test: 1,
-    part: "Part I • Read & Match",
-    type: "mcq_text",
-    prompt: "34. Choose the best response to: \"What’s your favourite sport?\"",
-    answer: 2,
-    options: ["A. She’s Japanese.", "B. Because I want to help people.", "C. It’s table tennis."]
-  },
-  {
-    id: 35,
-    skill: "READING",
-    test: 1,
-    part: "Part I • Read & Match",
-    type: "mcq_text",
-    prompt: "35. Choose the best response to: \"What nationality is she?\"",
-    answer: 0,
-    options: ["A. She’s Japanese.", "B. She likes reading books.", "C. It’s 25 Le Loi Street."]
-  },
-  {
-    id: 36,
-    skill: "READING",
-    test: 1,
-    part: "Part II • Read & Tick True/False",
-    type: "tf",
-    prompt: "36. Statement 1: \"The school is in a quiet village.\"",
-    passage: "Our school is in a quiet village. It has a computer room and a big library. The computer room is on the second floor, next to the music room. The library is on the ground floor. I often read storybooks in the library after lunch.",
-    answer: 0,
-    options: ["True (T)", "False (F)"]
-  },
-  {
-    id: 37,
-    skill: "READING",
-    test: 1,
-    part: "Part II • Read & Tick True/False",
-    type: "tf",
-    prompt: "37. Statement 2: \"The computer room is on the ground floor.\"",
-    passage: "Our school is in a quiet village. It has a computer room and a big library. The computer room is on the second floor, next to the music room. The library is on the ground floor. I often read storybooks in the library after lunch.",
-    answer: 1,
-    options: ["True (T)", "False (F)"]
-  },
-  {
-    id: 38,
-    skill: "READING",
-    test: 1,
-    part: "Part II • Read & Tick True/False",
-    type: "tf",
-    prompt: "38. Statement 3: \"The writer often reads storybooks in the library after lunch.\"",
-    passage: "Our school is in a quiet village. It has a computer room and a big library. The computer room is on the second floor, next to the music room. The library is on the ground floor. I often read storybooks in the library after lunch.",
-    answer: 0,
-    options: ["True (T)", "False (F)"]
-  },
-  {
-    id: 39,
-    skill: "READING",
-    test: 1,
-    part: "Part III • Read & Complete Text",
-    type: "mcq_text",
-    prompt: "39. Choose the best words to fill blanks (1) and (2):",
-    passage: "Last Saturday, Hoa and her classmates (1) ______ at the funfair. They played games and (2) ______ delicious ice cream. In the evening, they went home together.",
-    answer: 0,
-    options: ["A. (1) were  —  (2) ate", "B. (1) was   —  (2) eat", "C. (1) are   —  (2) drinking"]
-  },
-  {
-    id: 40,
-    skill: "READING",
-    test: 2,
-    part: "Part I • Read & Match",
-    type: "mcq_text",
-    prompt: "40. Choose the best response to: \"Can you tell me about yourself?\"",
-    answer: 1,
-    options: ["A. Yes, I do. I live on the second floor.", "B. Hello, I’m Phong. I’m in Class 5A.", "C. I’d like to be a reporter."]
-  },
-  {
-    id: 41,
-    skill: "READING",
-    test: 2,
-    part: "Part I • Read & Match",
-    type: "mcq_text",
-    prompt: "41. Choose the best response to: \"Do you live in this flat?\"",
-    answer: 0,
-    options: ["A. Yes, I do. I live on the second floor.", "B. He’s Australian.", "C. I like playing the violin."]
-  },
-  {
-    id: 42,
-    skill: "READING",
-    test: 2,
-    part: "Part I • Read & Match",
-    type: "mcq_text",
-    prompt: "42. Choose the best response to: \"What nationality is Tony?\"",
-    answer: 2,
-    options: ["A. I’d like to be a reporter.", "B. Hello, I’m Phong. I’m in Class 5A.", "C. He’s Australian."]
-  },
-  {
-    id: 43,
-    skill: "READING",
-    test: 2,
-    part: "Part I • Read & Match",
-    type: "mcq_text",
-    prompt: "43. Choose the best response to: \"What do you like doing in your free time?\"",
-    answer: 0,
-    options: ["A. I like playing the violin.", "B. Yes, I do. I live on the second floor.", "C. He’s Australian."]
-  },
-  {
-    id: 44,
-    skill: "READING",
-    test: 2,
-    part: "Part I • Read & Match",
-    type: "mcq_text",
-    prompt: "44. Choose the best response to: \"What would you like to be in the future?\"",
-    answer: 1,
-    options: ["A. Hello, I’m Phong. I’m in Class 5A.", "B. I’d like to be a reporter.", "C. I like playing the violin."]
-  },
-  {
-    id: 45,
-    skill: "READING",
-    test: 2,
-    part: "Part II • Read & Tick True/False",
-    type: "tf",
-    prompt: "45. Statement 1: \"The art room is on the first floor.\"",
-    passage: "Hello, my name is Minh. My school is large and green. The art room is on the first floor, next to the music room. On my desk, my pencil case is beside my notebook. At break time, I like solving maths problems because I think it is interesting.",
-    answer: 0,
-    options: ["True (T)", "False (F)"]
-  },
-  {
-    id: 46,
-    skill: "READING",
-    test: 2,
-    part: "Part II • Read & Tick True/False",
-    type: "tf",
-    prompt: "46. Statement 2: \"Minh’s pencil case is under his chair.\"",
-    passage: "Hello, my name is Minh. My school is large and green. The art room is on the first floor, next to the music room. On my desk, my pencil case is beside my notebook. At break time, I like solving maths problems because I think it is interesting.",
-    answer: 1,
-    options: ["True (T)", "False (F)"]
-  },
-  {
-    id: 47,
-    skill: "READING",
-    test: 2,
-    part: "Part II • Read & Tick True/False",
-    type: "tf",
-    prompt: "47. Statement 3: \"Minh likes solving maths problems because it is interesting.\"",
-    passage: "Hello, my name is Minh. My school is large and green. The art room is on the first floor, next to the music room. On my desk, my pencil case is beside my notebook. At break time, I like solving maths problems because I think it is interesting.",
-    answer: 0,
-    options: ["True (T)", "False (F)"]
-  },
-  {
-    id: 48,
-    skill: "READING",
-    test: 2,
-    part: "Part III • Read & Complete Text",
-    type: "mcq_text",
-    prompt: "48. Choose the best words to fill blanks (1) and (2):",
-    passage: "Last Sunday, Peter and his family (1) ______ at the campsite. They put up a tent and (2) ______ around the campfire in the evening.",
-    answer: 0,
-    options: ["A. (1) were  —  (2) danced", "B. (1) was   —  (2) dance", "C. (1) are   —  (2) sing"]
-  },
-  {
-    id: 49,
-    skill: "READING",
-    test: 3,
-    part: "Part I • Read & Match",
-    type: "mcq_text",
-    prompt: "49. Choose the best response to: \"Can you tell me about yourself?\"",
-    answer: 1,
-    options: ["A. Because I’d like to report news.", "B. I’m in Class 5C. I live in a village.", "C. He likes playing chess."]
-  },
-  {
-    id: 50,
-    skill: "READING",
-    test: 3,
-    part: "Part I • Read & Match",
-    type: "mcq_text",
-    prompt: "50. Choose the best response to: \"Do you live in Sunset Tower?\"",
-    answer: 0,
-    options: ["A. No, I don’t. I live in a house in Hoc Mon.", "B. He is Australian. He comes from Sydney.", "C. I’m in Class 5C. I live in a village."]
-  },
-  {
-    id: 51,
-    skill: "READING",
-    test: 3,
-    part: "Part I • Read & Match",
-    type: "mcq_text",
-    prompt: "51. Choose the best response to: \"What nationality is your new friend?\"",
-    answer: 2,
-    options: ["A. Because I’d like to report news.", "B. He likes playing chess.", "C. He is Australian. He comes from Sydney."]
-  },
-  {
-    id: 52,
-    skill: "READING",
-    test: 3,
-    part: "Part I • Read & Match",
-    type: "mcq_text",
-    prompt: "52. Choose the best response to: \"Why would you like to be a reporter?\"",
-    answer: 0,
-    options: ["A. Because I’d like to report news.", "B. No, I don’t. I live in a house in Hoc Mon.", "C. He likes playing chess."]
-  },
-  {
-    id: 53,
-    skill: "READING",
-    test: 3,
-    part: "Part I • Read & Match",
-    type: "mcq_text",
-    prompt: "53. Choose the best response to: \"What does David like doing in his free time?\"",
-    answer: 1,
-    options: ["A. He is Australian. He comes from Sydney.", "B. He likes playing chess.", "C. I’m in Class 5C. I live in a village."]
-  },
-  {
-    id: 54,
-    skill: "READING",
-    test: 3,
-    part: "Part II • Read & Tick True/False",
-    type: "tf",
-    prompt: "54. Statement 1: \"Sophie is from Britain.\"",
-    passage: "Hi, I am Sophie from Britain. I live in a house in Bristol. In my free time, I like riding my bike and watching cartoons. At school, my favourite place is the art room on the second floor. I love drawing pictures with my friends.",
-    answer: 0,
-    options: ["True (T)", "False (F)"]
-  },
-  {
-    id: 55,
-    skill: "READING",
-    test: 3,
-    part: "Part II • Read & Tick True/False",
-    type: "tf",
-    prompt: "55. Statement 2: \"Sophie lives in a flat in Tokyo.\"",
-    passage: "Hi, I am Sophie from Britain. I live in a house in Bristol. In my free time, I like riding my bike and watching cartoons. At school, my favourite place is the art room on the second floor. I love drawing pictures with my friends.",
-    answer: 1,
-    options: ["True (T)", "False (F)"]
-  },
-  {
-    id: 56,
-    skill: "READING",
-    test: 3,
-    part: "Part II • Read & Tick True/False",
-    type: "tf",
-    prompt: "56. Statement 3: \"The art room Sophie likes is on the second floor.\"",
-    passage: "Hi, I am Sophie from Britain. I live in a house in Bristol. In my free time, I like riding my bike and watching cartoons. At school, my favourite place is the art room on the second floor. I love drawing pictures with my friends.",
-    answer: 0,
-    options: ["True (T)", "False (F)"]
-  },
-  {
-    id: 57,
-    skill: "READING",
-    test: 3,
-    part: "Part III • Read & Complete Text",
-    type: "mcq_text",
-    prompt: "57. Choose the best words to fill blanks (1) and (2):",
-    passage: "Yesterday afternoon, Lan and her brother stayed at home. They (1) ______ to music and (2) ______ a funny cartoon on TV.",
-    answer: 0,
-    options: ["A. (1) listened  —  (2) watched", "B. (1) listen    —  (2) watch", "C. (1) swam      —  (2) rode"]
-  },
-  {
-    id: 58,
-    skill: "WRITING",
-    test: 1,
-    part: "Part I • Look & Write Words",
-    type: "write_word",
-    prompt: "58. Look at the clue and write the job word (starts with \"f...\"):",
-    wordBank: ["reporter", "firefighter", "writer", "gardener", "teacher"],
-    accepted: ["firefighter"],
-    sample: "firefighter",
-    svg: ART.jobCard('🚒', 'FIREFIGHTER', '#fee2e2', '#dc2626')
-  },
-  {
-    id: 59,
-    skill: "WRITING",
-    test: 1,
-    part: "Part I • Look & Write Words",
-    type: "write_word",
-    prompt: "59. Look at the clue and write the job word (starts with \"r...\"):",
-    wordBank: ["reporter", "firefighter", "writer", "gardener", "teacher"],
-    accepted: ["reporter"],
-    sample: "reporter",
-    svg: ART.jobCard('🎙️', 'REPORTER', '#eff6ff', '#1d4ed8')
-  },
-  {
-    id: 60,
-    skill: "WRITING",
-    test: 1,
-    part: "Part I • Look & Write Words",
-    type: "write_word",
-    prompt: "60. Look at the clue and write the job word (starts with \"g...\"):",
-    wordBank: ["reporter", "firefighter", "writer", "gardener", "teacher"],
-    accepted: ["gardener"],
-    sample: "gardener",
-    svg: ART.jobCard('🧑‍🌾', 'GARDENER', '#dcfce7', '#15803d')
-  },
-  {
-    id: 61,
-    skill: "WRITING",
-    test: 1,
-    part: "Part I • Look & Write Words",
-    type: "write_word",
-    prompt: "61. Look at the clue and write the job word (starts with \"t...\"):",
-    wordBank: ["reporter", "firefighter", "writer", "gardener", "teacher"],
-    accepted: ["teacher"],
-    sample: "teacher",
-    svg: ART.jobCard('👩‍🏫', 'TEACHER', '#fef3c7', '#b45309')
-  },
-  {
-    id: 62,
-    skill: "WRITING",
-    test: 1,
-    part: "Part I • Look & Write Words",
-    type: "write_word",
-    prompt: "62. Look at the clue and write the job word (starts with \"w...\"):",
-    wordBank: ["reporter", "firefighter", "writer", "gardener", "teacher"],
-    accepted: ["writer"],
-    sample: "writer",
-    svg: ART.jobCard('✍️', 'WRITER', '#f3e8ff', '#7c3aed')
-  },
-  {
-    id: 63,
-    skill: "WRITING",
-    test: 1,
-    part: "Part II • Reorder Words",
-    type: "reorder",
-    prompt: "63. Reorder the words to make a correct sentence:",
-    words: ["downstairs", "the library.", "Go", "and turn left", "to"],
-    accepted: ["go downstairs and turn left to the library", "go downstairs and turn left to the library."],
-    sample: "Go downstairs and turn left to the library."
-  },
-  {
-    id: 64,
-    skill: "WRITING",
-    test: 1,
-    part: "Part II • Reorder Words",
-    type: "reorder",
-    prompt: "64. Reorder the words to make a correct sentence:",
-    words: ["useful.", "She", "doing projects", "thinks", "is"],
-    accepted: ["she thinks doing projects is useful", "she thinks doing projects is useful."],
-    sample: "She thinks doing projects is useful."
-  },
-  {
-    id: 65,
-    skill: "WRITING",
-    test: 1,
-    part: "Part II • Reorder Words",
-    type: "reorder",
-    prompt: "65. Reorder the words to make a correct sentence:",
-    words: ["bookcase.", "The picture", "is", "the", "above"],
-    accepted: ["the picture is above the bookcase", "the picture is above the bookcase."],
-    sample: "The picture is above the bookcase."
-  },
-  {
-    id: 66,
-    skill: "WRITING",
-    test: 1,
-    part: "Part III • Write the Answer",
-    type: "write_qa",
-    prompt: "66. Look at the picture and answer: \"What did you do at the weekend?\"",
-    accepted: ["we played football", "we played football.", "i played football", "i played football.", "they played football", "they played football."],
-    sample: "We played football.",
-    svg: ART.playFootball()
-  },
-  {
-    id: 67,
-    skill: "WRITING",
-    test: 1,
-    part: "Part III • Write the Answer",
-    type: "write_qa",
-    prompt: "67. Look at the picture and answer: \"What does he like doing in his free time?\"",
-    accepted: ["he likes riding a bike", "he likes riding a bike.", "he likes riding his bike", "he likes riding his bike."],
-    sample: "He likes riding a bike.",
-    svg: ART.rideBike()
-  },
-  {
-    id: 68,
-    skill: "WRITING",
-    test: 2,
-    part: "Part I • Look & Write Words",
-    type: "write_word",
-    prompt: "68. Write the matching job list for: 1. Hospital care  2. News reporting  3. Firefighting:",
-    wordBank: ["doctor, reporter, firefighter", "gardener, writer, teacher", "artist, pilot, singer"],
-    accepted: ["doctor, reporter, firefighter"],
-    sample: "doctor, reporter, firefighter",
-    svg: ART.jobCard('🩺', 'DOCTOR', '#e0f2fe', '#0284c7')
-  },
-  {
-    id: 69,
-    skill: "WRITING",
-    test: 2,
-    part: "Part I • Look & Write Words",
-    type: "write_word",
-    prompt: "69. Look at the clue and write the job word (starts with \"g...\"):",
-    wordBank: ["doctor", "reporter", "gardener", "writer", "firefighter"],
-    accepted: ["gardener"],
-    sample: "gardener",
-    svg: ART.jobCard('🧑‍🌾', 'GARDENER', '#dcfce7', '#15803d')
-  },
-  {
-    id: 70,
-    skill: "WRITING",
-    test: 2,
-    part: "Part II • Reorder Words",
-    type: "reorder",
-    prompt: "70. Reorder the words to make a correct sentence:",
-    words: ["reading", "likes", "She", "storybooks", "in her", "free time."],
-    accepted: ["she likes reading storybooks in her free time", "she likes reading storybooks in her free time."],
-    sample: "She likes reading storybooks in her free time."
-  },
-  {
-    id: 71,
-    skill: "WRITING",
-    test: 2,
-    part: "Part II • Reorder Words",
-    type: "reorder",
-    prompt: "71. Reorder the words to make a correct sentence:",
-    words: ["crayons", "Where", "are", "the", "on the", "desk?"],
-    accepted: ["where are the crayons on the desk", "where are the crayons on the desk?"],
-    sample: "Where are the crayons on the desk?"
-  },
-  {
-    id: 72,
-    skill: "WRITING",
-    test: 2,
-    part: "Part II • Reorder Words",
-    type: "reorder",
-    prompt: "72. Reorder the words to make a correct sentence:",
-    words: ["the way", "tell me", "Could you", "to the art room?"],
-    accepted: ["could you tell me the way to the art room", "could you tell me the way to the art room?"],
-    sample: "Could you tell me the way to the art room?"
-  },
-  {
-    id: 73,
-    skill: "WRITING",
-    test: 2,
-    part: "Part III • Write the Answer",
-    type: "write_qa",
-    prompt: "73. Look at the picture and answer: \"What does she like doing in her free time?\"",
-    accepted: ["she likes playing the violin", "she likes playing the violin."],
-    sample: "She likes playing the violin.",
-    svg: ART.playViolin()
-  },
-  {
-    id: 74,
-    skill: "WRITING",
-    test: 2,
-    part: "Part III • Write the Answer",
-    type: "write_qa",
-    prompt: "74. Look at the picture and answer: \"What did they do yesterday?\"",
-    accepted: ["they went for a walk", "they went for a walk."],
-    sample: "They went for a walk.",
-    svg: ART.goForWalk()
-  },
-  {
-    id: 75,
-    skill: "WRITING",
-    test: 3,
-    part: "Part I • Look & Write Words",
-    type: "write_word",
-    prompt: "75. Look at the picture and write the free-time activity:",
-    wordBank: ["play football", "surf the internet", "play chess", "watch TV", "listen to music"],
-    accepted: ["play chess"],
-    sample: "play chess",
-    svg: ART.playChess()
-  },
-  {
-    id: 76,
-    skill: "WRITING",
-    test: 3,
-    part: "Part I • Look & Write Words",
-    type: "write_word",
-    prompt: "76. Look at the picture and write the free-time activity:",
-    wordBank: ["play football", "surf the internet", "play chess", "watch TV", "listen to music"],
-    accepted: ["listen to music"],
-    sample: "listen to music",
-    svg: ART.listenMusic()
-  },
-  {
-    id: 77,
-    skill: "WRITING",
-    test: 3,
-    part: "Part II • Reorder Words",
-    type: "reorder",
-    prompt: "77. Reorder the words to make a correct question:",
-    words: ["in", "Do", "live", "you", "the countryside?"],
-    accepted: ["do you live in the countryside", "do you live in the countryside?"],
-    sample: "Do you live in the countryside?"
-  },
-  {
-    id: 78,
-    skill: "WRITING",
-    test: 3,
-    part: "Part II • Reorder Words",
-    type: "reorder",
-    prompt: "78. Reorder the words to make a correct question:",
-    words: ["to be", "Why", "he", "a firefighter?", "would like"],
-    accepted: ["why would he like to be a firefighter", "why would he like to be a firefighter?"],
-    sample: "Why would he like to be a firefighter?"
-  },
-  {
-    id: 79,
-    skill: "SPEAKING",
-    test: 1,
-    part: "Part 1 • Interview",
-    type: "speaking",
-    prompt: "79. Teacher Interview: \"What’s your name? Where do you live? What’s your address?\"",
-    script: "What is your name? Where do you live? What is your address?",
-    sample: "I’m Lan. I live in a house in Hoc Mon. My address is 18 Quang Trung Street.",
-    svg: ART.speakingFloorMap1()
-  },
-  {
-    id: 80,
-    skill: "SPEAKING",
-    test: 1,
-    part: "Part 2 • Look & Answer (School Map)",
-    type: "speaking",
-    prompt: "80. Look at the school map: \"1. Where’s the art room?  2. Where’s the music room?\"",
-    script: "Look at the school map. Where is the art room? Where is the music room?",
-    sample: "1. The art room is on the second floor.  2. The music room is on the first floor.",
-    svg: ART.speakingFloorMap1()
-  },
-  {
-    id: 81,
-    skill: "SPEAKING",
-    test: 1,
-    part: "Part 2 • Look & Answer (Directions)",
-    type: "speaking",
-    prompt: "81. From the computer room: \"Could you tell me the way to the library?\"",
-    script: "Could you tell me the way to the library?",
-    sample: "Go downstairs to the ground floor. The library is there.",
-    svg: ART.speakingFloorMap1()
-  },
-  {
-    id: 82,
-    skill: "SPEAKING",
-    test: 1,
-    part: "Part 3 • Free Talk Q&A",
-    type: "speaking",
-    prompt: "82. Future Job Q&A: \"1. What would you like to be in the future?  2. Why?\"",
-    script: "What would you like to be in the future? Why?",
-    sample: "1. I’d like to be a reporter.  2. Because I’d like to report news.",
-    svg: ART.jobCard('🎙️', 'REPORTER', '#eff6ff', '#1d4ed8')
-  },
-  {
-    id: 83,
-    skill: "SPEAKING",
-    test: 1,
-    part: "Part 1 • Interview",
-    type: "speaking",
-    prompt: "83. Hobbies & Sports: \"What’s your favourite sport? What do you like doing at weekends?\"",
-    script: "What is your favourite sport? What do you like doing at weekends?",
-    sample: "My favourite sport is badminton. At weekends, I like playing chess and reading books.",
-    svg: ART.playChess()
-  },
-  {
-    id: 84,
-    skill: "SPEAKING",
-    test: 2,
-    part: "Part 1 • Interview",
-    type: "speaking",
-    prompt: "84. Teacher Interview: \"What nationality are you? Do you live in a tower? Do you like chicken?\"",
-    script: "What nationality are you? Do you live in a tower? Do you like chicken?",
-    sample: "I’m Vietnamese. No, I don’t. Yes, I do.",
-    svg: ART.speakingFloorMap2()
-  },
-  {
-    id: 85,
-    skill: "SPEAKING",
-    test: 2,
-    part: "Part 2 • Look & Describe (Jobs)",
-    type: "speaking",
-    prompt: "85. Look at Picture 1: \"What would he / she like to be in the future?\"",
-    script: "Look at Picture 1. What would he or she like to be in the future?",
-    sample: "He’d like to be a gardener. She’d like to be a writer.",
-    svg: ART.jobCard('🧑‍🌾', 'GARDENER', '#dcfce7', '#15803d')
-  },
-  {
-    id: 86,
-    skill: "SPEAKING",
-    test: 2,
-    part: "Part 2 • Look & Describe (Free Time)",
-    type: "speaking",
-    prompt: "86. Look at Picture 2: \"What does Minh / Hoa like doing in his/her free time?\"",
-    script: "Look at Picture 2. What does Minh or Hoa like doing in his or her free time?",
-    sample: "Minh likes surfing the internet. Hoa likes watering the flowers.",
-    svg: ART.surfInternet()
-  },
-  {
-    id: 87,
-    skill: "SPEAKING",
-    test: 2,
-    part: "Part 2 • Look & Describe (School Rooms)",
-    type: "speaking",
-    prompt: "87. Look at the building: \"Where is the art room? Where is the gym?\"",
-    script: "Look at the building. Where is the art room? Where is the gym?",
-    sample: "The art room is on the second floor. The gym is on the ground floor.",
-    svg: ART.speakingFloorMap2()
-  },
-  {
-    id: 88,
-    skill: "SPEAKING",
-    test: 2,
-    part: "Part 3 • Free Talk Q&A",
-    type: "speaking",
-    prompt: "88. Weekend Trip: \"1. Were you at the funfair yesterday?  2. What did you do there?\"",
-    script: "Were you at the funfair yesterday? What did you do there?",
-    sample: "Yes, I was. I played games and ate ice cream with my friends.",
-    svg: ART.jobCard('🎡', 'FUNFAIR', '#fef3c7', '#d97706')
-  },
-  {
-    id: 89,
-    skill: "SPEAKING",
-    test: 3,
-    part: "Part 1 • Interview",
-    type: "speaking",
-    prompt: "89. Teacher Interview: \"What grade are you in? Where do you live? What’s your nationality?\"",
-    script: "What grade are you in? Where do you live? What’s your nationality?",
-    sample: "I’m in Grade 5. I live in Ho Chi Minh City. I’m Vietnamese.",
-    svg: ART.speakingSchoolScene()
-  },
-  {
-    id: 90,
-    skill: "SPEAKING",
-    test: 3,
-    part: "Part 2 • Look & Describe (Picture 1)",
-    type: "speaking",
-    prompt: "90. Look at Picture 1: \"What would he / she like to be? Why?\"",
-    script: "Look at Picture 1. What would he or she like to be? Why?",
-    sample: "He’d like to be a firefighter. She’d like to be a reporter.",
-    svg: ART.speakingSchoolScene()
-  },
-  {
-    id: 91,
-    skill: "SPEAKING",
-    test: 3,
-    part: "Part 2 • Look & Describe (Picture 2)",
-    type: "speaking",
-    prompt: "91. Look at Picture 2: \"Where is the computer? Where is the picture?\"",
-    script: "Look at Picture 2. Where is the computer? Where is the picture?",
-    sample: "The computer is on the table. The picture is above the board.",
-    svg: ART.speakingSchoolScene()
-  },
-  {
-    id: 92,
-    skill: "SPEAKING",
-    test: 3,
-    part: "Part 2 • Look & Describe (Picture 3)",
-    type: "speaking",
-    prompt: "92. Look at Picture 3: \"What are the pupils doing?\"",
-    script: "Look at Picture 3. What are the pupils doing?",
-    sample: "They are solving maths problems and painting pictures.",
-    svg: ART.speakingSchoolScene()
-  },
-  {
-    id: 93,
-    skill: "SPEAKING",
-    test: 3,
-    part: "Part 3 • Free Talk Q&A",
-    type: "speaking",
-    prompt: "93. School Activities Q&A: \"1. What school activity do you like?  2. Why?\"",
-    script: "What school activity do you like? Why?",
-    sample: "I like solving maths problems because I think it’s fun and interesting.",
-    svg: ART.solveMaths()
-  }
+  { id: 1, skill: "LISTENING", test: 1, part: "Part 1 • Listen & Tick", type: "mcq", prompt: "1. Which sea creature does the speaker like most?", script: "Number one. I love watching the whale swim past the boat.", answer: 2, options: [{ label: "A shark", svg: ART.shark() }, { label: "A dolphin", svg: ART.dolphin() }, { label: "A whale", svg: ART.whale() }] },
+  { id: 2, skill: "LISTENING", test: 1, part: "Part 1 • Listen & Tick", type: "mcq", prompt: "2. Where does the speaker plan to stay during the holiday?", script: "Number two. Next weekend, I am going to stay in the countryside with my cousin.", answer: 0, options: [{ label: "In the countryside", svg: ART.countryside() }, { label: "In the city", svg: ART.city() }, { label: "In a small village", svg: ART.village() }] },
+  { id: 3, skill: "LISTENING", test: 1, part: "Part 1 • Listen & Tick", type: "mcq", prompt: "3. Which building is the speaker’s home in?", script: "Number three. Do you live in Sunset Building? — Yes, on the eighth floor.", answer: 0, options: [{ label: "Sunset Building", svg: ART.tower('SUNSET BUILDING', '#ea580c') }, { label: "King Tower", svg: ART.tower('KING TOWER', '#2563eb') }, { label: "Lotus Tower", svg: ART.tower('LOTUS TOWER', '#059669') }] },
+  { id: 4, skill: "LISTENING", test: 1, part: "Part 1 • Listen & Tick", type: "mcq", prompt: "4. Where is Lisa from / What is her nationality?", script: "Number four. Meet my penfriend, Lisa. She is Australian.", answer: 2, options: [{ label: "Japanese", svg: ART.flagJapan() }, { label: "Malaysian", svg: ART.flagMalaysia() }, { label: "Australian", svg: ART.flagAustralia() }] },
+  { id: 5, skill: "LISTENING", test: 1, part: "Part 1 • Listen & Tick", type: "mcq", prompt: "5. What does the speaker enjoy doing after school?", script: "Number five. After school, I really like reading books in the garden.", answer: 0, options: [{ label: "Reading books", svg: ART.readBooks() }, { label: "Watching cartoons", svg: ART.watchCartoon() }, { label: "Surfing the internet", svg: ART.surfInternet() }] },
+  { id: 6, skill: "LISTENING", test: 1, part: "Part 2 • Listen & Circle", type: "mcq", prompt: "6. Where is the yellow notebook?", script: "Number one. Where is the yellow notebook? — It is beside the bookcase.", answer: 0, options: [{ label: "Beside the bookcase", svg: ART.preposition('beside_bookcase') }, { label: "Under the bookcase", svg: ART.preposition('under_bookcase') }, { label: "Above the bookcase", svg: ART.preposition('above') }] },
+  { id: 7, skill: "LISTENING", test: 1, part: "Part 2 • Listen & Circle", type: "mcq", prompt: "7. Where are the coloured pencils?", script: "Number two. Tom, where are the coloured pencils? — They are under the desk.", answer: 2, options: [{ label: "Above the notebook", svg: ART.preposition('above') }, { label: "Beside the notebook", svg: ART.preposition('beside_notebook') }, { label: "Under the desk", svg: ART.preposition('under_desk') }] },
+  { id: 8, skill: "LISTENING", test: 1, part: "Part 2 • Listen & Circle", type: "mcq", prompt: "8. How do you get to the music room?", script: "Number three. Excuse me, how can I get to the music room? — Go along the corridor.", answer: 0, options: [{ label: "Go along the corridor", svg: ART.direction('GO ALONG CORRIDOR', 'M60 80 L250 80 M220 55 L250 80 L220 105', '#0284c7') }, { label: "Go upstairs and turn right", svg: ART.direction('GO UPSTAIRS & RIGHT', 'M95 120 L95 55 L235 55 M210 35 L235 55 L210 75', '#059669') }, { label: "Go downstairs and turn left", svg: ART.direction('GO DOWNSTAIRS & LEFT', 'M225 45 L225 110 L85 110 M110 90 L85 110 L110 130', '#dc2626') }] },
+  { id: 9, skill: "LISTENING", test: 1, part: "Part 3 • Listen & Complete", type: "mcq", prompt: "9. Where did they watch the sea animals? — \"We were at the ______ on Saturday.\"", script: "Number one. Were you at the aquarium on Saturday? — Yes, we saw dolphins and sharks.", answer: 0, options: [{ label: "aquarium", svg: ART.jobCard('🐠', 'AQUARIUM', '#e0f2fe', '#0284c7') }, { label: "funfair", svg: ART.jobCard('🎡', 'FUNFAIR', '#fef3c7', '#d97706') }, { label: "sports centre", svg: ART.jobCard('🏟️', 'SPORTS CENTRE', '#dcfce7', '#059669') }] },
+  { id: 10, skill: "LISTENING", test: 1, part: "Part 3 • Listen & Complete", type: "mcq", prompt: "10. Where were you and Nam last Sunday? — \"We were at the ______.\"", script: "Number two. Where were you and Nam last Sunday? — We were at the theatre watching a play.", answer: 1, options: [{ label: "campsite", svg: ART.jobCard('⛺', 'CAMPSITE', '#dcfce7', '#15803d') }, { label: "theatre", svg: ART.jobCard('🎭', 'THEATRE', '#f3e8ff', '#7c3aed') }, { label: "cinema", svg: ART.jobCard('🎬', 'CINEMA', '#fee2e2', '#dc2626') }] },
+  { id: 11, skill: "LISTENING", test: 2, part: "Part 1 • Listen & Tick", type: "mcq", prompt: "11. What nationality is Ben?", script: "One. Who is that boy? — That’s Ben. He is American.", answer: 1, options: [{ label: "Japanese", svg: ART.flagJapan() }, { label: "American", svg: ART.flagAmerica() }, { label: "Australian", svg: ART.flagAustralia() }] },
+  { id: 12, skill: "LISTENING", test: 2, part: "Part 1 • Listen & Tick", type: "mcq", prompt: "12. What nationality is Amina?", script: "Two. What nationality is Amina? — She is Malaysian.", answer: 2, options: [{ label: "British", svg: ART.flagBritain() }, { label: "Australian", svg: ART.flagAustralia() }, { label: "Malaysian", svg: ART.flagMalaysia() }] },
+  { id: 13, skill: "LISTENING", test: 2, part: "Part 1 • Listen & Tick", type: "mcq", prompt: "13. What is Kate practising right now?", script: "Three. What are you doing, Kate? — I am playing the violin.", answer: 0, options: [{ label: "Playing the violin", svg: ART.playViolin() }, { label: "Surfing the internet", svg: ART.surfInternet() }, { label: "Watching a new cartoon", svg: ART.watchCartoon() }] },
+  { id: 14, skill: "LISTENING", test: 2, part: "Part 1 • Listen & Tick", type: "mcq", prompt: "14. What does he often do in the garden on Sundays?", script: "Four. On Sundays, I often water the flowers in my yard.", answer: 1, options: [{ label: "Surf the internet", svg: ART.surfInternet() }, { label: "Water the flowers", svg: ART.waterFlowers() }, { label: "Go for a walk", svg: ART.goForWalk() }] },
+  { id: 15, skill: "LISTENING", test: 2, part: "Part 1 • Listen & Tick", type: "mcq", prompt: "15. Which card shows Peter’s school details?", script: "Five. Hello, I am Peter. I am in Grade 4. I live in the city.", answer: 0, options: [{ label: "Peter • Grade 4 • City", svg: ART.gradeBadge('PETER (CITY)', 'GRADE 4', '#64748b') }, { label: "Peter • Grade 5 • Countryside", svg: ART.gradeBadge('PETER (COUNTRYSIDE)', 'GRADE 5', '#059669') }, { label: "Peter • Grade 3 • Village", svg: ART.gradeBadge('PETER (VILLAGE)', 'GRADE 3', '#d97706') }] },
+  { id: 16, skill: "LISTENING", test: 2, part: "Part 2 • Listen & Circle", type: "mcq", prompt: "16. How do we go to the art room?", script: "One. Could you tell me the way to the art room? — Go upstairs. It is on the second floor.", answer: 1, options: [{ label: "On the first floor (Go downstairs)", svg: ART.direction('GO DOWNSTAIRS', 'M160 35 L160 125 M135 100 L160 125 L185 100', '#1d4ed8') }, { label: "On the second floor (Go upstairs)", svg: ART.direction('GO UPSTAIRS', 'M160 125 L160 35 M135 60 L160 35 L185 60', '#059669') }, { label: "On the ground floor", svg: ART.direction('GROUND FLOOR', 'M70 80 L250 80', '#d97706') }] },
+  { id: 17, skill: "LISTENING", test: 2, part: "Part 2 • Listen & Circle", type: "mcq", prompt: "17. Which way leads to the school library?", script: "Two. How do I get to the library? — Go downstairs and turn left.", answer: 0, options: [{ label: "Go downstairs and turn left", svg: ART.direction('GO DOWNSTAIRS & LEFT', 'M225 45 L225 110 L85 110 M110 90 L85 110 L110 130', '#dc2626') }, { label: "Go past the library", svg: ART.direction('GO ALONG CORRIDOR', 'M60 80 L250 80 M220 55 L250 80 L220 105', '#0284c7') }, { label: "Go past the music room and turn right", svg: ART.direction('GO UPSTAIRS & RIGHT', 'M95 120 L95 55 L235 55 M210 35 L235 55 L210 75', '#059669') }] },
+  { id: 18, skill: "LISTENING", test: 2, part: "Part 2 • Listen & Circle", type: "mcq", prompt: "18. Where are the pens and pencils?", script: "Three. Where are the pens? — They are on the desk.", answer: 0, options: [{ label: "On the desk", svg: ART.preposition('on_desk') }, { label: "Under the desk", svg: ART.preposition('under_desk') }, { label: "Beside the notebook", svg: ART.preposition('beside_notebook') }] },
+  { id: 19, skill: "LISTENING", test: 2, part: "Part 3 • Listen & Complete", type: "mcq", prompt: "19. When did they visit the campsite? — \"We were at the campsite ______.\"", script: "One. Were you at the campsite last Sunday? — Yes, we were.", answer: 1, options: [{ label: "yesterday", svg: ART.jobCard('📅', 'YESTERDAY', '#fef3c7', '#b45309') }, { label: "last Sunday", svg: ART.jobCard('🗓️', 'LAST SUNDAY', '#e0f2fe', '#0369a1') }, { label: "today", svg: ART.jobCard('⏰', 'TODAY', '#dcfce7', '#15803d') }] },
+  { id: 20, skill: "LISTENING", test: 2, part: "Part 3 • Listen & Complete", type: "mcq", prompt: "20. Where did they pitch tents? — \"We were at the ______.\"", script: "Two. Were you at the funfair? — No, we weren’t. We were at the campsite.", answer: 2, options: [{ label: "theatre", svg: ART.jobCard('🎭', 'THEATRE', '#f3e8ff', '#7c3aed') }, { label: "sports centre", svg: ART.jobCard('🏟️', 'SPORTS CENTRE', '#dcfce7', '#059669') }, { label: "campsite", svg: ART.jobCard('⛺', 'CAMPSITE', '#dcfce7', '#15803d') }] },
+  { id: 21, skill: "LISTENING", test: 3, part: "Part 1 • Listen & Tick", type: "mcq", prompt: "21. What is Phong’s house number on Tay Son Street?", script: "One. What is your address? — It is 67 Tay Son Street.", answer: 0, options: [{ label: "67 Tay Son Street", svg: ART.streetSign('67', 'TAY SON STREET', '#64748b') }, { label: "79 Tay Son Street", svg: ART.streetSign('79', 'TAY SON STREET', '#1d4ed8') }, { label: "97 Tay Son Street", svg: ART.streetSign('97', 'TAY SON STREET', '#059669') }] },
+  { id: 22, skill: "LISTENING", test: 3, part: "Part 1 • Listen & Tick", type: "mcq", prompt: "22. Which address belongs to Mary?", script: "Two. Where do you live, Mary? — At 35 London Street.", answer: 1, options: [{ label: "53 London Street", svg: ART.streetSign('53', 'LONDON STREET', '#dc2626') }, { label: "35 London Street", svg: ART.streetSign('35', 'LONDON STREET', '#d97706') }, { label: "63 London Street", svg: ART.streetSign('63', 'LONDON STREET', '#4f46e5') }] },
+  { id: 23, skill: "LISTENING", test: 3, part: "Part 1 • Listen & Tick", type: "mcq", prompt: "23. What grade is Wendy studying in?", script: "Three. Hi, I am Wendy. I am in Grade 5.", answer: 0, options: [{ label: "Wendy • Grade 5", svg: ART.gradeBadge('WENDY', 'GRADE 5', '#2563eb') }, { label: "Wendy • Grade 4", svg: ART.gradeBadge('WENDY', 'GRADE 4', '#7c3aed') }, { label: "Wendy • Grade 3", svg: ART.gradeBadge('WENDY', 'GRADE 3', '#059669') }] },
+  { id: 24, skill: "LISTENING", test: 3, part: "Part 1 • Listen & Tick", type: "mcq", prompt: "24. What personality trait does the boy have?", script: "Four. What is he like? — He is very active. He loves sports and outdoor games.", answer: 0, options: [{ label: "Active", svg: ART.activeBoy() }, { label: "Friendly", svg: ART.friendlyBoy() }, { label: "Clever", svg: ART.cleverBoy() }] },
+  { id: 25, skill: "LISTENING", test: 3, part: "Part 1 • Listen & Tick", type: "mcq", prompt: "25. What is the speaker doing in the living room?", script: "Five. I am listening to music with my headphones on.", answer: 2, options: [{ label: "Reading a storybook", svg: ART.readBooks() }, { label: "Watching a film about animals", svg: ART.watchFilm() }, { label: "Listening to music", svg: ART.listenMusic() }] },
+  { id: 26, skill: "LISTENING", test: 3, part: "Part 2 • Listen & Circle", type: "mcq", prompt: "26. Which floor is the computer room on?", script: "One. Where is the computer room? — Go upstairs. It is on the second floor.", answer: 2, options: [{ label: "On the ground floor", svg: ART.direction('GROUND FLOOR', 'M70 80 L250 80', '#d97706') }, { label: "On the first floor", svg: ART.direction('GO DOWNSTAIRS', 'M160 35 L160 125 M135 100 L160 125 L185 100', '#1d4ed8') }, { label: "On the second floor", svg: ART.direction('GO UPSTAIRS', 'M160 125 L160 35 M135 60 L160 35 L185 60', '#059669') }] },
+  { id: 27, skill: "LISTENING", test: 3, part: "Part 2 • Listen & Circle", type: "mcq", prompt: "27. How does Tom walk to the music room?", script: "Two. How can I get to the music room? — Go downstairs and turn left.", answer: 1, options: [{ label: "Go upstairs", svg: ART.direction('GO UPSTAIRS', 'M160 125 L160 35 M135 60 L160 35 L185 60', '#059669') }, { label: "Go downstairs", svg: ART.direction('GO DOWNSTAIRS', 'M160 35 L160 125 M135 100 L160 125 L185 100', '#1d4ed8') }, { label: "Go past the music room and turn right", svg: ART.direction('GO UPSTAIRS & RIGHT', 'M95 120 L95 55 L235 55 M210 35 L235 55 L210 75', '#059669') }] },
+  { id: 28, skill: "LISTENING", test: 3, part: "Part 2 • Listen & Circle", type: "mcq", prompt: "28. Who does this set square belong to?", script: "Three. Whose set square is this? — It is Lan’s.", answer: 1, options: [{ label: "It’s Linh’s.", svg: ART.gradeBadge('SET SQUARE', 'IT IS LINH’S', '#059669') }, { label: "It’s Lan’s.", svg: ART.gradeBadge('SET SQUARE', 'IT IS LAN’S', '#2563eb') }, { label: "It’s Hoa’s.", svg: ART.gradeBadge('SET SQUARE', 'IT IS HOA’S', '#db2777') }] },
+  { id: 29, skill: "LISTENING", test: 3, part: "Part 3 • Listen & Complete", type: "mcq", prompt: "29. What did Ben do at the park? — \"Ben played ______ with his dad.\"", script: "One. What did you do at the park? — I played chess with my dad.", answer: 1, options: [{ label: "football", svg: ART.playFootball() }, { label: "chess", svg: ART.playChess() }, { label: "the violin", svg: ART.playViolin() }] },
+  { id: 30, skill: "LISTENING", test: 3, part: "Part 3 • Listen & Complete", type: "mcq", prompt: "30. What did they do at the campsite? — \"We ______ by the river.\"", script: "Two. What did you do at the campsite? — We walked by the river.", answer: 0, options: [{ label: "walked", svg: ART.goForWalk() }, { label: "danced", svg: ART.jobCard('🔥', 'DANCED', '#fff7ed', '#ea580c') }, { label: "swam", svg: ART.swimming() }] },
+  { id: 31, skill: "READING", test: 1, part: "Part I • Read & Match", type: "mcq_text", prompt: "31. Choose the best response to: \"What do you like doing in your free time?\"", answer: 1, options: ["A. She’s Japanese.", "B. I like going for a walk.", "C. Because I want to help people."] },
+  { id: 32, skill: "READING", test: 1, part: "Part I • Read & Match", type: "mcq_text", prompt: "32. Choose the best response to: \"Why would you like to be a doctor?\"", answer: 0, options: ["A. Because I want to help people.", "B. It’s 25 Le Loi Street.", "C. It’s table tennis."] },
+  { id: 33, skill: "READING", test: 1, part: "Part I • Read & Match", type: "mcq_text", prompt: "33. Choose the best response to: \"What’s your address?\"", answer: 1, options: ["A. She likes reading books.", "B. It’s 25 Le Loi Street.", "C. I like going for a walk."] },
+  { id: 34, skill: "READING", test: 1, part: "Part I • Read & Match", type: "mcq_text", prompt: "34. Choose the best response to: \"What’s your favourite sport?\"", answer: 2, options: ["A. She’s Japanese.", "B. Because I want to help people.", "C. It’s table tennis."] },
+  { id: 35, skill: "READING", test: 1, part: "Part I • Read & Match", type: "mcq_text", prompt: "35. Choose the best response to: \"What nationality is she?\"", answer: 0, options: ["A. She’s Japanese.", "B. She likes reading books.", "C. It’s 25 Le Loi Street."] },
+  { id: 36, skill: "READING", test: 1, part: "Part II • Read & Tick True/False", type: "tf", prompt: "36. Statement 1: \"The school is in a quiet village.\"", passage: "Our school is in a quiet village. It has a computer room and a big library. The computer room is on the second floor, next to the music room. The library is on the ground floor. I often read storybooks in the library after lunch.", answer: 0, options: ["True (T)", "False (F)"] },
+  { id: 37, skill: "READING", test: 1, part: "Part II • Read & Tick True/False", type: "tf", prompt: "37. Statement 2: \"The computer room is on the ground floor.\"", passage: "Our school is in a quiet village. It has a computer room and a big library. The computer room is on the second floor, next to the music room. The library is on the ground floor. I often read storybooks in the library after lunch.", answer: 1, options: ["True (T)", "False (F)"] },
+  { id: 38, skill: "READING", test: 1, part: "Part II • Read & Tick True/False", type: "tf", prompt: "38. Statement 3: \"The writer often reads storybooks in the library after lunch.\"", passage: "Our school is in a quiet village. It has a computer room and a big library. The computer room is on the second floor, next to the music room. The library is on the ground floor. I often read storybooks in the library after lunch.", answer: 0, options: ["True (T)", "False (F)"] },
+  { id: 39, skill: "READING", test: 1, part: "Part III • Read & Complete Text", type: "mcq_text", prompt: "39. Choose the best words to fill blanks (1) and (2):", passage: "Last Saturday, Hoa and her classmates (1) ______ at the funfair. They played games and (2) ______ delicious ice cream. In the evening, they went home together.", answer: 0, options: ["A. (1) were  —  (2) ate", "B. (1) was   —  (2) eat", "C. (1) are   —  (2) drinking"] },
+  { id: 40, skill: "READING", test: 2, part: "Part I • Read & Match", type: "mcq_text", prompt: "40. Choose the best response to: \"Can you tell me about yourself?\"", answer: 1, options: ["A. Yes, I do. I live on the second floor.", "B. Hello, I’m Phong. I’m in Class 5A.", "C. I’d like to be a reporter."] },
+  { id: 41, skill: "READING", test: 2, part: "Part I • Read & Match", type: "mcq_text", prompt: "41. Choose the best response to: \"Do you live in this flat?\"", answer: 0, options: ["A. Yes, I do. I live on the second floor.", "B. He’s Australian.", "C. I like playing the violin."] },
+  { id: 42, skill: "READING", test: 2, part: "Part I • Read & Match", type: "mcq_text", prompt: "42. Choose the best response to: \"What nationality is Tony?\"", answer: 2, options: ["A. I’d like to be a reporter.", "B. Hello, I’m Phong. I’m in Class 5A.", "C. He’s Australian."] },
+  { id: 43, skill: "READING", test: 2, part: "Part I • Read & Match", type: "mcq_text", prompt: "43. Choose the best response to: \"What do you like doing in your free time?\"", answer: 0, options: ["A. I like playing the violin.", "B. Yes, I do. I live on the second floor.", "C. He’s Australian."] },
+  { id: 44, skill: "READING", test: 2, part: "Part I • Read & Match", type: "mcq_text", prompt: "44. Choose the best response to: \"What would you like to be in the future?\"", answer: 1, options: ["A. Hello, I’m Phong. I’m in Class 5A.", "B. I’d like to be a reporter.", "C. I like playing the violin."] },
+  { id: 45, skill: "READING", test: 2, part: "Part II • Read & Tick True/False", type: "tf", prompt: "45. Statement 1: \"The art room is on the first floor.\"", passage: "Hello, my name is Minh. My school is large and green. The art room is on the first floor, next to the music room. On my desk, my pencil case is beside my notebook. At break time, I like solving maths problems because I think it is interesting.", answer: 0, options: ["True (T)", "False (F)"] },
+  { id: 46, skill: "READING", test: 2, part: "Part II • Read & Tick True/False", type: "tf", prompt: "46. Statement 2: \"Minh’s pencil case is under his chair.\"", passage: "Hello, my name is Minh. My school is large and green. The art room is on the first floor, next to the music room. On my desk, my pencil case is beside my notebook. At break time, I like solving maths problems because I think it is interesting.", answer: 1, options: ["True (T)", "False (F)"] },
+  { id: 47, skill: "READING", test: 2, part: "Part II • Read & Tick True/False", type: "tf", prompt: "47. Statement 3: \"Minh likes solving maths problems because it is interesting.\"", passage: "Hello, my name is Minh. My school is large and green. The art room is on the first floor, next to the music room. On my desk, my pencil case is beside my notebook. At break time, I like solving maths problems because I think it is interesting.", answer: 0, options: ["True (T)", "False (F)"] },
+  { id: 48, skill: "READING", test: 2, part: "Part III • Read & Complete Text", type: "mcq_text", prompt: "48. Choose the best words to fill blanks (1) and (2):", passage: "Last Sunday, Peter and his family (1) ______ at the campsite. They put up a tent and (2) ______ around the campfire in the evening.", answer: 0, options: ["A. (1) were  —  (2) danced", "B. (1) was   —  (2) dance", "C. (1) are   —  (2) sing"] },
+  { id: 49, skill: "READING", test: 3, part: "Part I • Read & Match", type: "mcq_text", prompt: "49. Choose the best response to: \"Can you tell me about yourself?\"", answer: 1, options: ["A. Because I’d like to report news.", "B. I’m in Class 5C. I live in a village.", "C. He likes playing chess."] },
+  { id: 50, skill: "READING", test: 3, part: "Part I • Read & Match", type: "mcq_text", prompt: "50. Choose the best response to: \"Do you live in Sunset Tower?\"", answer: 0, options: ["A. No, I don’t. I live in a house in Hoc Mon.", "B. He is Australian. He comes from Sydney.", "C. I’m in Class 5C. I live in a village."] },
+  { id: 51, skill: "READING", test: 3, part: "Part I • Read & Match", type: "mcq_text", prompt: "51. Choose the best response to: \"What nationality is your new friend?\"", answer: 2, options: ["A. Because I’d like to report news.", "B. He likes playing chess.", "C. He is Australian. He comes from Sydney."] },
+  { id: 52, skill: "READING", test: 3, part: "Part I • Read & Match", type: "mcq_text", prompt: "52. Choose the best response to: \"Why would you like to be a reporter?\"", answer: 0, options: ["A. Because I’d like to report news.", "B. No, I don’t. I live in a house in Hoc Mon.", "C. He likes playing chess."] },
+  { id: 53, skill: "READING", test: 3, part: "Part I • Read & Match", type: "mcq_text", prompt: "53. Choose the best response to: \"What does David like doing in his free time?\"", answer: 1, options: ["A. He is Australian. He comes from Sydney.", "B. He likes playing chess.", "C. I’m in Class 5C. I live in a village."] },
+  { id: 54, skill: "READING", test: 3, part: "Part II • Read & Tick True/False", type: "tf", prompt: "54. Statement 1: \"Sophie is from Britain.\"", passage: "Hi, I am Sophie from Britain. I live in a house in Bristol. In my free time, I like riding my bike and watching cartoons. At school, my favourite place is the art room on the second floor. I love drawing pictures with my friends.", answer: 0, options: ["True (T)", "False (F)"] },
+  { id: 55, skill: "READING", test: 3, part: "Part II • Read & Tick True/False", type: "tf", prompt: "55. Statement 2: \"Sophie lives in a flat in Tokyo.\"", passage: "Hi, I am Sophie from Britain. I live in a house in Bristol. In my free time, I like riding my bike and watching cartoons. At school, my favourite place is the art room on the second floor. I love drawing pictures with my friends.", answer: 1, options: ["True (T)", "False (F)"] },
+  { id: 56, skill: "READING", test: 3, part: "Part II • Read & Tick True/False", type: "tf", prompt: "56. Statement 3: \"The art room Sophie likes is on the second floor.\"", passage: "Hi, I am Sophie from Britain. I live in a house in Bristol. In my free time, I like riding my bike and watching cartoons. At school, my favourite place is the art room on the second floor. I love drawing pictures with my friends.", answer: 0, options: ["True (T)", "False (F)"] },
+  { id: 57, skill: "READING", test: 3, part: "Part III • Read & Complete Text", type: "mcq_text", prompt: "57. Choose the best words to fill blanks (1) and (2):", passage: "Yesterday afternoon, Lan and her brother stayed at home. They (1) ______ to music and (2) ______ a funny cartoon on TV.", answer: 0, options: ["A. (1) listened  —  (2) watched", "B. (1) listen    —  (2) watch", "C. (1) swam      —  (2) rode"] },
+  { id: 58, skill: "WRITING", test: 1, part: "Part I • Look & Write Words", type: "write_word", prompt: "58. Look at the clue and write the job word (starts with \"f...\"):", wordBank: ["reporter", "firefighter", "writer", "gardener", "teacher"], accepted: ["firefighter"], sample: "firefighter", svg: ART.jobCard('🚒', 'FIREFIGHTER', '#fee2e2', '#dc2626') },
+  { id: 59, skill: "WRITING", test: 1, part: "Part I • Look & Write Words", type: "write_word", prompt: "59. Look at the clue and write the job word (starts with \"r...\"):", wordBank: ["reporter", "firefighter", "writer", "gardener", "teacher"], accepted: ["reporter"], sample: "reporter", svg: ART.jobCard('🎙️', 'REPORTER', '#eff6ff', '#1d4ed8') },
+  { id: 60, skill: "WRITING", test: 1, part: "Part I • Look & Write Words", type: "write_word", prompt: "60. Look at the clue and write the job word (starts with \"g...\"):", wordBank: ["reporter", "firefighter", "writer", "gardener", "teacher"], accepted: ["gardener"], sample: "gardener", svg: ART.jobCard('🧑‍🌾', 'GARDENER', '#dcfce7', '#15803d') },
+  { id: 61, skill: "WRITING", test: 1, part: "Part I • Look & Write Words", type: "write_word", prompt: "61. Look at the clue and write the job word (starts with \"t...\"):", wordBank: ["reporter", "firefighter", "writer", "gardener", "teacher"], accepted: ["teacher"], sample: "teacher", svg: ART.jobCard('👩‍🏫', 'TEACHER', '#fef3c7', '#b45309') },
+  { id: 62, skill: "WRITING", test: 1, part: "Part I • Look & Write Words", type: "write_word", prompt: "62. Look at the clue and write the job word (starts with \"w...\"):", wordBank: ["reporter", "firefighter", "writer", "gardener", "teacher"], accepted: ["writer"], sample: "writer", svg: ART.jobCard('✍️', 'WRITER', '#f3e8ff', '#7c3aed') },
+  { id: 63, skill: "WRITING", test: 1, part: "Part II • Reorder Words", type: "reorder", prompt: "63. Reorder the words to make a correct sentence:", words: ["downstairs", "the library.", "Go", "and turn left", "to"], accepted: ["go downstairs and turn left to the library", "go downstairs and turn left to the library."], sample: "Go downstairs and turn left to the library." },
+  { id: 64, skill: "WRITING", test: 1, part: "Part II • Reorder Words", type: "reorder", prompt: "64. Reorder the words to make a correct sentence:", words: ["useful.", "She", "doing projects", "thinks", "is"], accepted: ["she thinks doing projects is useful", "she thinks doing projects is useful."], sample: "She thinks doing projects is useful." },
+  { id: 65, skill: "WRITING", test: 1, part: "Part II • Reorder Words", type: "reorder", prompt: "65. Reorder the words to make a correct sentence:", words: ["bookcase.", "The picture", "is", "the", "above"], accepted: ["the picture is above the bookcase", "the picture is above the bookcase."], sample: "The picture is above the bookcase." },
+  { id: 66, skill: "WRITING", test: 1, part: "Part III • Write the Answer", type: "write_qa", prompt: "66. Look at the picture and answer: \"What did you do at the weekend?\"", accepted: ["we played football", "we played football.", "i played football", "i played football.", "they played football", "they played football."], sample: "We played football.", svg: ART.playFootball() },
+  { id: 67, skill: "WRITING", test: 1, part: "Part III • Write the Answer", type: "write_qa", prompt: "67. Look at the picture and answer: \"What does he like doing in his free time?\"", accepted: ["he likes riding a bike", "he likes riding a bike.", "he likes riding his bike", "he likes riding his bike."], sample: "He likes riding a bike.", svg: ART.rideBike() },
+  { id: 68, skill: "WRITING", test: 2, part: "Part I • Look & Write Words", type: "write_word", prompt: "68. Write the matching job list for: 1. Hospital care  2. News reporting  3. Firefighting:", wordBank: ["doctor, reporter, firefighter", "gardener, writer, teacher", "artist, pilot, singer"], accepted: ["doctor, reporter, firefighter"], sample: "doctor, reporter, firefighter", svg: ART.jobCard('🩺', 'DOCTOR', '#e0f2fe', '#0284c7') },
+  { id: 69, skill: "WRITING", test: 2, part: "Part I • Look & Write Words", type: "write_word", prompt: "69. Look at the clue and write the job word (starts with \"g...\"):", wordBank: ["doctor", "reporter", "gardener", "writer", "firefighter"], accepted: ["gardener"], sample: "gardener", svg: ART.jobCard('🧑‍🌾', 'GARDENER', '#dcfce7', '#15803d') },
+  { id: 70, skill: "WRITING", test: 2, part: "Part II • Reorder Words", type: "reorder", prompt: "70. Reorder the words to make a correct sentence:", words: ["reading", "likes", "She", "storybooks", "in her", "free time."], accepted: ["she likes reading storybooks in her free time", "she likes reading storybooks in her free time."], sample: "She likes reading storybooks in her free time." },
+  { id: 71, skill: "WRITING", test: 2, part: "Part II • Reorder Words", type: "reorder", prompt: "71. Reorder the words to make a correct sentence:", words: ["crayons", "Where", "are", "the", "on the", "desk?"], accepted: ["where are the crayons on the desk", "where are the crayons on the desk?"], sample: "Where are the crayons on the desk?" },
+  { id: 72, skill: "WRITING", test: 2, part: "Part II • Reorder Words", type: "reorder", prompt: "72. Reorder the words to make a correct sentence:", words: ["the way", "tell me", "Could you", "to the art room?"], accepted: ["could you tell me the way to the art room", "could you tell me the way to the art room?"], sample: "Could you tell me the way to the art room?" },
+  { id: 73, skill: "WRITING", test: 2, part: "Part III • Write the Answer", type: "write_qa", prompt: "73. Look at the picture and answer: \"What does she like doing in her free time?\"", accepted: ["she likes playing the violin", "she likes playing the violin."], sample: "She likes playing the violin.", svg: ART.playViolin() },
+  { id: 74, skill: "WRITING", test: 2, part: "Part III • Write the Answer", type: "write_qa", prompt: "74. Look at the picture and answer: \"What did they do yesterday?\"", accepted: ["they went for a walk", "they went for a walk."], sample: "They went for a walk.", svg: ART.goForWalk() },
+  { id: 75, skill: "WRITING", test: 3, part: "Part I • Look & Write Words", type: "write_word", prompt: "75. Look at the picture and write the free-time activity:", wordBank: ["play football", "surf the internet", "play chess", "watch TV", "listen to music"], accepted: ["play chess"], sample: "play chess", svg: ART.playChess() },
+  { id: 76, skill: "WRITING", test: 3, part: "Part I • Look & Write Words", type: "write_word", prompt: "76. Look at the picture and write the free-time activity:", wordBank: ["play football", "surf the internet", "play chess", "watch TV", "listen to music"], accepted: ["listen to music"], sample: "listen to music", svg: ART.listenMusic() },
+  { id: 77, skill: "WRITING", test: 3, part: "Part II • Reorder Words", type: "reorder", prompt: "77. Reorder the words to make a correct question:", words: ["in", "Do", "live", "you", "the countryside?"], accepted: ["do you live in the countryside", "do you live in the countryside?"], sample: "Do you live in the countryside?" },
+  { id: 78, skill: "WRITING", test: 3, part: "Part II • Reorder Words", type: "reorder", prompt: "78. Reorder the words to make a correct question:", words: ["to be", "Why", "he", "a firefighter?", "would like"], accepted: ["why would he like to be a firefighter", "why would he like to be a firefighter?"], sample: "Why would he like to be a firefighter?" },
+  { id: 79, skill: "SPEAKING", test: 1, part: "Part 1 • Interview", type: "speaking", prompt: "79. Teacher Interview: \"What’s your name? Where do you live? What’s your address?\"", script: "What is your name? Where do you live? What is your address?", sample: "I’m Lan. I live in a house in Hoc Mon. My address is 18 Quang Trung Street.", svg: ART.speakingFloorMap1() },
+  { id: 80, skill: "SPEAKING", test: 1, part: "Part 2 • Look & Answer (School Map)", type: "speaking", prompt: "80. Look at the school map: \"1. Where’s the art room?  2. Where’s the music room?\"", script: "Look at the school map. Where is the art room? Where is the music room?", sample: "1. The art room is on the second floor.  2. The music room is on the first floor.", svg: ART.speakingFloorMap1() },
+  { id: 81, skill: "SPEAKING", test: 1, part: "Part 2 • Look & Answer (Directions)", type: "speaking", prompt: "81. From the computer room: \"Could you tell me the way to the library?\"", script: "Could you tell me the way to the library?", sample: "Go downstairs to the ground floor. The library is there.", svg: ART.speakingFloorMap1() },
+  { id: 82, skill: "SPEAKING", test: 1, part: "Part 3 • Free Talk Q&A", type: "speaking", prompt: "82. Future Job Q&A: \"1. What would you like to be in the future?  2. Why?\"", script: "What would you like to be in the future? Why?", sample: "1. I’d like to be a reporter.  2. Because I’d like to report news.", svg: ART.jobCard('🎙️', 'REPORTER', '#eff6ff', '#1d4ed8') },
+  { id: 83, skill: "SPEAKING", test: 1, part: "Part 1 • Interview", type: "speaking", prompt: "83. Hobbies & Sports: \"What’s your favourite sport? What do you like doing at weekends?\"", script: "What is your favourite sport? What do you like doing at weekends?", sample: "My favourite sport is badminton. At weekends, I like playing chess and reading books.", svg: ART.playChess() },
+  { id: 84, skill: "SPEAKING", test: 2, part: "Part 1 • Interview", type: "speaking", prompt: "84. Teacher Interview: \"What nationality are you? Do you live in a tower? Do you like chicken?\"", script: "What nationality are you? Do you live in a tower? Do you like chicken?", sample: "I’m Vietnamese. No, I don’t. Yes, I do.", svg: ART.speakingFloorMap2() },
+  { id: 85, skill: "SPEAKING", test: 2, part: "Part 2 • Look & Describe (Jobs)", type: "speaking", prompt: "85. Look at Picture 1: \"What would he / she like to be in the future?\"", script: "Look at Picture 1. What would he or she like to be in the future?", sample: "He’d like to be a gardener. She’d like to be a writer.", svg: ART.jobCard('🧑‍🌾', 'GARDENER', '#dcfce7', '#15803d') },
+  { id: 86, skill: "SPEAKING", test: 2, part: "Part 2 • Look & Describe (Free Time)", type: "speaking", prompt: "86. Look at Picture 2: \"What does Minh / Hoa like doing in his/her free time?\"", script: "Look at Picture 2. What does Minh or Hoa like doing in his or her free time?", sample: "Minh likes surfing the internet. Hoa likes watering the flowers.", svg: ART.surfInternet() },
+  { id: 87, skill: "SPEAKING", test: 2, part: "Part 2 • Look & Describe (School Rooms)", type: "speaking", prompt: "87. Look at the building: \"Where is the art room? Where is the gym?\"", script: "Look at the building. Where is the art room? Where is the gym?", sample: "The art room is on the second floor. The gym is on the ground floor.", svg: ART.speakingFloorMap2() },
+  { id: 88, skill: "SPEAKING", test: 2, part: "Part 3 • Free Talk Q&A", type: "speaking", prompt: "88. Weekend Trip: \"1. Were you at the funfair yesterday?  2. What did you do there?\"", script: "Were you at the funfair yesterday? What did you do there?", sample: "Yes, I was. I played games and ate ice cream with my friends.", svg: ART.jobCard('🎡', 'FUNFAIR', '#fef3c7', '#d97706') },
+  { id: 89, skill: "SPEAKING", test: 3, part: "Part 1 • Interview", type: "speaking", prompt: "89. Teacher Interview: \"What grade are you in? Where do you live? What’s your nationality?\"", script: "What grade are you in? Where do you live? What’s your nationality?", sample: "I’m in Grade 5. I live in Ho Chi Minh City. I’m Vietnamese.", svg: ART.speakingSchoolScene() },
+  { id: 90, skill: "SPEAKING", test: 3, part: "Part 2 • Look & Describe (Picture 1)", type: "speaking", prompt: "90. Look at Picture 1: \"What would he / she like to be? Why?\"", script: "Look at Picture 1. What would he or she like to be? Why?", sample: "He’d like to be a firefighter. She’d like to be a reporter.", svg: ART.speakingSchoolScene() },
+  { id: 91, skill: "SPEAKING", test: 3, part: "Part 2 • Look & Describe (Picture 2)", type: "speaking", prompt: "91. Look at Picture 2: \"Where is the computer? Where is the picture?\"", script: "Look at Picture 2. Where is the computer? Where is the picture?", sample: "The computer is on the table. The picture is above the board.", svg: ART.speakingSchoolScene() },
+  { id: 92, skill: "SPEAKING", test: 3, part: "Part 2 • Look & Describe (Picture 3)", type: "speaking", prompt: "92. Look at Picture 3: \"What are the pupils doing?\"", script: "Look at Picture 3. What are the pupils doing?", sample: "They are solving maths problems and painting pictures.", svg: ART.speakingSchoolScene() },
+  { id: 93, skill: "SPEAKING", test: 3, part: "Part 3 • Free Talk Q&A", type: "speaking", prompt: "93. School Activities Q&A: \"1. What school activity do you like?  2. Why?\"", script: "What school activity do you like? Why?", sample: "I like solving maths problems because I think it’s fun and interesting.", svg: ART.solveMaths() }
 ];
 
-let state = {
+const BY_SKILL = {
+  LISTENING: QUESTIONS.filter(q => q.skill === 'LISTENING'),
+  READING: QUESTIONS.filter(q => q.skill === 'READING'),
+  WRITING: QUESTIONS.filter(q => q.skill === 'WRITING'),
+  SPEAKING: QUESTIONS.filter(q => q.skill === 'SPEAKING')
+};
+
+const state = {
   skillFilter: 'ALL',
   testFilter: 'ALL',
   randomTestMode: false,
@@ -1501,12 +603,38 @@ let state = {
   results: {},
   reorderPlaced: [],
   teamA: 0,
-  teamB: 0
+  teamB: 0,
+  externalAudioUrl: null
 };
+
+let dotsDirty = true;
+let dotButtons = [];
+let cachedVoices = null;
+
+function getEnglishVoice() {
+  if (!('speechSynthesis' in window)) return null;
+  if (!cachedVoices || !cachedVoices.length) {
+    cachedVoices = window.speechSynthesis.getVoices();
+  }
+  return cachedVoices.find(v => v.lang.includes('en-GB'))
+    || cachedVoices.find(v => v.lang.includes('en-US'))
+    || cachedVoices.find(v => v.lang.startsWith('en'))
+    || null;
+}
+if ('speechSynthesis' in window && speechSynthesis.onvoiceschanged !== undefined) {
+  speechSynthesis.onvoiceschanged = () => { cachedVoices = window.speechSynthesis.getVoices(); };
+}
 
 const btnMenuToggle = document.getElementById('btnMenuToggle');
 const dropdownPanel = document.getElementById('dropdownPanel');
 const menuWrapper = document.getElementById('menuWrapper');
+const stageContainer = document.getElementById('stageContainer');
+const dotsContainer = document.getElementById('dotsContainer');
+const studentScoreEl = document.getElementById('studentScore');
+const scoreTeamAEl = document.getElementById('scoreTeamA');
+const scoreTeamBEl = document.getElementById('scoreTeamB');
+const btnPrev = document.getElementById('btnPrev');
+const btnNext = document.getElementById('btnNext');
 
 btnMenuToggle.addEventListener('click', (e) => {
   e.stopPropagation();
@@ -1517,19 +645,21 @@ document.addEventListener('click', (e) => {
 });
 
 function pickRandomN(arr, n) {
-  const copy = [...arr];
+  const copy = arr.slice();
   for (let i = copy.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [copy[i], copy[j]] = [copy[j], copy[i]];
+    const j = (Math.random() * (i + 1)) | 0;
+    const tmp = copy[i];
+    copy[i] = copy[j];
+    copy[j] = tmp;
   }
   return copy.slice(0, n);
 }
 
 function startRandomTest30() {
   stopSpeech();
-  const l10 = pickRandomN(QUESTIONS.filter(q => q.skill === 'LISTENING'), 10);
-  const r10 = pickRandomN(QUESTIONS.filter(q => q.skill === 'READING'), 10);
-  const w10 = pickRandomN(QUESTIONS.filter(q => q.skill === 'WRITING'), 10);
+  const l10 = pickRandomN(BY_SKILL.LISTENING, 10);
+  const r10 = pickRandomN(BY_SKILL.READING, 10);
+  const w10 = pickRandomN(BY_SKILL.WRITING, 10);
   state.randomTestMode = true;
   state.skillFilter = 'ALL';
   state.testFilter = 'RANDOM30';
@@ -1537,6 +667,7 @@ function startRandomTest30() {
   state.currentIndex = 0;
   state.reorderPlaced = [];
   state.results = {};
+  dotsDirty = true;
   document.querySelectorAll('#skillTabs .skill-tab').forEach(t => t.classList.remove('active'));
   document.querySelectorAll('#testTabs .test-pill').forEach(p => p.classList.remove('active'));
   updateFilterBadge();
@@ -1544,21 +675,21 @@ function startRandomTest30() {
   renderAll();
 }
 
-let activeUtterance = null;
+let speechTimer = null;
 function stopSpeech() {
+  if (speechTimer) { clearTimeout(speechTimer); speechTimer = null; }
   if ('speechSynthesis' in window) window.speechSynthesis.cancel();
-  document.querySelectorAll('.btn-play').forEach(b => b.classList.remove('playing'));
+  const playingBtn = stageContainer.querySelector('.btn-play.playing');
+  if (playingBtn) playingBtn.classList.remove('playing');
 }
 
 function speakQuestion(q, rate = 1.0, repeat = false) {
   stopSpeech();
   const text = q.script || q.prompt;
   if (!('speechSynthesis' in window)) return;
+  const enVoice = getEnglishVoice();
   const playOnce = (onEndCb) => {
     const u = new SpeechSynthesisUtterance(text);
-    activeUtterance = u;
-    const voices = window.speechSynthesis.getVoices();
-    const enVoice = voices.find(v => v.lang.includes('en-GB')) || voices.find(v => v.lang.includes('en-US')) || voices.find(v => v.lang.startsWith('en'));
     if (enVoice) u.voice = enVoice;
     u.lang = 'en-GB';
     u.rate = rate;
@@ -1568,10 +699,11 @@ function speakQuestion(q, rate = 1.0, repeat = false) {
     u.onerror = () => { if (btn) btn.classList.remove('playing'); };
     window.speechSynthesis.speak(u);
   };
-  setTimeout(() => {
-    if (repeat) playOnce(() => setTimeout(() => playOnce(null), 650));
+  speechTimer = setTimeout(() => {
+    speechTimer = null;
+    if (repeat) playOnce(() => { speechTimer = setTimeout(() => playOnce(null), 650); });
     else playOnce(null);
-  }, 60);
+  }, 40);
 }
 
 function normalizeStr(s) {
@@ -1581,15 +713,22 @@ function normalizeStr(s) {
 function applyFilters() {
   stopSpeech();
   state.randomTestMode = false;
-  let list = QUESTIONS.filter(q => {
-    const matchSkill = state.skillFilter === 'ALL' || q.skill === state.skillFilter;
-    const matchTest = state.testFilter === 'ALL' || String(q.test) === state.testFilter;
-    return matchSkill && matchTest;
-  });
-  if (state.shuffle) list = [...list].sort(() => Math.random() - 0.5);
+  const source = state.skillFilter === 'ALL' ? QUESTIONS : BY_SKILL[state.skillFilter];
+  let list = state.testFilter === 'ALL'
+    ? source.slice()
+    : source.filter(q => String(q.test) === state.testFilter);
+  if (state.shuffle) {
+    for (let i = list.length - 1; i > 0; i--) {
+      const j = (Math.random() * (i + 1)) | 0;
+      const tmp = list[i];
+      list[i] = list[j];
+      list[j] = tmp;
+    }
+  }
   state.filteredList = list;
   state.currentIndex = 0;
   state.reorderPlaced = [];
+  dotsDirty = true;
   updateFilterBadge();
   dropdownPanel.classList.remove('open');
   renderAll();
@@ -1607,48 +746,72 @@ function updateFilterBadge() {
 }
 
 function updateScoreHeader() {
-  const activeIds = new Set(state.filteredList.map(q => q.id));
-  const okCount = Object.entries(state.results).filter(([id, r]) => activeIds.has(Number(id)) && r.correct).length;
-  document.getElementById('studentScore').textContent = `${okCount}/${state.filteredList.length}`;
-  document.getElementById('scoreTeamA').textContent = state.teamA;
-  document.getElementById('scoreTeamB').textContent = state.teamB;
+  let okCount = 0;
+  for (let i = 0; i < state.filteredList.length; i++) {
+    const res = state.results[state.filteredList[i].id];
+    if (res && res.correct) okCount++;
+  }
+  studentScoreEl.textContent = `${okCount}/${state.filteredList.length}`;
+  scoreTeamAEl.textContent = state.teamA;
+  scoreTeamBEl.textContent = state.teamB;
 }
 
 function renderDots() {
-  const container = document.getElementById('dotsContainer');
-  container.innerHTML = '';
-  state.filteredList.forEach((q, idx) => {
-    const btn = document.createElement('button');
-    btn.className = 'q-dot';
-    if (idx === state.currentIndex) btn.classList.add('current');
-    if (state.results[q.id]) btn.classList.add(state.results[q.id].correct ? 'done-ok' : 'done-bad');
-    btn.textContent = state.randomTestMode ? (idx + 1) : q.id;
-    btn.addEventListener('click', () => {
-      stopSpeech();
-      state.currentIndex = idx;
-      state.reorderPlaced = [];
-      renderAll();
+  if (dotsDirty) {
+    const frag = document.createDocumentFragment();
+    dotButtons = [];
+    state.filteredList.forEach((q, idx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'q-dot';
+      btn.dataset.dotIdx = String(idx);
+      btn.textContent = state.randomTestMode ? (idx + 1) : q.id;
+      dotButtons.push(btn);
+      frag.appendChild(btn);
     });
-    container.appendChild(btn);
-  });
+    dotsContainer.replaceChildren(frag);
+    dotsDirty = false;
+  }
+  for (let i = 0; i < dotButtons.length; i++) {
+    const btn = dotButtons[i];
+    const q = state.filteredList[i];
+    const saved = state.results[q.id];
+    let cls = 'q-dot';
+    if (i === state.currentIndex) cls += ' current';
+    if (saved) cls += saved.correct ? ' done-ok' : ' done-bad';
+    if (btn.className !== cls) btn.className = cls;
+  }
 }
 
+dotsContainer.addEventListener('click', (e) => {
+  const btn = e.target.closest('[data-dot-idx]');
+  if (!btn) return;
+  const idx = Number(btn.dataset.dotIdx);
+  if (idx === state.currentIndex) return;
+  stopSpeech();
+  state.currentIndex = idx;
+  state.reorderPlaced = [];
+  renderAll();
+});
+
 function renderStage() {
-  const stage = document.getElementById('stageContainer');
   const list = state.filteredList;
-  if (!list.length) { stage.innerHTML = `<div class="passage-box">No questions match this filter.</div>`; return; }
+  if (!list.length) {
+    stageContainer.innerHTML = `<div class="passage-box">No questions match this filter.</div>`;
+    return;
+  }
   const q = list[state.currentIndex];
   const saved = state.results[q.id];
   const letters = ['A', 'B', 'C'];
 
-  let audioHtml = (q.skill === 'LISTENING' || q.skill === 'SPEAKING') ? `
+  const audioHtml = (q.skill === 'LISTENING' || q.skill === 'SPEAKING') ? `
     <div class="audio-controls">
       <button class="btn-play" id="btnPlayMain">▶ Play Audio (1x)</button>
       <button class="btn-secondary" id="btnPlayRepeat">🔁 Listen Again (2x)</button>
       <button class="btn-secondary" id="btnPlaySlow">🐢 Slow (0.72x)</button>
     </div>` : '';
 
-  let passageHtml = q.passage ? `
+  const passageHtml = q.passage ? `
     <div class="passage-box">
       <strong class="passage-lbl">📖 Reading Passage (Test ${q.test})</strong>
       ${q.passage}
@@ -1683,15 +846,15 @@ function renderStage() {
         <div class="speaking-visual">${q.svg}</div>
         <div class="writing-area">
           <strong>💡 Word Bank:</strong>
-          <div class="word-bank">${q.wordBank.map(w => `<button class="word-chip" data-bank-word="${w}">${w}</button>`).join('')}</div>
+          <div class="word-bank">${q.wordBank.map(w => `<button type="button" class="word-chip" data-bank-word="${w}">${w}</button>`).join('')}</div>
           <div class="input-row">
             <input type="text" class="text-input" id="writeWordInput" placeholder="Type your answer..." value="${val}" />
-            <button class="btn-check" id="btnCheckWrite">✔ Check</button>
+            <button type="button" class="btn-check" id="btnCheckWrite">✔ Check</button>
           </div>
         </div>
       </div>`;
   } else if (q.type === 'reorder') {
-    if (saved && state.reorderPlaced.length === 0 && saved.placedIndices) state.reorderPlaced = [...saved.placedIndices];
+    if (saved && state.reorderPlaced.length === 0 && saved.placedIndices) state.reorderPlaced = saved.placedIndices.slice();
     bodyHtml = `
       <div class="writing-area">
         <strong>👆 Tap the word tiles in order:</strong>
@@ -1700,10 +863,10 @@ function renderStage() {
             ? '<span style="color:#94a3b8; font-weight:600;">Tap words below...</span>'
             : state.reorderPlaced.map((wIdx, pos) => `<span class="placed-chip" data-placed-pos="${pos}">${q.words[wIdx]}</span>`).join('')}
         </div>
-        <div class="word-bank">${q.words.map((w, wIdx) => `<button class="word-chip ${state.reorderPlaced.includes(wIdx) ? 'used' : ''}" data-word-idx="${wIdx}">${w}</button>`).join('')}</div>
+        <div class="word-bank">${q.words.map((w, wIdx) => `<button type="button" class="word-chip ${state.reorderPlaced.includes(wIdx) ? 'used' : ''}" data-word-idx="${wIdx}">${w}</button>`).join('')}</div>
         <div class="input-row">
-          <button class="btn-secondary" id="btnClearReorder">↺ Clear</button>
-          <button class="btn-check" id="btnCheckReorder">✔ Check Sentence</button>
+          <button type="button" class="btn-secondary" id="btnClearReorder">↺ Clear</button>
+          <button type="button" class="btn-check" id="btnCheckReorder">✔ Check Sentence</button>
         </div>
       </div>`;
   } else if (q.type === 'write_qa') {
@@ -1715,7 +878,7 @@ function renderStage() {
           <strong>✍️ Write a complete sentence:</strong>
           <div class="input-row">
             <input type="text" class="text-input" id="writeQaInput" placeholder="Type your sentence..." value="${val}" />
-            <button class="btn-check" id="btnCheckQa">✔ Check</button>
+            <button type="button" class="btn-check" id="btnCheckQa">✔ Check</button>
           </div>
         </div>
       </div>`;
@@ -1729,8 +892,8 @@ function renderStage() {
             <p>Have a student answer aloud using the visual prompt, then mark score or view sample answer.</p>
           </div>
           <div class="input-row">
-            <button class="btn-check" id="btnSpeakPass">🌟 Great (+1 Score)</button>
-            <button class="btn-secondary" id="btnSpeakToggleSample">💡 Sample Answer</button>
+            <button type="button" class="btn-check" id="btnSpeakPass">🌟 Great (+1 Score)</button>
+            <button type="button" class="btn-secondary" id="btnSpeakToggleSample">💡 Sample Answer</button>
           </div>
         </div>
       </div>`;
@@ -1745,7 +908,7 @@ function renderStage() {
     ? `<strong>🎧 Script / Prompt:</strong> "${q.script}"<br/><strong>🔑 Answer / Sample:</strong> ${keyReveal}`
     : `<strong>🔑 Answer / Sample:</strong> ${keyReveal}`;
 
-  stage.innerHTML = `
+  stageContainer.innerHTML = `
     <div class="q-meta-row">
       <div class="badges">
         <span class="tag tag-skill">${q.skill}</span>
@@ -1773,36 +936,37 @@ function attachStageListeners(q) {
   if (btnRep) btnRep.addEventListener('click', () => speakQuestion(q, 1.0, true));
   if (btnSlow) btnSlow.addEventListener('click', () => speakQuestion(q, 0.72, false));
 
-  document.querySelectorAll('[data-opt-idx]').forEach(card => {
-    card.addEventListener('click', () => {
-      const idx = Number(card.getAttribute('data-opt-idx'));
-      state.results[q.id] = { correct: idx === q.answer, userChoice: idx };
-      renderAll();
+  if (q.type === 'mcq' || q.type === 'mcq_text' || q.type === 'tf') {
+    stageContainer.querySelectorAll('[data-opt-idx]').forEach(card => {
+      card.addEventListener('click', () => {
+        const idx = Number(card.dataset.optIdx);
+        state.results[q.id] = { correct: idx === q.answer, userChoice: idx };
+        renderAll();
+      });
     });
-  });
+    return;
+  }
 
   if (q.type === 'write_word') {
     const inp = document.getElementById('writeWordInput');
-    document.querySelectorAll('[data-bank-word]').forEach(btn => {
-      btn.addEventListener('click', () => { inp.value = btn.getAttribute('data-bank-word'); });
+    stageContainer.querySelectorAll('[data-bank-word]').forEach(btn => {
+      btn.addEventListener('click', () => { inp.value = btn.dataset.bankWord; });
     });
     document.getElementById('btnCheckWrite').addEventListener('click', () => {
       const val = inp.value;
       state.results[q.id] = { correct: q.accepted.includes(normalizeStr(val)), userChoice: val };
       renderAll();
     });
-  }
-
-  if (q.type === 'reorder') {
-    document.querySelectorAll('[data-word-idx]').forEach(btn => {
+  } else if (q.type === 'reorder') {
+    stageContainer.querySelectorAll('[data-word-idx]').forEach(btn => {
       btn.addEventListener('click', () => {
-        const wIdx = Number(btn.getAttribute('data-word-idx'));
+        const wIdx = Number(btn.dataset.wordIdx);
         if (!state.reorderPlaced.includes(wIdx)) { state.reorderPlaced.push(wIdx); renderStage(); }
       });
     });
-    document.querySelectorAll('[data-placed-pos]').forEach(chip => {
+    stageContainer.querySelectorAll('[data-placed-pos]').forEach(chip => {
       chip.addEventListener('click', () => {
-        state.reorderPlaced.splice(Number(chip.getAttribute('data-placed-pos')), 1);
+        state.reorderPlaced.splice(Number(chip.dataset.placedPos), 1);
         renderStage();
       });
     });
@@ -1811,21 +975,17 @@ function attachStageListeners(q) {
     });
     document.getElementById('btnCheckReorder').addEventListener('click', () => {
       const built = state.reorderPlaced.map(i => q.words[i]).join(' ');
-      state.results[q.id] = { correct: q.accepted.includes(normalizeStr(built)), userChoice: built, placedIndices: [...state.reorderPlaced] };
+      state.results[q.id] = { correct: q.accepted.includes(normalizeStr(built)), userChoice: built, placedIndices: state.reorderPlaced.slice() };
       renderAll();
     });
-  }
-
-  if (q.type === 'write_qa') {
+  } else if (q.type === 'write_qa') {
     const inp = document.getElementById('writeQaInput');
     document.getElementById('btnCheckQa').addEventListener('click', () => {
       const val = inp.value;
       state.results[q.id] = { correct: q.accepted.includes(normalizeStr(val)), userChoice: val };
       renderAll();
     });
-  }
-
-  if (q.type === 'speaking') {
+  } else if (q.type === 'speaking') {
     document.getElementById('btnSpeakPass').addEventListener('click', () => {
       state.results[q.id] = { correct: true, userChoice: 'Completed' };
       renderAll();
@@ -1841,8 +1001,8 @@ function renderAll() {
   updateScoreHeader();
   renderDots();
   renderStage();
-  document.getElementById('btnPrev').disabled = state.currentIndex === 0;
-  document.getElementById('btnNext').disabled = state.currentIndex >= state.filteredList.length - 1;
+  btnPrev.disabled = state.currentIndex === 0;
+  btnNext.disabled = state.currentIndex >= state.filteredList.length - 1;
 }
 
 document.getElementById('btnRandomTest').addEventListener('click', startRandomTest30);
@@ -1850,7 +1010,7 @@ document.querySelectorAll('#skillTabs .skill-tab').forEach(tab => {
   tab.addEventListener('click', () => {
     document.querySelectorAll('#skillTabs .skill-tab').forEach(t => t.classList.remove('active'));
     tab.classList.add('active');
-    state.skillFilter = tab.getAttribute('data-skill');
+    state.skillFilter = tab.dataset.skill;
     applyFilters();
   });
 });
@@ -1858,7 +1018,7 @@ document.querySelectorAll('#testTabs .test-pill').forEach(pill => {
   pill.addEventListener('click', () => {
     document.querySelectorAll('#testTabs .test-pill').forEach(p => p.classList.remove('active'));
     pill.classList.add('active');
-    state.testFilter = pill.getAttribute('data-test');
+    state.testFilter = pill.dataset.test;
     applyFilters();
   });
 });
@@ -1875,32 +1035,37 @@ document.getElementById('btnShowKey').addEventListener('click', (e) => {
   dropdownPanel.classList.remove('open');
   renderStage();
 });
-document.getElementById('btnTeamA').addEventListener('click', () => { state.teamA += 10; updateScoreHeader(); });
-document.getElementById('btnTeamB').addEventListener('click', () => { state.teamB += 10; updateScoreHeader(); });
+document.getElementById('btnTeamA').addEventListener('click', () => { state.teamA += 10; scoreTeamAEl.textContent = state.teamA; });
+document.getElementById('btnTeamB').addEventListener('click', () => { state.teamB += 10; scoreTeamBEl.textContent = state.teamB; });
 document.getElementById('btnResetScores').addEventListener('click', () => {
-  state.teamA = 0; state.teamB = 0; updateScoreHeader(); dropdownPanel.classList.remove('open');
+  state.teamA = 0; state.teamB = 0; scoreTeamAEl.textContent = '0'; scoreTeamBEl.textContent = '0'; dropdownPanel.classList.remove('open');
 });
 document.getElementById('btnLoadAudio').addEventListener('click', () => document.getElementById('audioFileInput').click());
 document.getElementById('audioFileInput').addEventListener('change', (e) => {
   const file = e.target.files[0];
   if (file) {
-    document.getElementById('externalAudioPlayer').src = URL.createObjectURL(file);
+    if (state.externalAudioUrl) URL.revokeObjectURL(state.externalAudioUrl);
+    state.externalAudioUrl = URL.createObjectURL(file);
+    document.getElementById('externalAudioPlayer').src = state.externalAudioUrl;
     document.getElementById('externalAudioBar').style.display = 'flex';
   }
 });
-document.getElementById('btnPrev').addEventListener('click', () => {
+btnPrev.addEventListener('click', () => {
   if (state.currentIndex > 0) { stopSpeech(); state.currentIndex--; state.reorderPlaced = []; renderAll(); }
 });
-document.getElementById('btnNext').addEventListener('click', () => {
+btnNext.addEventListener('click', () => {
   if (state.currentIndex < state.filteredList.length - 1) { stopSpeech(); state.currentIndex++; state.reorderPlaced = []; renderAll(); }
 });
 document.addEventListener('keydown', (e) => {
-  if (e.target.tagName === 'INPUT') return;
-  if (e.key === 'ArrowRight') document.getElementById('btnNext').click();
-  if (e.key === 'ArrowLeft') document.getElementById('btnPrev').click();
-  if (e.key === ' ') { const btn = document.getElementById('btnPlayMain'); if (btn) { e.preventDefault(); btn.click(); } }
-  if (['1', '2', '3'].includes(e.key)) {
-    const cards = document.querySelectorAll('[data-opt-idx]');
+  const tag = e.target.tagName;
+  if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+  if (e.key === 'ArrowRight') btnNext.click();
+  else if (e.key === 'ArrowLeft') btnPrev.click();
+  else if (e.key === ' ') {
+    const btn = document.getElementById('btnPlayMain');
+    if (btn) { e.preventDefault(); btn.click(); }
+  } else if (e.key === '1' || e.key === '2' || e.key === '3') {
+    const cards = stageContainer.querySelectorAll('[data-opt-idx]');
     const idx = Number(e.key) - 1;
     if (cards[idx]) cards[idx].click();
   }
