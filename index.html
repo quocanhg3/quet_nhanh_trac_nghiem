@@ -328,7 +328,6 @@
             animation: popIn 0.25s ease;
         }
 
-        /* Paywall / Account Modal nâng cấp với Tab Đăng nhập & Form Đăng ký mua tài khoản */
         .paywall-box {
             background: #ffffff;
             width: 100%;
@@ -428,7 +427,6 @@
             display: block;
         }
 
-        /* Bảng gói tài khoản & Thông tin thanh toán */
         .pricing-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
@@ -844,7 +842,6 @@
 
     <main id="app-content"></main>
 
-    <!-- POPUP CHỌN BẢN MARATHON KHI NHẤN "ÔN TẬP" Ở FIRST SEMESTER REVIEW -->
     <div id="marathon-selector-modal" class="custom-modal" onclick="closeMarathonSelector()">
         <div class="selector-box" onclick="event.stopPropagation()">
             <div class="selector-header">
@@ -855,7 +852,6 @@
         </div>
     </div>
 
-    <!-- POPUP THÔNG BÁO YÊU CẦU ĐĂNG NHẬP & FORM ĐĂNG KÝ MUA TÀI KHOẢN -->
     <div id="paywall-modal" class="custom-modal" onclick="closePaywall()">
         <div class="paywall-box" onclick="event.stopPropagation()">
             <button class="paywall-top-close" onclick="closePaywall()" title="Đóng">×</button>
@@ -866,7 +862,6 @@
                 Vui lòng <strong>đăng nhập</strong> hoặc <strong>đăng ký mua tài khoản VIP</strong> bên dưới!
             </p>
 
-            <!-- Thanh chuyển đổi 2 tab: Đăng ký mua tài khoản | Đăng nhập tài khoản VIP -->
             <div class="modal-tabs">
                 <button type="button" class="modal-tab-btn active" id="tab-btn-register" onclick="switchPaywallTab('register')">
                     📝 Đăng ký &amp; Mua tài khoản
@@ -876,7 +871,6 @@
                 </button>
             </div>
 
-            <!-- TAB 1: FORM ĐĂNG KÝ & THÔNG TIN MUA TÀI KHOẢN -->
             <div class="tab-panel active" id="tab-panel-register">
                 <div class="pricing-grid">
                     <div class="plan-card selected" onclick="selectPlan(this, 'Gói Tài Khoản VIP (49.000đ)')">
@@ -934,7 +928,6 @@
                 </form>
             </div>
 
-            <!-- TAB 2: ĐĂNG NHẬP BẰNG MÃ TÀI KHOẢN VIP -->
             <div class="tab-panel" id="tab-panel-login">
                 <div class="vip-login-box">
                     <label for="vip-code-input">Nhập mã kích hoạt tài khoản VIP đã được cấp:</label>
@@ -950,7 +943,7 @@
 
             <div class="paywall-actions">
                 <button type="button" class="btn-paywall-free" onclick="goToFreeMarathon()">
-                    🎁 Dùng thử miễn phí: First Semester Review (Bản V2 &amp; V3)
+                    🎁 Dùng thử miễn phí: First Semester Review (Game &amp; V2/V3)
                 </button>
                 <button type="button" class="btn-paywall-close" onclick="closePaywall()">Đóng thông báo</button>
             </div>
@@ -973,6 +966,13 @@
 
         const GRADE_5_MARATHON_VERSIONS = [
             {
+                title: "🎮 Global Success 5 - First Semester Review (Interactive Game)",
+                desc: "Game tương tác theo đề cương HK1 (Units 1–10): Trắc nghiệm, Kéo-thả & Ghép từ, Đúng/Sai, Điền từ & Speaking.",
+                url: "First_Semester_Global_Success_5_First_Semester_Review.html",
+                allowedForGuest: true,
+                isV3: true
+            },
+            {
                 title: "🔥 Global Success 5 - Mega Marathon (Bản 1)",
                 desc: "93 câu hỏi 4 kỹ năng (Listening, Reading, Writing, Speaking) + Random Test 30 câu.",
                 url: "First_Semester_Global_Success_5_Mega_Marathon.html",
@@ -991,7 +991,7 @@
                 desc: "93 câu hỏi 4 kỹ năng tích hợp hình ảnh PNG sắc nét (thư mục images) + Chế độ Đấu đôi 2 Đội + Random Test 30 câu.",
                 url: "First_Semester_Global_Success_5_Mega_Marathon-v3.html",
                 allowedForGuest: true,
-                isV3: true
+                isV3: false
             }
         ];
 
@@ -1035,7 +1035,6 @@
             const plan = document.getElementById('reg-plan').value;
             const note = document.getElementById('reg-note').value.trim();
 
-            // Lưu thông tin đăng ký vào localStorage để giáo viên/admin có thể kiểm tra nếu mở trên cùng máy
             const pendingList = JSON.parse(localStorage.getItem('gs_vip_registrations') || '[]');
             pendingList.push({
                 name,
@@ -1133,8 +1132,8 @@
             if (!isVipAuthenticated) {
                 html += `
                     <div class="guest-notice-banner">
-                        <p><span class="free-pill">MIỄN PHÍ TRẢI NGHIỆM</span> Tài khoản Khách hiện được mở khóa mục <strong>First Semester Review (Bản V2 &amp; Bản V3)</strong> ở cuối trang. Các mục khác yêu cầu đăng nhập và mua tài khoản.</p>
-                        <button class="login-prompt-btn" style="background:#f59e0b; color:#0f172a; border:none; padding:10px 18px; border-radius:12px; font-weight:700; cursor:pointer;" onclick="openMarathonSelector()">▶ Vào ôn tập ngay (V2 &amp; V3)</button>
+                        <p><span class="free-pill">MIỄN PHÍ TRẢI NGHIỆM</span> Tài khoản Khách hiện được mở khóa mục <strong>First Semester Review (Game &amp; V2/V3)</strong> ở cuối trang. Các mục khác yêu cầu đăng nhập và mua tài khoản.</p>
+                        <button class="login-prompt-btn" style="background:#f59e0b; color:#0f172a; border:none; padding:10px 18px; border-radius:12px; font-weight:700; cursor:pointer;" onclick="openMarathonSelector()">▶ Vào ôn tập ngay</button>
                     </div>
                 `;
             } else {
@@ -1177,7 +1176,6 @@
                     </div>`;
             }
 
-            // Card First Semester Review nằm tiếp theo ngay sau Unit 10
             const semPath = `exercises/lop${grade}/first-semester`;
             const subLocked = !isVipAuthenticated;
             const semVocabClick = subLocked ? `showPaywall('First Semester - Từ vựng Học kỳ 1')` : `openExercise('${semPath}-vocab.html')`;
@@ -1193,7 +1191,7 @@
                     <div>
                         <h3>
                             <span>🏆 First Semester Review</span>
-                            <span class="free-tag">${isVipAuthenticated ? '✅ Đầy đủ VIP' : '✅ Mở khóa V2 &amp; V3'}</span>
+                            <span class="free-tag">${isVipAuthenticated ? '✅ Đầy đủ VIP' : '✅ Mở khóa Game &amp; V2/V3'}</span>
                         </h3>
                         <div class="topic-list">
                             <div class="topic-btn" onclick="${semVocabClick}"><span>📖 Từ vựng Học kỳ 1</span><span>${subLocked ? '🔒' : '▶'}</span></div>
@@ -1202,7 +1200,7 @@
                         </div>
                     </div>
                     <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:15px;">
-                        <button class="card-btn" onclick="${semReviewClick}" style="background:#f59e0b; color:#0f172a;">▶ Ôn tập ${isVipAuthenticated ? '(V1, V2, V3)' : '(V2 &amp; V3)'}</button>
+                        <button class="card-btn" onclick="${semReviewClick}" style="background:#f59e0b; color:#0f172a;">▶ Ôn tập ${isVipAuthenticated ? '(Game &amp; V1–V3)' : '(Game &amp; V2–V3)'}</button>
                         <button class="card-btn" onclick="${semHardClick}" style="background:${subLocked ? '#2f3640' : '#1e293b'};">${subLocked ? '🔒 ' : ''}Thử thách</button>
                     </div>
                 </div>
