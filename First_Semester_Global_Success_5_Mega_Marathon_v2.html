@@ -85,7 +85,7 @@
     border-radius: 12px;
     padding: 5px 12px;
     display: flex; align-items: center; gap: 8px;
-    cursor: pointer; user-select: none; transition: 0.15s;
+    cursor: pointer; user-select: none; transition: all 0.2s ease;
   }
   .team-box:hover { background: rgba(255,255,255,0.28); transform: translateY(-1px); }
   .team-box span.lbl { font-weight: 800; font-size: 20px; }
@@ -93,6 +93,35 @@
     background: #fff; color: #1e3a8a; font-weight: 900; font-size: 24px;
     padding: 2px 12px; border-radius: 8px; min-width: 38px; text-align: center;
   }
+
+  .turn-badge-strip {
+    display: none;
+    align-items: center;
+    gap: 8px;
+    background: rgba(15, 23, 42, 0.45);
+    border: 2px solid #fde047;
+    padding: 4px 12px;
+    border-radius: 999px;
+    color: #fef08a;
+    font-size: 17px;
+    font-weight: 900;
+    cursor: pointer;
+    user-select: none;
+  }
+  .turn-badge-strip.show { display: inline-flex; }
+  .team-box.active-turn-a {
+    background: #2563eb !important;
+    border-color: #fde047 !important;
+    box-shadow: 0 0 0 3px #fde047, 0 6px 18px rgba(37, 99, 235, 0.5);
+    transform: scale(1.06);
+  }
+  .team-box.active-turn-b {
+    background: #ea580c !important;
+    border-color: #fde047 !important;
+    box-shadow: 0 0 0 3px #fde047, 0 6px 18px rgba(234, 88, 12, 0.5);
+    transform: scale(1.06);
+  }
+
   .menu-wrapper { position: relative; display: inline-block; }
   .menu-toggle-btn {
     background: #f59e0b;
@@ -323,6 +352,56 @@
   .q-dot.done-ok { background: var(--success); border-color: var(--success); color: #fff; }
   .q-dot.done-bad { background: var(--danger); border-color: var(--danger); color: #fff; }
 
+  @keyframes correctPop {
+    0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+    45% { transform: scale(1.03); box-shadow: 0 0 0 18px rgba(16, 185, 129, 0); }
+    100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+  }
+  @keyframes inputGlowOk {
+    0% { transform: scale(0.98); background-color: #ecfdf5; border-color: #10b981; }
+    50% { transform: scale(1.02); background-color: #d1fae5; border-color: #059669; box-shadow: 0 0 25px rgba(16, 185, 129, 0.55); }
+    100% { transform: scale(1); background-color: #d1fae5; border-color: #059669; }
+  }
+  .fx-correct-pop { animation: correctPop 0.55s cubic-bezier(0.22, 1, 0.36, 1); }
+  .fx-writing-ok {
+    animation: inputGlowOk 0.65s ease forwards !important;
+    background-color: #d1fae5 !important;
+    border-color: #059669 !important;
+    color: #064e3b !important;
+  }
+  .fx-toast {
+    position: fixed;
+    top: 84px;
+    left: 50%;
+    transform: translateX(-50%) translateY(-20px);
+    background: linear-gradient(135deg, #059669 0%, #10b981 100%);
+    color: #ffffff;
+    border: 3px solid #fef08a;
+    padding: 12px 28px;
+    border-radius: 999px;
+    font-size: 26px;
+    font-weight: 900;
+    box-shadow: 0 16px 38px rgba(5, 150, 105, 0.45);
+    z-index: 10001;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .fx-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  .confetti-piece {
+    position: fixed;
+    width: 12px;
+    height: 12px;
+    border-radius: 3px;
+    pointer-events: none;
+    z-index: 10002;
+    animation: confettiFall 1.35s ease-out forwards;
+  }
+  @keyframes confettiFall {
+    0% { opacity: 1; transform: translate(0, 0) rotate(0deg) scale(1); }
+    100% { opacity: 0; transform: translate(var(--dx), var(--dy)) rotate(720deg) scale(0.6); }
+  }
+
   @media (max-width: 1024px) {
     .options-grid-3 { grid-template-columns: 1fr; }
     .speaking-layout { grid-template-columns: 1fr; }
@@ -373,6 +452,9 @@
     </div>
 
     <div class="scoreboard-strip">
+      <div class="turn-badge-strip" id="turnBadgeStrip" title="Nhấn để đổi lượt đội A / B">
+        ⚔️ Lượt: <span id="currentTurnLabel">🔵 Đội A</span>
+      </div>
       <div class="team-box" id="btnTeamA" title="Click +10 Team A">
         <span class="lbl">🔵 A</span>
         <span class="pts" id="scoreTeamA">0</span>
@@ -422,6 +504,10 @@
             <div class="menu-section">
               <div class="menu-section-title">3. Chức Năng Lớp Học (Tools)</div>
               <div class="menu-list">
+                <button class="menu-item-btn" id="btnBattleMode">⚔️ Đấu đôi 2 Đội: OFF</button>
+                <button class="menu-item-btn active-toggle" id="btnAutoScore" style="display:none;">⚡ Tự cộng điểm (+10): ON</button>
+                <button class="menu-item-btn active-toggle" id="btnAutoNext" style="display:none;">⏭️ Tự chuyển câu mới: ON</button>
+                <button class="menu-item-btn" id="btnSwitchTurn" style="display:none;">🔄 Đổi lượt Đội A / B</button>
                 <button class="menu-item-btn" id="btnFullScreen">🖥️ Full Screen: OFF</button>
                 <button class="menu-item-btn" id="btnShuffle">🔀 Shuffle Questions: OFF</button>
                 <button class="menu-item-btn" id="btnShowKey">👁️ Show Key &amp; Script: OFF</button>
@@ -449,6 +535,7 @@
     <button class="btn-nav primary" id="btnNext">Next Question →</button>
   </div>
 </div>
+<div class="fx-toast" id="fxToast">🎉 Chính xác! +10 điểm!</div>
 
 <script>
 function svgCard(bg, inner) {
@@ -618,20 +705,129 @@ let state = {
   results: {},
   reorderPlaced: [],
   teamA: 0,
-  teamB: 0
+  teamB: 0,
+  speechRate: 0.85,
+  battleMode: false,
+  currentTurn: 'A',
+  autoScore: true,
+  autoNext: true
 };
 
-const btnMenuToggle = document.getElementById('btnMenuToggle');
-const dropdownPanel = document.getElementById('dropdownPanel');
-const menuWrapper = document.getElementById('menuWrapper');
+let autoNextTimer = null;
+let activeUtterance = null;
 
-btnMenuToggle.addEventListener('click', (e) => {
-  e.stopPropagation();
-  dropdownPanel.classList.toggle('open');
-});
-document.addEventListener('click', (e) => {
-  if (!menuWrapper.contains(e.target)) dropdownPanel.classList.remove('open');
-});
+function playSuccessChime() {
+  try {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) return;
+    const ctx = new AudioCtx();
+    [523.25, 659.25, 783.99, 1046.50].forEach((freq, idx) => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(freq, ctx.currentTime + idx * 0.08);
+      gain.gain.setValueAtTime(0.18, ctx.currentTime + idx * 0.08);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + idx * 0.08 + 0.35);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(ctx.currentTime + idx * 0.08);
+      osc.stop(ctx.currentTime + idx * 0.08 + 0.36);
+    });
+  } catch (e) {}
+}
+
+function triggerConfettiBurst() {
+  const colors = ['#10b981', '#f59e0b', '#3b82f6', '#ec4899', '#8b5cf6', '#ef4444'];
+  const cx = window.innerWidth / 2;
+  const cy = window.innerHeight / 2;
+  for (let i = 0; i < 38; i++) {
+    const el = document.createElement('div');
+    el.className = 'confetti-piece';
+    el.style.left = cx + 'px';
+    el.style.top = cy + 'px';
+    el.style.backgroundColor = colors[i % colors.length];
+    const angle = (Math.PI * 2 * i) / 38 + (Math.random() - 0.5) * 0.3;
+    const dist = 120 + Math.random() * 260;
+    el.style.setProperty('--dx', Math.cos(angle) * dist + 'px');
+    el.style.setProperty('--dy', (Math.sin(angle) * dist + 90) + 'px');
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 1400);
+  }
+}
+
+function showFxToast(msg) {
+  const toast = document.getElementById('fxToast');
+  if (!toast) return;
+  toast.textContent = msg;
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 1700);
+}
+
+function updateTurnUI() {
+  const strip = document.getElementById('turnBadgeStrip');
+  const lbl = document.getElementById('currentTurnLabel');
+  const boxA = document.getElementById('btnTeamA');
+  const boxB = document.getElementById('btnTeamB');
+  if (!strip || !lbl || !boxA || !boxB) return;
+
+  boxA.classList.remove('active-turn-a');
+  boxB.classList.remove('active-turn-b');
+
+  if (state.battleMode) {
+    strip.classList.add('show');
+    if (state.currentTurn === 'A') {
+      lbl.textContent = '🔵 Đội A';
+      boxA.classList.add('active-turn-a');
+    } else {
+      lbl.textContent = '🟠 Đội B';
+      boxB.classList.add('active-turn-b');
+    }
+  } else {
+    strip.classList.remove('show');
+  }
+}
+
+function handleQuestionOutcome(q, isCorrect, isWriting = false) {
+  if (autoNextTimer) { clearTimeout(autoNextTimer); autoNextTimer = null; }
+
+  if (isCorrect) {
+    playSuccessChime();
+    triggerConfettiBurst();
+    if (isWriting) {
+      const inp = document.getElementById('writeWordInput') || document.getElementById('writeQaInput');
+      const dz = document.getElementById('dropzone');
+      if (inp) inp.classList.add('fx-writing-ok');
+      if (dz) dz.classList.add('fx-writing-ok');
+    }
+    if (state.battleMode && state.autoScore) {
+      if (state.currentTurn === 'A') {
+        state.teamA += 10;
+        showFxToast('🎉 Chính xác! +10 điểm cho 🔵 Đội A!');
+      } else {
+        state.teamB += 10;
+        showFxToast('🎉 Chính xác! +10 điểm cho 🟠 Đội B!');
+      }
+      updateScoreHeader();
+    } else {
+      showFxToast(isWriting ? '✨ Viết chính xác tuyệt vời!' : '🎉 Chính xác!');
+    }
+  } else if (state.battleMode) {
+    showFxToast(`❌ Chưa đúng! Chuyển lượt sang ${state.currentTurn === 'A' ? '🟠 Đội B' : '🔵 Đội A'}`);
+  }
+
+  if (state.battleMode) {
+    state.currentTurn = state.currentTurn === 'A' ? 'B' : 'A';
+    updateTurnUI();
+    if (state.autoNext && state.currentIndex < state.filteredList.length - 1) {
+      autoNextTimer = setTimeout(() => {
+        stopSpeech();
+        state.currentIndex++;
+        state.reorderPlaced = [];
+        renderAll();
+      }, isCorrect ? 1850 : 2100);
+    }
+  }
+}
 
 function pickRandomN(arr, n) {
   const copy = [...arr];
@@ -734,6 +930,7 @@ function renderDots() {
     if (state.results[q.id]) btn.classList.add(state.results[q.id].correct ? 'done-ok' : 'done-bad');
     btn.textContent = state.randomTestMode ? (idx + 1) : q.id;
     btn.addEventListener('click', () => {
+      if (autoNextTimer) { clearTimeout(autoNextTimer); autoNextTimer = null; }
       stopSpeech();
       state.currentIndex = idx;
       state.reorderPlaced = [];
@@ -746,7 +943,10 @@ function renderDots() {
 function renderStage() {
   const stage = document.getElementById('stageContainer');
   const list = state.filteredList;
-  if (!list.length) { stage.innerHTML = `<div class="passage-box">No questions match this filter.</div>`; return; }
+  if (!list.length) {
+    stage.innerHTML = `<div class="passage-box">No questions match this filter.</div>`;
+    return;
+  }
   const q = list[state.currentIndex];
   const saved = state.results[q.id];
   const letters = ['A', 'B', 'C'];
@@ -768,92 +968,51 @@ function renderStage() {
   if (q.type === 'mcq') {
     bodyHtml = `<div class="options-grid-3">` + q.options.map((opt, idx) => {
       let cls = 'opt-card';
-      if (saved) cls += idx === q.answer ? ' correct' : (idx === saved.userChoice && !saved.correct ? ' wrong' : '');
-      else if (state.showKey && idx === q.answer) cls += ' correct';
+      if (saved) {
+        if (idx === q.answer) cls += ' correct';
+        else if (idx === saved.userChoice && !saved.correct) cls += ' wrong';
+      } else if (state.showKey && idx === q.answer) cls += ' correct';
       return `<div class="${cls}" data-opt-idx="${idx}"><div class="svg-wrap">${opt.svg}</div><div class="opt-label-row"><div class="opt-letter">${letters[idx]}</div><div class="opt-text">${opt.label}</div></div></div>`;
     }).join('') + `</div>`;
   } else if (q.type === 'mcq_text') {
     bodyHtml = `<div class="options-grid-3">` + q.options.map((optText, idx) => {
       let cls = 'opt-card';
-      if (saved) cls += idx === q.answer ? ' correct' : (idx === saved.userChoice && !saved.correct ? ' wrong' : '');
-      else if (state.showKey && idx === q.answer) cls += ' correct';
+      if (saved) {
+        if (idx === q.answer) cls += ' correct';
+        else if (idx === saved.userChoice && !saved.correct) cls += ' wrong';
+      } else if (state.showKey && idx === q.answer) cls += ' correct';
       return `<div class="${cls}" data-opt-idx="${idx}" style="min-height:110px; justify-content:center;"><div class="opt-label-row"><div class="opt-letter">${letters[idx]}</div><div class="opt-text">${optText}</div></div></div>`;
     }).join('') + `</div>`;
   } else if (q.type === 'tf') {
     bodyHtml = `<div class="options-grid-2">` + q.options.map((optText, idx) => {
       let cls = 'opt-card';
-      if (saved) cls += idx === q.answer ? ' correct' : (idx === saved.userChoice && !saved.correct ? ' wrong' : '');
-      else if (state.showKey && idx === q.answer) cls += ' correct';
+      if (saved) {
+        if (idx === q.answer) cls += ' correct';
+        else if (idx === saved.userChoice && !saved.correct) cls += ' wrong';
+      } else if (state.showKey && idx === q.answer) cls += ' correct';
       return `<div class="${cls}" data-opt-idx="${idx}" style="min-height:92px; justify-content:center;"><div class="opt-label-row"><div class="opt-letter">${idx === 0 ? 'T' : 'F'}</div><div class="opt-text">${optText}</div></div></div>`;
     }).join('') + `</div>`;
   } else if (q.type === 'write_word') {
     const val = saved ? saved.userChoice : '';
-    bodyHtml = `
-      <div class="speaking-layout">
-        <div class="speaking-visual">${q.svg}</div>
-        <div class="writing-area">
-          <strong>💡 Word Bank:</strong>
-          <div class="word-bank">${q.wordBank.map(w => `<button class="word-chip" data-bank-word="${w}">${w}</button>`).join('')}</div>
-          <div class="input-row">
-            <input type="text" class="text-input" id="writeWordInput" placeholder="Type your answer..." value="${val}" />
-            <button class="btn-check" id="btnCheckWrite">✔ Check</button>
-          </div>
-        </div>
-      </div>`;
+    bodyHtml = `<div class="speaking-layout"><div class="speaking-visual">${q.svg}</div><div class="writing-area"><strong>💡 Word Bank:</strong><div class="word-bank">${q.wordBank.map(w => `<button class="word-chip" data-bank-word="${w}">${w}</button>`).join('')}</div><div class="input-row"><input type="text" class="text-input" id="writeWordInput" placeholder="Type your answer..." value="${val}" /><button class="btn-check" id="btnCheckWrite">✔ Check Answer</button></div></div></div>`;
   } else if (q.type === 'reorder') {
     if (saved && state.reorderPlaced.length === 0 && saved.placedIndices) state.reorderPlaced = [...saved.placedIndices];
-    bodyHtml = `
-      <div class="writing-area">
-        <strong>👆 Tap the word tiles in order:</strong>
-        <div class="sentence-dropzone" id="dropzone">
-          ${state.reorderPlaced.length === 0
-            ? '<span style="color:#94a3b8; font-weight:600;">Tap words below...</span>'
-            : state.reorderPlaced.map((wIdx, pos) => `<span class="placed-chip" data-placed-pos="${pos}">${q.words[wIdx]}</span>`).join('')}
-        </div>
-        <div class="word-bank">${q.words.map((w, wIdx) => `<button class="word-chip ${state.reorderPlaced.includes(wIdx) ? 'used' : ''}" data-word-idx="${wIdx}">${w}</button>`).join('')}</div>
-        <div class="input-row">
-          <button class="btn-secondary" id="btnClearReorder">↺ Clear</button>
-          <button class="btn-check" id="btnCheckReorder">✔ Check Sentence</button>
-        </div>
-      </div>`;
+    bodyHtml = `<div class="writing-area"><strong>👆 Tap the word tiles in order:</strong><div class="sentence-dropzone" id="dropzone">${state.reorderPlaced.length === 0 ? '<span style="color:#94a3b8; font-weight:600;">Tap words below...</span>' : state.reorderPlaced.map((wIdx, pos) => `<span class="placed-chip" data-placed-pos="${pos}">${q.words[wIdx]}</span>`).join('')}</div><div class="word-bank">${q.words.map((w, wIdx) => `<button class="word-chip ${state.reorderPlaced.includes(wIdx) ? 'used' : ''}" data-word-idx="${wIdx}">${w}</button>`).join('')}</div><div class="input-row"><button class="btn-secondary" id="btnClearReorder">↺ Clear &amp; Reset</button><button class="btn-check" id="btnCheckReorder">✔ Check Sentence</button></div></div>`;
   } else if (q.type === 'write_qa') {
     const val = saved ? saved.userChoice : '';
-    bodyHtml = `
-      <div class="speaking-layout">
-        <div class="speaking-visual">${q.svg}</div>
-        <div class="writing-area">
-          <strong>✍️ Write a complete sentence:</strong>
-          <div class="input-row">
-            <input type="text" class="text-input" id="writeQaInput" placeholder="Type your sentence..." value="${val}" />
-            <button class="btn-check" id="btnCheckQa">✔ Check</button>
-          </div>
-        </div>
-      </div>`;
+    bodyHtml = `<div class="speaking-layout"><div class="speaking-visual">${q.svg}</div><div class="writing-area"><strong>✍️ Write a complete sentence:</strong><div class="input-row"><input type="text" class="text-input" id="writeQaInput" placeholder="Type your sentence..." value="${val}" /><button class="btn-check" id="btnCheckQa">✔ Check Answer</button></div></div></div>`;
   } else if (q.type === 'speaking') {
-    bodyHtml = `
-      <div class="speaking-layout">
-        <div class="speaking-visual">${q.svg}</div>
-        <div class="speaking-card">
-          <div>
-            <span class="tag tag-part" style="display:inline-block; margin-bottom:10px;">🗣️ Speaking Prompt</span>
-            <p>Have a student answer aloud using the visual prompt, then mark score or view sample answer.</p>
-          </div>
-          <div class="input-row">
-            <button class="btn-check" id="btnSpeakPass">🌟 Great (+1 Score)</button>
-            <button class="btn-secondary" id="btnSpeakToggleSample">💡 Sample Answer</button>
-          </div>
-        </div>
-      </div>`;
+    bodyHtml = `<div class="speaking-layout"><div class="speaking-visual">${q.svg}</div><div class="speaking-card"><div><span class="tag tag-part" style="display:inline-block; margin-bottom:10px;">🗣️ Speaking Prompt</span><p>Invite a student to look at the visual and answer aloud.</p></div><div class="input-row"><button class="btn-check" id="btnSpeakPass">🌟 Great Speaking (+1)</button><button class="btn-secondary" id="btnSpeakToggleSample">💡 Toggle Sample</button></div></div></div>`;
+  }
+
+  let fbHtml = '';
+  if (saved) {
+    const keyText = q.sample || (q.options && q.options[q.answer] ? (q.options[q.answer].label || q.options[q.answer]) : '');
+    fbHtml = `<div class="feedback-banner show ${saved.correct ? 'ok' : 'bad'}"><span>${saved.correct ? '✅ Excellent! Correct answer!' : '❌ Not quite right.'} &nbsp;•&nbsp; Correct Answer: <u>${keyText}</u></span></div>`;
   }
 
   const keyReveal = q.sample || (q.options && q.options[q.answer] ? (q.options[q.answer].label || q.options[q.answer]) : '');
-  const fbHtml = saved ? `
-    <div class="feedback-banner show ${saved.correct ? 'ok' : 'bad'}">
-      <span>${saved.correct ? '✅ Correct!' : '❌ Try again.'} &nbsp;•&nbsp; Answer: <u>${keyReveal}</u></span>
-    </div>` : '';
-  const scriptContent = q.script
-    ? `<strong>🎧 Script / Prompt:</strong> "${q.script}"<br/><strong>🔑 Answer / Sample:</strong> ${keyReveal}`
-    : `<strong>🔑 Answer / Sample:</strong> ${keyReveal}`;
+  const scriptContent = q.script ? `<strong>🎧 Audio Script:</strong> "${q.script}"<br/><strong>🔑 Answer Key:</strong> ${keyReveal}` : `<strong>🔑 Answer Key:</strong> ${keyReveal}`;
 
   stage.innerHTML = `
     <div class="q-meta-row">
@@ -871,7 +1030,6 @@ function renderStage() {
     ${fbHtml}
     <div class="script-box ${state.showKey ? 'show' : ''}" id="scriptDrawer">${scriptContent}</div>
   `;
-
   attachStageListeners(q);
 }
 
@@ -886,59 +1044,68 @@ function attachStageListeners(q) {
   document.querySelectorAll('[data-opt-idx]').forEach(card => {
     card.addEventListener('click', () => {
       const idx = Number(card.getAttribute('data-opt-idx'));
-      state.results[q.id] = { correct: idx === q.answer, userChoice: idx };
+      const isOk = idx === q.answer;
+      state.results[q.id] = { correct: isOk, userChoice: idx };
       renderAll();
+      if (isOk) {
+        const chosen = document.querySelector(`[data-opt-idx="${idx}"]`);
+        if (chosen) chosen.classList.add('fx-correct-pop');
+      }
+      handleQuestionOutcome(q, isOk, false);
     });
   });
 
   if (q.type === 'write_word') {
     const inp = document.getElementById('writeWordInput');
-    document.querySelectorAll('[data-bank-word]').forEach(btn => {
-      btn.addEventListener('click', () => { inp.value = btn.getAttribute('data-bank-word'); });
-    });
-    document.getElementById('btnCheckWrite').addEventListener('click', () => {
-      const val = inp.value;
-      state.results[q.id] = { correct: q.accepted.includes(normalizeStr(val)), userChoice: val };
+    document.querySelectorAll('[data-bank-word]').forEach(btn => btn.addEventListener('click', () => { inp.value = btn.getAttribute('data-bank-word'); }));
+    const submit = () => {
+      const isOk = q.accepted.includes(normalizeStr(inp.value));
+      state.results[q.id] = { correct: isOk, userChoice: inp.value };
       renderAll();
-    });
+      handleQuestionOutcome(q, isOk, true);
+    };
+    document.getElementById('btnCheckWrite').addEventListener('click', submit);
+    inp.addEventListener('keydown', e => { if (e.key === 'Enter') submit(); });
   }
 
   if (q.type === 'reorder') {
-    document.querySelectorAll('[data-word-idx]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const wIdx = Number(btn.getAttribute('data-word-idx'));
-        if (!state.reorderPlaced.includes(wIdx)) { state.reorderPlaced.push(wIdx); renderStage(); }
-      });
-    });
-    document.querySelectorAll('[data-placed-pos]').forEach(chip => {
-      chip.addEventListener('click', () => {
-        state.reorderPlaced.splice(Number(chip.getAttribute('data-placed-pos')), 1);
-        renderStage();
-      });
-    });
+    document.querySelectorAll('[data-word-idx]').forEach(btn => btn.addEventListener('click', () => {
+      const wIdx = Number(btn.getAttribute('data-word-idx'));
+      if (!state.reorderPlaced.includes(wIdx)) { state.reorderPlaced.push(wIdx); renderStage(); }
+    }));
+    document.querySelectorAll('[data-placed-pos]').forEach(chip => chip.addEventListener('click', () => {
+      state.reorderPlaced.splice(Number(chip.getAttribute('data-placed-pos')), 1);
+      renderStage();
+    }));
     document.getElementById('btnClearReorder').addEventListener('click', () => {
       state.reorderPlaced = []; delete state.results[q.id]; renderAll();
     });
     document.getElementById('btnCheckReorder').addEventListener('click', () => {
       const built = state.reorderPlaced.map(i => q.words[i]).join(' ');
-      state.results[q.id] = { correct: q.accepted.includes(normalizeStr(built)), userChoice: built, placedIndices: [...state.reorderPlaced] };
+      const isOk = q.accepted.includes(normalizeStr(built));
+      state.results[q.id] = { correct: isOk, userChoice: built, placedIndices: [...state.reorderPlaced] };
       renderAll();
+      handleQuestionOutcome(q, isOk, true);
     });
   }
 
   if (q.type === 'write_qa') {
     const inp = document.getElementById('writeQaInput');
-    document.getElementById('btnCheckQa').addEventListener('click', () => {
-      const val = inp.value;
-      state.results[q.id] = { correct: q.accepted.includes(normalizeStr(val)), userChoice: val };
+    const submit = () => {
+      const isOk = q.accepted.includes(normalizeStr(inp.value));
+      state.results[q.id] = { correct: isOk, userChoice: inp.value };
       renderAll();
-    });
+      handleQuestionOutcome(q, isOk, true);
+    };
+    document.getElementById('btnCheckQa').addEventListener('click', submit);
+    inp.addEventListener('keydown', e => { if (e.key === 'Enter') submit(); });
   }
 
   if (q.type === 'speaking') {
     document.getElementById('btnSpeakPass').addEventListener('click', () => {
       state.results[q.id] = { correct: true, userChoice: 'Completed' };
       renderAll();
+      handleQuestionOutcome(q, true, false);
     });
     document.getElementById('btnSpeakToggleSample').addEventListener('click', () => {
       const drawer = document.getElementById('scriptDrawer');
@@ -1012,6 +1179,36 @@ document.getElementById('btnNext').addEventListener('click', () => {
   if (state.currentIndex < state.filteredList.length - 1) { stopSpeech(); state.currentIndex++; state.reorderPlaced = []; renderAll(); }
 });
 
+const btnBattleMode = document.getElementById('btnBattleMode');
+const btnAutoScore = document.getElementById('btnAutoScore');
+const btnAutoNext = document.getElementById('btnAutoNext');
+const btnSwitchTurn = document.getElementById('btnSwitchTurn');
+const turnBadgeStrip = document.getElementById('turnBadgeStrip');
+
+btnBattleMode.addEventListener('click', () => {
+  state.battleMode = !state.battleMode;
+  btnBattleMode.classList.toggle('active-toggle', state.battleMode);
+  btnBattleMode.textContent = `⚔️ Đấu đôi 2 Đội: ${state.battleMode ? 'ON' : 'OFF'}`;
+  btnAutoScore.style.display = state.battleMode ? 'flex' : 'none';
+  btnAutoNext.style.display = state.battleMode ? 'flex' : 'none';
+  btnSwitchTurn.style.display = state.battleMode ? 'flex' : 'none';
+  updateTurnUI();
+  if (state.battleMode) showFxToast('⚔️ Đã bật chế độ Đấu đôi! Lượt: 🔵 Đội A');
+});
+btnAutoScore.addEventListener('click', () => {
+  state.autoScore = !state.autoScore;
+  btnAutoScore.classList.toggle('active-toggle', state.autoScore);
+  btnAutoScore.textContent = `⚡ Tự cộng điểm (+10): ${state.autoScore ? 'ON' : 'OFF'}`;
+});
+btnAutoNext.addEventListener('click', () => {
+  state.autoNext = !state.autoNext;
+  btnAutoNext.classList.toggle('active-toggle', state.autoNext);
+  btnAutoNext.textContent = `⏭️ Tự chuyển câu mới: ${state.autoNext ? 'ON' : 'OFF'}`;
+});
+function toggleTeamTurn() { state.currentTurn = state.currentTurn === 'A' ? 'B' : 'A'; updateTurnUI(); }
+btnSwitchTurn.addEventListener('click', toggleTeamTurn);
+turnBadgeStrip.addEventListener('click', toggleTeamTurn);
+
 const btnFullScreen = document.getElementById('btnFullScreen');
 btnFullScreen.addEventListener('click', () => {
   if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {});
@@ -1032,6 +1229,7 @@ function updateFilterBadge() {
 }
 
 updateFilterBadge();
+updateTurnUI();
 renderAll();
 </script>
 </body>
