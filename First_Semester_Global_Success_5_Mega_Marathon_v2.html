@@ -65,9 +65,7 @@
     background: #f59e0b; color: #fff; font-weight: 900; font-size: 24px;
     display: flex; align-items: center; justify-content: center;
     box-shadow: 0 4px 10px rgba(0,0,0,0.2);
-    transition: transform 0.25s ease;
   }
-  .badge-5:hover { transform: rotate(-6deg) scale(1.06); }
   .brand-text h1 { font-size: 25px; font-weight: 900; letter-spacing: 0.3px; }
   .status-pill-mini {
     background: rgba(255,255,255,0.18);
@@ -85,63 +83,14 @@
     border-radius: 12px;
     padding: 5px 12px;
     display: flex; align-items: center; gap: 8px;
-    cursor: pointer; user-select: none;
-    transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), background 0.18s ease, box-shadow 0.18s ease;
+    cursor: pointer; user-select: none; transition: 0.15s;
   }
-  .team-box:hover { background: rgba(255,255,255,0.28); transform: translateY(-2px); }
-  .team-box:active { transform: scale(0.95); }
+  .team-box:hover { background: rgba(255,255,255,0.28); transform: translateY(-1px); }
   .team-box span.lbl { font-weight: 800; font-size: 20px; }
   .team-box span.pts {
     background: #fff; color: #1e3a8a; font-weight: 900; font-size: 24px;
     padding: 2px 12px; border-radius: 8px; min-width: 38px; text-align: center;
   }
-  .fs-quick-btn {
-    background: rgba(255,255,255,0.18);
-    color: #fff;
-    border: 2px solid rgba(255,255,255,0.45);
-    border-radius: 12px;
-    padding: 7px 14px;
-    font-size: 18px;
-    font-weight: 800;
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    transition: all 0.18s ease;
-  }
-  .fs-quick-btn:hover { background: rgba(255,255,255,0.3); transform: translateY(-1px); }
-  .fs-quick-btn.active { background: #10b981; border-color: #fef08a; color: #fff; }
-
-  .turn-badge-strip {
-    display: none;
-    align-items: center;
-    gap: 8px;
-    background: rgba(15, 23, 42, 0.45);
-    border: 2px solid #fde047;
-    padding: 4px 12px;
-    border-radius: 999px;
-    color: #fef08a;
-    font-size: 17px;
-    font-weight: 900;
-    cursor: pointer;
-    user-select: none;
-    transition: transform 0.15s ease;
-  }
-  .turn-badge-strip:hover { transform: scale(1.03); }
-  .turn-badge-strip.show { display: inline-flex; }
-  .team-box.active-turn-a {
-    background: #2563eb !important;
-    border-color: #fde047 !important;
-    box-shadow: 0 0 0 3px #fde047, 0 6px 18px rgba(37, 99, 235, 0.5);
-    transform: scale(1.06);
-  }
-  .team-box.active-turn-b {
-    background: #ea580c !important;
-    border-color: #fde047 !important;
-    box-shadow: 0 0 0 3px #fde047, 0 6px 18px rgba(234, 88, 12, 0.5);
-    transform: scale(1.06);
-  }
-
   .menu-wrapper { position: relative; display: inline-block; }
   .menu-toggle-btn {
     background: #f59e0b;
@@ -156,14 +105,8 @@
     align-items: center;
     gap: 8px;
     box-shadow: 0 4px 12px rgba(0,0,0,0.2);
-    transition: transform 0.15s ease, background 0.15s ease;
   }
-  .menu-toggle-btn:hover { background: #fbbf24; transform: translateY(-1px); }
-
-  @keyframes panelReveal {
-    from { opacity: 0; transform: translateY(-8px) scale(0.98); }
-    to { opacity: 1; transform: translateY(0) scale(1); }
-  }
+  .menu-toggle-btn:hover { background: #fbbf24; }
   .dropdown-panel {
     display: none;
     position: fixed;
@@ -184,10 +127,7 @@
     gap: 16px;
     align-items: start;
   }
-  .dropdown-panel.open {
-    display: grid;
-    animation: panelReveal 0.2s cubic-bezier(0.22, 1, 0.36, 1);
-  }
+  .dropdown-panel.open { display: grid; }
   .dropdown-panel .menu-col { display: flex; flex-direction: column; gap: 12px; }
   @media (max-width: 860px) {
     .dropdown-panel { grid-template-columns: 1fr; width: 440px; }
@@ -207,24 +147,19 @@
     width: 100%; text-align: left; padding: 8px 12px;
     border-radius: 10px; border: 2px solid #cbd5e1;
     background: #f8fafc; color: #0f172a; font-size: 16.5px; font-weight: 800;
-    cursor: pointer; transition: all 0.14s ease;
+    cursor: pointer; transition: 0.12s;
     display: flex; align-items: center; justify-content: space-between;
   }
-  .menu-item-btn:hover { border-color: #2563eb; background: #eff6ff; transform: translateX(2px); }
+  .menu-item-btn:hover { border-color: #2563eb; background: #eff6ff; }
   .menu-item-btn.active { background: #1d4ed8; border-color: #1d4ed8; color: #ffffff; }
   .menu-item-btn.active-toggle { background: #059669; border-color: #059669; color: #ffffff; }
 
-  @keyframes stageEnter {
-    from { opacity: 0; transform: translateY(8px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
   .stage {
     padding: 14px 22px;
     flex: 1;
     display: flex;
     flex-direction: column;
     gap: 14px;
-    animation: stageEnter 0.24s cubic-bezier(0.22, 1, 0.36, 1);
   }
   .q-meta-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
   .badges { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
@@ -242,20 +177,17 @@
     background: var(--primary); color: #fff; border: none; border-radius: 11px;
     padding: 11px 22px; font-size: 23px; font-weight: 800; cursor: pointer;
     display: inline-flex; align-items: center; gap: 8px;
-    box-shadow: 0 4px 12px rgba(29,78,216,0.28); transition: all 0.16s ease;
+    box-shadow: 0 4px 12px rgba(29,78,216,0.28); transition: 0.15s;
   }
-  .btn-play:hover { background: var(--primary-dark); transform: translateY(-2px); }
-  .btn-play.playing { background: #059669; animation: pulseWave 1.15s infinite; }
+  .btn-play:hover { background: var(--primary-dark); transform: translateY(-1px); }
+  .btn-play.playing { background: #059669; animation: pulse 1.2s infinite; }
   .btn-secondary {
     background: #fff; color: var(--text); border: 2px solid var(--border);
     border-radius: 11px; padding: 10px 16px; font-size: 21px; font-weight: 700;
-    cursor: pointer; transition: all 0.15s ease;
+    cursor: pointer; transition: 0.15s;
   }
-  .btn-secondary:hover { border-color: var(--primary); color: var(--primary); transform: translateY(-1px); }
-  @keyframes pulseWave {
-    0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(5, 150, 105, 0.55); }
-    50% { transform: scale(1.03); box-shadow: 0 0 0 10px rgba(5, 150, 105, 0); }
-  }
+  .btn-secondary:hover { border-color: var(--primary); color: var(--primary); }
+  @keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.03); } }
 
   .question-title {
     font-size: 48px; font-weight: 900; color: #05080f; line-height: 1.22; letter-spacing: -0.3px;
@@ -282,15 +214,14 @@
     border-radius: 16px;
     padding: 16px;
     cursor: pointer;
-    transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    transition: all 0.18s ease;
     display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
   }
   .opt-card:hover {
     border-color: var(--primary);
-    transform: translateY(-4px) scale(1.01);
-    box-shadow: 0 12px 24px rgba(29,78,216,0.14);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 22px rgba(29,78,216,0.12);
   }
-  .opt-card:active { transform: scale(0.97); }
   .opt-card.correct { border-color: var(--success); background: var(--success-light); }
   .opt-card.wrong { border-color: var(--danger); background: var(--danger-light); }
   .svg-wrap {
@@ -304,9 +235,7 @@
     width: 60px; height: 60px; border-radius: 14px;
     background: #e2e8f0; color: #0f172a; font-weight: 900; font-size: 34px;
     display: flex; align-items: center; justify-content: center; flex-shrink: 0;
-    transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
   }
-  .opt-card:hover .opt-letter { transform: scale(1.06); }
   .opt-card.correct .opt-letter { background: var(--success); color: #fff; }
   .opt-card.wrong .opt-letter { background: var(--danger); color: #fff; }
   .opt-text { font-size: 36px; font-weight: 900; color: #05080f; line-height: 1.22; }
@@ -320,36 +249,29 @@
   .text-input {
     flex: 1; min-width: 280px; padding: 14px 20px; font-size: 36px; font-weight: 700;
     border: 4px solid #94a3b8; border-radius: 12px; outline: none; color: #0f172a;
-    transition: border-color 0.2s ease, box-shadow 0.2s ease;
   }
-  .text-input:focus { border-color: var(--primary); box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.16); }
+  .text-input:focus { border-color: var(--primary); }
   .btn-check {
     background: var(--success); color: #fff; border: none; border-radius: 12px;
     padding: 14px 26px; font-size: 28px; font-weight: 800; cursor: pointer;
-    transition: all 0.16s ease;
   }
-  .btn-check:hover { background: #047857; transform: translateY(-2px); }
-  .btn-check:active { transform: scale(0.96); }
+  .btn-check:hover { background: #047857; }
   .word-bank { display: flex; flex-wrap: wrap; gap: 10px; }
   .word-chip {
     background: #fff; border: 3px solid #94a3b8; border-radius: 10px;
     padding: 12px 20px; font-size: 32px; font-weight: 700; cursor: pointer;
-    box-shadow: 0 2px 5px rgba(0,0,0,0.06); transition: all 0.15s ease; user-select: none;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.06); transition: 0.15s; user-select: none;
   }
-  .word-chip:hover { border-color: var(--primary); background: #eff6ff; transform: translateY(-3px); }
-  .word-chip:active { transform: scale(0.95); }
+  .word-chip:hover { border-color: var(--primary); background: #eff6ff; transform: translateY(-2px); }
   .word-chip.used { opacity: 0.35; pointer-events: none; }
   .sentence-dropzone {
     min-height: 86px; background: #fff; border: 4px dashed var(--primary);
     border-radius: 14px; padding: 14px 18px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
-    transition: background 0.2s ease, border-color 0.2s ease;
   }
   .placed-chip {
     background: var(--primary); color: #fff; border-radius: 9px;
     padding: 10px 18px; font-size: 32px; font-weight: 700; cursor: pointer;
-    transition: transform 0.14s ease;
   }
-  .placed-chip:hover { transform: scale(1.04); }
   .speaking-layout { display: grid; grid-template-columns: 1.15fr 1fr; gap: 22px; align-items: stretch; }
   .speaking-visual {
     background: #f8fafc; border: 2px solid #cbd5e1; border-radius: 18px;
@@ -362,22 +284,18 @@
   }
   .speaking-card p { font-size: 32px; font-weight: 700; color: #064e3b; line-height: 1.4; }
 
-  @keyframes bannerPop {
-    from { opacity: 0; transform: translateY(8px) scale(0.98); }
-    to { opacity: 1; transform: translateY(0) scale(1); }
-  }
   .feedback-banner {
     padding: 14px 20px; border-radius: 14px; font-size: 30px; font-weight: 800;
     display: none; align-items: center; justify-content: space-between;
   }
-  .feedback-banner.show { display: flex; animation: bannerPop 0.26s cubic-bezier(0.22, 1, 0.36, 1); }
+  .feedback-banner.show { display: flex; }
   .feedback-banner.ok { background: var(--success-light); color: #065f46; border: 3px solid #34d399; }
   .feedback-banner.bad { background: var(--danger-light); color: #991b1b; border: 3px solid #f87171; }
   .script-box {
     background: #1e293b; color: #f8fafc; border-radius: 14px; padding: 16px 22px;
     font-size: 28px; line-height: 1.45; display: none;
   }
-  .script-box.show { display: block; animation: bannerPop 0.22s ease; }
+  .script-box.show { display: block; }
   .script-box strong { color: #fbbf24; }
 
   .footer-nav {
@@ -387,20 +305,18 @@
   .btn-nav {
     padding: 12px 24px; border-radius: 12px; font-size: 22px; font-weight: 800;
     cursor: pointer; border: 3px solid var(--border); background: #fff; color: #0f172a;
-    transition: all 0.15s ease;
+    transition: 0.15s;
   }
-  .btn-nav:hover:not(:disabled) { border-color: var(--primary); color: var(--primary); transform: translateY(-1px); }
+  .btn-nav:hover:not(:disabled) { border-color: var(--primary); color: var(--primary); }
   .btn-nav.primary { background: var(--primary); border-color: var(--primary); color: #fff; }
-  .btn-nav.primary:hover:not(:disabled) { background: var(--primary-dark); color: #fff; }
+  .btn-nav.primary:hover { background: var(--primary-dark); color: #fff; }
   .btn-nav:disabled { opacity: 0.45; cursor: not-allowed; }
   .dots-grid { display: flex; flex-wrap: wrap; gap: 5px; justify-content: center; max-width: 1320px; max-height: 44px; overflow-y: auto; }
   .q-dot {
     width: 34px; height: 34px; border-radius: 7px; border: 1.5px solid #cbd5e1;
     background: #fff; font-size: 16px; font-weight: 800; color: #334155;
     cursor: pointer; display: flex; align-items: center; justify-content: center;
-    transition: all 0.14s ease;
   }
-  .q-dot:hover { border-color: var(--primary); transform: scale(1.08); }
   .q-dot.current { border-color: #0f172a; background: #0f172a; color: #fff; transform: scale(1.12); }
   .q-dot.done-ok { background: var(--success); border-color: var(--success); color: #fff; }
   .q-dot.done-bad { background: var(--danger); border-color: var(--danger); color: #fff; }
@@ -408,72 +324,6 @@
   @media (max-width: 1024px) {
     .options-grid-3 { grid-template-columns: 1fr; }
     .speaking-layout { grid-template-columns: 1fr; }
-  }
-
-  /* v3 FX CLASSES */
-  @keyframes correctPop {
-    0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.75); }
-    45% { transform: scale(1.035); box-shadow: 0 0 0 18px rgba(16, 185, 129, 0); }
-    100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
-  }
-  @keyframes wrongShake {
-    0%, 100% { transform: translateX(0); }
-    20% { transform: translateX(-9px); }
-    40% { transform: translateX(9px); }
-    60% { transform: translateX(-6px); }
-    80% { transform: translateX(6px); }
-  }
-  @keyframes inputGlowOk {
-    0% { transform: scale(0.98); background-color: #ecfdf5; border-color: #10b981; }
-    50% { transform: scale(1.02); background-color: #d1fae5; border-color: #059669; box-shadow: 0 0 25px rgba(16, 185, 129, 0.55); }
-    100% { transform: scale(1); background-color: #d1fae5; border-color: #059669; }
-  }
-  .fx-correct-pop { animation: correctPop 0.55s cubic-bezier(0.22, 1, 0.36, 1); }
-  .fx-wrong-shake { animation: wrongShake 0.42s ease; }
-  .fx-writing-ok {
-    animation: inputGlowOk 0.65s ease forwards !important;
-    background-color: #d1fae5 !important;
-    border-color: #059669 !important;
-    color: #064e3b !important;
-  }
-
-  .fx-toast {
-    position: fixed;
-    top: 84px;
-    left: 50%;
-    transform: translateX(-50%) translateY(-20px);
-    background: linear-gradient(135deg, #059669 0%, #10b981 100%);
-    color: #ffffff;
-    border: 3px solid #fef08a;
-    padding: 12px 28px;
-    border-radius: 999px;
-    font-size: 25px;
-    font-weight: 900;
-    box-shadow: 0 16px 38px rgba(5, 150, 105, 0.45);
-    z-index: 10001;
-    opacity: 0;
-    pointer-events: none;
-    transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-  .fx-toast.error-toast {
-    background: linear-gradient(135deg, #dc2626 0%, #ef4444 100%);
-    border-color: #fecaca;
-    box-shadow: 0 16px 38px rgba(220, 38, 38, 0.4);
-  }
-  .fx-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-
-  .confetti-piece {
-    position: fixed;
-    width: 12px;
-    height: 12px;
-    border-radius: 3px;
-    pointer-events: none;
-    z-index: 10002;
-    animation: confettiFall 1.35s ease-out forwards;
-  }
-  @keyframes confettiFall {
-    0% { opacity: 1; transform: translate(0, 0) rotate(0deg) scale(1); }
-    100% { opacity: 0; transform: translate(var(--dx), var(--dy)) rotate(720deg) scale(0.6); }
   }
 </style>
 </head>
@@ -489,9 +339,6 @@
     </div>
 
     <div class="scoreboard-strip">
-      <div class="turn-badge-strip" id="turnBadgeStrip" title="Nhấn để đổi lượt đội A / B">
-        ⚔️ Lượt: <span id="currentTurnLabel">🔵 Đội A</span>
-      </div>
       <div class="team-box" id="btnTeamA" title="Click +10 Team A">
         <span class="lbl">🔵 A</span>
         <span class="pts" id="scoreTeamA">0</span>
@@ -504,8 +351,6 @@
         <span class="lbl">⭐</span>
         <span class="pts" id="studentScore" style="color:#065f46;">0/93</span>
       </div>
-
-      <button class="fs-quick-btn" id="btnFullScreenTop" title="Bật/Tắt chế độ Full Screen">🖥️ Full Screen</button>
 
       <div class="menu-wrapper" id="menuWrapper">
         <button class="menu-toggle-btn" id="btnMenuToggle">☰ Menu ▾</button>
@@ -543,12 +388,6 @@
             <div class="menu-section">
               <div class="menu-section-title">3. Chức Năng Lớp Học (Tools)</div>
               <div class="menu-list">
-                <button class="menu-item-btn" id="btnBattleMode">⚔️ Đấu đôi 2 Đội: OFF</button>
-                <button class="menu-item-btn active-toggle" id="btnAutoScore" style="display:none;">⚡ Tự cộng điểm (+10): ON</button>
-                <button class="menu-item-btn active-toggle" id="btnAutoNext" style="display:none;">⏭️ Tự chuyển câu mới: ON</button>
-                <button class="menu-item-btn" id="btnSwitchTurn" style="display:none;">🔄 Đổi lượt Đội A / B</button>
-                <button class="menu-item-btn active-toggle" id="btnSoundFx">🔊 Hiệu ứng âm thanh: ON</button>
-                <button class="menu-item-btn" id="btnFullScreen">🖥️ Full Screen: OFF</button>
                 <button class="menu-item-btn" id="btnShuffle">🔀 Shuffle Questions: OFF</button>
                 <button class="menu-item-btn" id="btnShowKey">👁️ Show Key &amp; Script: OFF</button>
                 <button class="menu-item-btn" id="btnLoadAudio">🎵 Load External MP3 / M4A</button>
@@ -575,7 +414,6 @@
     <button class="btn-nav primary" id="btnNext">Next Question →</button>
   </div>
 </div>
-<div class="fx-toast" id="fxToast">🎉 Chính xác! +10 điểm!</div>
 
 <script>
 function svgCard(bg, inner) {
@@ -1658,154 +1496,13 @@ let state = {
   randomTestMode: false,
   shuffle: false,
   showKey: false,
-  soundFx: true,
   filteredList: [...QUESTIONS],
   currentIndex: 0,
   results: {},
   reorderPlaced: [],
   teamA: 0,
-  teamB: 0,
-  battleMode: false,
-  currentTurn: 'A',
-  autoScore: true,
-  autoNext: true
+  teamB: 0
 };
-
-let autoNextTimer = null;
-
-function playClickTone() {
-  if (!state.soundFx) return;
-  try {
-    const AudioCtx = window.AudioContext || window.webkitAudioContext;
-    if (!AudioCtx) return;
-    const ctx = new AudioCtx();
-    const osc = ctx.createOscillator();
-    const gain = ctx.createGain();
-    osc.type = 'sine';
-    osc.frequency.setValueAtTime(680, ctx.currentTime);
-    gain.gain.setValueAtTime(0.08, ctx.currentTime);
-    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.08);
-    osc.connect(gain); gain.connect(ctx.destination);
-    osc.start(); osc.stop(ctx.currentTime + 0.085);
-  } catch (e) {}
-}
-
-function playSuccessChime() {
-  if (!state.soundFx) return;
-  try {
-    const AudioCtx = window.AudioContext || window.webkitAudioContext;
-    if (!AudioCtx) return;
-    const ctx = new AudioCtx();
-    [523.25, 659.25, 783.99, 1046.50].forEach((freq, idx) => {
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.type = 'triangle';
-      osc.frequency.setValueAtTime(freq, ctx.currentTime + idx * 0.08);
-      gain.gain.setValueAtTime(0.18, ctx.currentTime + idx * 0.08);
-      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + idx * 0.08 + 0.35);
-      osc.connect(gain); gain.connect(ctx.destination);
-      osc.start(ctx.currentTime + idx * 0.08); osc.stop(ctx.currentTime + idx * 0.08 + 0.36);
-    });
-  } catch (e) {}
-}
-
-function playWrongBuzz() {
-  if (!state.soundFx) return;
-  try {
-    const AudioCtx = window.AudioContext || window.webkitAudioContext;
-    if (!AudioCtx) return;
-    const ctx = new AudioCtx();
-    const osc = ctx.createOscillator();
-    const gain = ctx.createGain();
-    osc.type = 'sawtooth';
-    osc.frequency.setValueAtTime(190, ctx.currentTime);
-    osc.frequency.linearRampToValueAtTime(135, ctx.currentTime + 0.25);
-    gain.gain.setValueAtTime(0.12, ctx.currentTime);
-    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.26);
-    osc.connect(gain); gain.connect(ctx.destination);
-    osc.start(); osc.stop(ctx.currentTime + 0.27);
-  } catch (e) {}
-}
-
-function triggerConfettiBurst() {
-  const colors = ['#10b981', '#f59e0b', '#3b82f6', '#ec4899', '#8b5cf6', '#ef4444'];
-  const cx = window.innerWidth / 2;
-  const cy = window.innerHeight / 2;
-  for (let i = 0; i < 38; i++) {
-    const el = document.createElement('div');
-    el.className = 'confetti-piece';
-    el.style.left = cx + 'px';
-    el.style.top = cy + 'px';
-    el.style.backgroundColor = colors[i % colors.length];
-    const angle = (Math.PI * 2 * i) / 38 + (Math.random() - 0.5) * 0.3;
-    const dist = 120 + Math.random() * 260;
-    el.style.setProperty('--dx', Math.cos(angle) * dist + 'px');
-    el.style.setProperty('--dy', (Math.sin(angle) * dist + 90) + 'px');
-    document.body.appendChild(el);
-    setTimeout(() => el.remove(), 1400);
-  }
-}
-
-function showFxToast(msg, isError = false) {
-  const toast = document.getElementById('fxToast');
-  if (!toast) return;
-  toast.textContent = msg;
-  toast.classList.toggle('error-toast', isError);
-  toast.classList.add('show');
-  setTimeout(() => toast.classList.remove('show'), 1700);
-}
-
-function updateTurnUI() {
-  const strip = document.getElementById('turnBadgeStrip');
-  const lbl = document.getElementById('currentTurnLabel');
-  const boxA = document.getElementById('btnTeamA');
-  const boxB = document.getElementById('btnTeamB');
-  boxA.classList.remove('active-turn-a');
-  boxB.classList.remove('active-turn-b');
-  if (state.battleMode) {
-    strip.classList.add('show');
-    lbl.textContent = state.currentTurn === 'A' ? '🔵 Đội A' : '🟠 Đội B';
-    (state.currentTurn === 'A' ? boxA : boxB).classList.add(state.currentTurn === 'A' ? 'active-turn-a' : 'active-turn-b');
-  } else {
-    strip.classList.remove('show');
-  }
-}
-
-function handleQuestionOutcome(isCorrect, isWriting = false) {
-  if (autoNextTimer) { clearTimeout(autoNextTimer); autoNextTimer = null; }
-  if (isCorrect) {
-    playSuccessChime();
-    triggerConfettiBurst();
-    if (isWriting) {
-      const inp = document.getElementById('writeWordInput') || document.getElementById('writeQaInput');
-      const dz = document.getElementById('dropzone');
-      if (inp) inp.classList.add('fx-writing-ok');
-      if (dz) dz.classList.add('fx-writing-ok');
-    }
-    if (state.battleMode && state.autoScore) {
-      if (state.currentTurn === 'A') state.teamA += 10; else state.teamB += 10;
-      updateScoreHeader();
-      showFxToast(`🎉 Chính xác! +10 điểm cho ${state.currentTurn === 'A' ? '🔵 Đội A' : '🟠 Đội B'}!`, false);
-    } else {
-      showFxToast(isWriting ? '✨ Viết chính xác tuyệt vời!' : '🎉 Chính xác!', false);
-    }
-  } else {
-    playWrongBuzz();
-    showFxToast(state.battleMode ? `❌ Chưa đúng! Đổi lượt sang ${state.currentTurn === 'A' ? '🟠 Đội B' : '🔵 Đội A'}` : '❌ Chưa đúng! Thử lại nhé!', true);
-  }
-  if (state.battleMode) {
-    state.currentTurn = state.currentTurn === 'A' ? 'B' : 'A';
-    updateTurnUI();
-    if (state.autoNext && state.currentIndex < state.filteredList.length - 1) {
-      autoNextTimer = setTimeout(() => {
-        stopSpeech();
-        state.currentIndex++;
-        state.reorderPlaced = [];
-        renderAll();
-      }, 1850);
-    }
-  }
-}
 
 const btnMenuToggle = document.getElementById('btnMenuToggle');
 const dropdownPanel = document.getElementById('dropdownPanel');
@@ -1813,7 +1510,6 @@ const menuWrapper = document.getElementById('menuWrapper');
 
 btnMenuToggle.addEventListener('click', (e) => {
   e.stopPropagation();
-  playClickTone();
   dropdownPanel.classList.toggle('open');
 });
 document.addEventListener('click', (e) => {
@@ -1830,7 +1526,6 @@ function pickRandomN(arr, n) {
 }
 
 function startRandomTest30() {
-  playClickTone();
   stopSpeech();
   const l10 = pickRandomN(QUESTIONS.filter(q => q.skill === 'LISTENING'), 10);
   const r10 = pickRandomN(QUESTIONS.filter(q => q.skill === 'READING'), 10);
@@ -1856,7 +1551,6 @@ function stopSpeech() {
 }
 
 function speakQuestion(q, rate = 1.0, repeat = false) {
-  playClickTone();
   stopSpeech();
   const text = q.script || q.prompt;
   if (!('speechSynthesis' in window)) return;
@@ -1930,8 +1624,6 @@ function renderDots() {
     if (state.results[q.id]) btn.classList.add(state.results[q.id].correct ? 'done-ok' : 'done-bad');
     btn.textContent = state.randomTestMode ? (idx + 1) : q.id;
     btn.addEventListener('click', () => {
-      if (autoNextTimer) { clearTimeout(autoNextTimer); autoNextTimer = null; }
-      playClickTone();
       stopSpeech();
       state.currentIndex = idx;
       state.reorderPlaced = [];
@@ -2084,79 +1776,61 @@ function attachStageListeners(q) {
   document.querySelectorAll('[data-opt-idx]').forEach(card => {
     card.addEventListener('click', () => {
       const idx = Number(card.getAttribute('data-opt-idx'));
-      const isOk = idx === q.answer;
-      state.results[q.id] = { correct: isOk, userChoice: idx };
+      state.results[q.id] = { correct: idx === q.answer, userChoice: idx };
       renderAll();
-      const chosen = document.querySelector(`[data-opt-idx="${idx}"]`);
-      if (chosen) chosen.classList.add(isOk ? 'fx-correct-pop' : 'fx-wrong-shake');
-      handleQuestionOutcome(isOk, false);
     });
   });
 
   if (q.type === 'write_word') {
     const inp = document.getElementById('writeWordInput');
     document.querySelectorAll('[data-bank-word]').forEach(btn => {
-      btn.addEventListener('click', () => { playClickTone(); inp.value = btn.getAttribute('data-bank-word'); });
+      btn.addEventListener('click', () => { inp.value = btn.getAttribute('data-bank-word'); });
     });
-    const run = () => {
+    document.getElementById('btnCheckWrite').addEventListener('click', () => {
       const val = inp.value;
-      const isOk = q.accepted.includes(normalizeStr(val));
-      state.results[q.id] = { correct: isOk, userChoice: val };
+      state.results[q.id] = { correct: q.accepted.includes(normalizeStr(val)), userChoice: val };
       renderAll();
-      handleQuestionOutcome(isOk, true);
-    };
-    document.getElementById('btnCheckWrite').addEventListener('click', run);
-    inp.addEventListener('keydown', e => { if (e.key === 'Enter') run(); });
+    });
   }
 
   if (q.type === 'reorder') {
     document.querySelectorAll('[data-word-idx]').forEach(btn => {
       btn.addEventListener('click', () => {
-        playClickTone();
         const wIdx = Number(btn.getAttribute('data-word-idx'));
         if (!state.reorderPlaced.includes(wIdx)) { state.reorderPlaced.push(wIdx); renderStage(); }
       });
     });
     document.querySelectorAll('[data-placed-pos]').forEach(chip => {
       chip.addEventListener('click', () => {
-        playClickTone();
         state.reorderPlaced.splice(Number(chip.getAttribute('data-placed-pos')), 1);
         renderStage();
       });
     });
     document.getElementById('btnClearReorder').addEventListener('click', () => {
-      playClickTone(); state.reorderPlaced = []; delete state.results[q.id]; renderAll();
+      state.reorderPlaced = []; delete state.results[q.id]; renderAll();
     });
     document.getElementById('btnCheckReorder').addEventListener('click', () => {
       const built = state.reorderPlaced.map(i => q.words[i]).join(' ');
-      const isOk = q.accepted.includes(normalizeStr(built));
-      state.results[q.id] = { correct: isOk, userChoice: built, placedIndices: [...state.reorderPlaced] };
+      state.results[q.id] = { correct: q.accepted.includes(normalizeStr(built)), userChoice: built, placedIndices: [...state.reorderPlaced] };
       renderAll();
-      handleQuestionOutcome(isOk, true);
     });
   }
 
   if (q.type === 'write_qa') {
     const inp = document.getElementById('writeQaInput');
-    const run = () => {
+    document.getElementById('btnCheckQa').addEventListener('click', () => {
       const val = inp.value;
-      const isOk = q.accepted.includes(normalizeStr(val));
-      state.results[q.id] = { correct: isOk, userChoice: val };
+      state.results[q.id] = { correct: q.accepted.includes(normalizeStr(val)), userChoice: val };
       renderAll();
-      handleQuestionOutcome(isOk, true);
-    };
-    document.getElementById('btnCheckQa').addEventListener('click', run);
-    inp.addEventListener('keydown', e => { if (e.key === 'Enter') run(); });
+    });
   }
 
   if (q.type === 'speaking') {
     document.getElementById('btnSpeakPass').addEventListener('click', () => {
       state.results[q.id] = { correct: true, userChoice: 'Completed' };
       renderAll();
-      handleQuestionOutcome(true, false);
     });
     document.getElementById('btnSpeakToggleSample').addEventListener('click', () => {
-      playClickTone();
       const drawer = document.getElementById('scriptDrawer');
       if (drawer) drawer.classList.toggle('show');
     });
@@ -2174,7 +1848,6 @@ function renderAll() {
 document.getElementById('btnRandomTest').addEventListener('click', startRandomTest30);
 document.querySelectorAll('#skillTabs .skill-tab').forEach(tab => {
   tab.addEventListener('click', () => {
-    playClickTone();
     document.querySelectorAll('#skillTabs .skill-tab').forEach(t => t.classList.remove('active'));
     tab.classList.add('active');
     state.skillFilter = tab.getAttribute('data-skill');
@@ -2183,7 +1856,6 @@ document.querySelectorAll('#skillTabs .skill-tab').forEach(tab => {
 });
 document.querySelectorAll('#testTabs .test-pill').forEach(pill => {
   pill.addEventListener('click', () => {
-    playClickTone();
     document.querySelectorAll('#testTabs .test-pill').forEach(p => p.classList.remove('active'));
     pill.classList.add('active');
     state.testFilter = pill.getAttribute('data-test');
@@ -2191,75 +1863,24 @@ document.querySelectorAll('#testTabs .test-pill').forEach(pill => {
   });
 });
 document.getElementById('btnShuffle').addEventListener('click', (e) => {
-  playClickTone();
   state.shuffle = !state.shuffle;
-  e.currentTarget.textContent = `🔀 Shuffle Questions: ${state.shuffle ? 'ON' : 'OFF'}`;
-  e.currentTarget.classList.toggle('active-toggle', state.shuffle);
+  e.target.textContent = `🔀 Shuffle Questions: ${state.shuffle ? 'ON' : 'OFF'}`;
+  e.target.classList.toggle('active-toggle', state.shuffle);
   applyFilters();
 });
 document.getElementById('btnShowKey').addEventListener('click', (e) => {
-  playClickTone();
   state.showKey = !state.showKey;
-  e.currentTarget.classList.toggle('active-toggle', state.showKey);
-  e.currentTarget.textContent = `👁️ Show Key & Script: ${state.showKey ? 'ON' : 'OFF'}`;
+  e.target.classList.toggle('active-toggle', state.showKey);
+  e.target.textContent = `👁️ Show Key & Script: ${state.showKey ? 'ON' : 'OFF'}`;
   dropdownPanel.classList.remove('open');
   renderStage();
 });
-document.getElementById('btnSoundFx').addEventListener('click', (e) => {
-  state.soundFx = !state.soundFx;
-  e.currentTarget.textContent = `🔊 Hiệu ứng âm thanh: ${state.soundFx ? 'ON' : 'OFF'}`;
-  e.currentTarget.classList.toggle('active-toggle', state.soundFx);
-  if (state.soundFx) playClickTone();
-});
-document.getElementById('btnTeamA').addEventListener('click', () => { state.teamA += 10; playSuccessChime(); showFxToast('🔵 Đội A +10 điểm!'); updateScoreHeader(); });
-document.getElementById('btnTeamB').addEventListener('click', () => { state.teamB += 10; playSuccessChime(); showFxToast('🟠 Đội B +10 điểm!'); updateScoreHeader(); });
+document.getElementById('btnTeamA').addEventListener('click', () => { state.teamA += 10; updateScoreHeader(); });
+document.getElementById('btnTeamB').addEventListener('click', () => { state.teamB += 10; updateScoreHeader(); });
 document.getElementById('btnResetScores').addEventListener('click', () => {
-  playClickTone(); state.teamA = 0; state.teamB = 0; updateScoreHeader(); dropdownPanel.classList.remove('open');
+  state.teamA = 0; state.teamB = 0; updateScoreHeader(); dropdownPanel.classList.remove('open');
 });
-
-const btnBattleMode = document.getElementById('btnBattleMode');
-const btnAutoScore = document.getElementById('btnAutoScore');
-const btnAutoNext = document.getElementById('btnAutoNext');
-const btnSwitchTurn = document.getElementById('btnSwitchTurn');
-btnBattleMode.addEventListener('click', () => {
-  playClickTone();
-  state.battleMode = !state.battleMode;
-  btnBattleMode.classList.toggle('active-toggle', state.battleMode);
-  btnBattleMode.textContent = `⚔️ Đấu đôi 2 Đội: ${state.battleMode ? 'ON' : 'OFF'}`;
-  [btnAutoScore, btnAutoNext, btnSwitchTurn].forEach(el => el.style.display = state.battleMode ? 'flex' : 'none');
-  updateTurnUI();
-});
-btnAutoScore.addEventListener('click', () => {
-  playClickTone();
-  state.autoScore = !state.autoScore;
-  btnAutoScore.classList.toggle('active-toggle', state.autoScore);
-  btnAutoScore.textContent = `⚡ Tự cộng điểm (+10): ${state.autoScore ? 'ON' : 'OFF'}`;
-});
-btnAutoNext.addEventListener('click', () => {
-  playClickTone();
-  state.autoNext = !state.autoNext;
-  btnAutoNext.classList.toggle('active-toggle', state.autoNext);
-  btnAutoNext.textContent = `⏭️ Tự chuyển câu mới: ${state.autoNext ? 'ON' : 'OFF'}`;
-});
-const switchTurn = () => { playClickTone(); state.currentTurn = state.currentTurn === 'A' ? 'B' : 'A'; updateTurnUI(); };
-btnSwitchTurn.addEventListener('click', switchTurn);
-document.getElementById('turnBadgeStrip').addEventListener('click', switchTurn);
-
-function toggleFullScreenMode() {
-  playClickTone();
-  if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {});
-  else document.exitFullscreen().catch(() => {});
-  dropdownPanel.classList.remove('open');
-}
-document.getElementById('btnFullScreen').addEventListener('click', toggleFullScreenMode);
-document.getElementById('btnFullScreenTop').addEventListener('click', toggleFullScreenMode);
-document.addEventListener('fullscreenchange', () => {
-  const isFs = !!document.fullscreenElement;
-  document.getElementById('btnFullScreen').textContent = isFs ? '🖥️ Exit Full Screen: ON' : '🖥️ Full Screen: OFF';
-  document.getElementById('btnFullScreenTop').textContent = isFs ? '🗗 Thoát Full Screen' : '🖥️ Full Screen';
-});
-
-document.getElementById('btnLoadAudio').addEventListener('click', () => { playClickTone(); document.getElementById('audioFileInput').click(); });
+document.getElementById('btnLoadAudio').addEventListener('click', () => document.getElementById('audioFileInput').click());
 document.getElementById('audioFileInput').addEventListener('change', (e) => {
   const file = e.target.files[0];
   if (file) {
@@ -2268,10 +1889,10 @@ document.getElementById('audioFileInput').addEventListener('change', (e) => {
   }
 });
 document.getElementById('btnPrev').addEventListener('click', () => {
-  if (state.currentIndex > 0) { if (autoNextTimer) clearTimeout(autoNextTimer); playClickTone(); stopSpeech(); state.currentIndex--; state.reorderPlaced = []; renderAll(); }
+  if (state.currentIndex > 0) { stopSpeech(); state.currentIndex--; state.reorderPlaced = []; renderAll(); }
 });
 document.getElementById('btnNext').addEventListener('click', () => {
-  if (state.currentIndex < state.filteredList.length - 1) { if (autoNextTimer) clearTimeout(autoNextTimer); playClickTone(); stopSpeech(); state.currentIndex++; state.reorderPlaced = []; renderAll(); }
+  if (state.currentIndex < state.filteredList.length - 1) { stopSpeech(); state.currentIndex++; state.reorderPlaced = []; renderAll(); }
 });
 document.addEventListener('keydown', (e) => {
   if (e.target.tagName === 'INPUT') return;
@@ -2286,7 +1907,6 @@ document.addEventListener('keydown', (e) => {
 });
 
 updateFilterBadge();
-updateTurnUI();
 renderAll();
 </script>
 </body>
