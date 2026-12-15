@@ -1038,11 +1038,7 @@
 
             const pendingList = JSON.parse(localStorage.getItem('gs_vip_registrations') || '[]');
             pendingList.push({
-                name,
-                phone,
-                grade,
-                plan,
-                note,
+                name, phone, grade, plan, note,
                 createdAt: new Date().toLocaleString('vi-VN')
             });
             localStorage.setItem('gs_vip_registrations', JSON.stringify(pendingList));
