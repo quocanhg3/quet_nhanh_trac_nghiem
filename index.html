@@ -4,201 +4,54 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Global Success Online - Tiếng Anh Tiểu Học</title>
-    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
-            --primary: #0ea5e9;
-            --accent: #6366f1;
-            --secondary: #38bdf8;
-            --success: #10b981;
-            --danger: #ef4444;
-            --dark: #0f172a;
-            --muted: #475569;
-            --bg: #f0f9ff;
-            --bg-grad-1: rgba(14, 165, 233, 0.16);
-            --bg-grad-2: rgba(99, 102, 241, 0.14);
+            --primary: #00a8ff;
+            --accent: #00a8ff;
+            --success: #4cd137;
+            --danger: #e84118;
+            --dark: #2f3640;
+            --bg: #f5f6fa;
             --white: #ffffff;
-            --card-shadow: 0 14px 34px rgba(15, 23, 42, 0.07);
-            --transition: all 0.32s cubic-bezier(.25,.8,.25,1);
+            --transition: all 0.3s cubic-bezier(.25,.8,.25,1);
         }
 
-        body.spring {
-            --primary: #16a34a;
-            --accent: #0d9488;
-            --secondary: #4ade80;
-            --bg: #f0fdf4;
-            --bg-grad-1: rgba(34, 197, 94, 0.18);
-            --bg-grad-2: rgba(20, 184, 166, 0.15);
-        body.summer {
-            --primary: #f59e0b;
-            --accent: #ea580c;
-            --secondary: #facc15;
-            --bg: #fffbeb;
-            --bg-grad-1: rgba(245, 158, 11, 0.18);
-            --bg-grad-2: rgba(249, 115, 22, 0.14);
-        body.autumn {
-            --primary: #ea580c;
-            --accent: #dc2626;
-            --secondary: #fb923c;
-            --bg: #fff7ed;
-            --bg-grad-1: rgba(234, 88, 12, 0.18);
-            --bg-grad-2: rgba(239, 68, 68, 0.13);
-        body.winter {
-            --primary: #0284c7;
-            --accent: #4f46e5;
-            --secondary: #38bdf8;
-            --bg: #f0f9ff;
-            --bg-grad-1: rgba(2, 132, 199, 0.18);
-            --bg-grad-2: rgba(79, 70, 229, 0.15);
+        body.spring { --primary: #44bd32; --accent: #2ecc71; --bg: #f1f8e9; }
+        body.summer { --primary: #fbc531; --accent: #e67e22; --bg: #fffde7; }
+        body.autumn { --primary: #e67e22; --accent: #d35400; --bg: #fff3e0; }
+        body.winter { --primary: #0097e6; --accent: #2980b9; --bg: #f0f2f5; }
 
         * { box-sizing: border-box; margin: 0; padding: 0; }
-
+        
         body {
             font-family: 'Quicksand', sans-serif;
             background-color: var(--bg);
-            background-image:
-                radial-gradient(circle at 12% 18%, var(--bg-grad-1) 0%, transparent 42%),
-                radial-gradient(circle at 88% 24%, var(--bg-grad-2) 0%, transparent 44%),
-                radial-gradient(circle at 50% 88%, var(--bg-grad-1) 0%, transparent 48%),
-                radial-gradient(rgba(15, 23, 42, 0.05) 1px, transparent 1px);
-            background-size: 100% 100%, 100% 100%, 100% 100%, 24px 24px;
             color: var(--dark);
             transition: background-color 0.8s ease;
             overflow-x: hidden;
-            position: relative;
-            min-height: 100vh;
-        .ambient-bg {
-            position: fixed;
-            inset: 0;
-            pointer-events: none;
-            z-index: 0;
-            overflow: hidden;
-        .bg-blob {
-            border-radius: 50%;
-            filter: blur(48px);
-            opacity: 0.45;
-            animation: driftBlob 16s ease-in-out infinite alternate;
-        .bg-blob.b1 {
-            width: 340px;
-            height: 340px;
-            background: var(--primary);
-            top: -80px;
-            left: -70px;
-        .bg-blob.b2 {
-            width: 380px;
-            height: 380px;
-            background: var(--accent);
-            top: 38%;
-            right: -110px;
-            animation-delay: -5s;
-        .bg-blob.b3 {
-            width: 300px;
-            height: 300px;
-            background: var(--secondary);
-            bottom: -90px;
-            left: 25%;
-            animation-delay: -9s;
-        .floating-glyph {
-            font-size: 2.1rem;
-            opacity: 0.16;
-            user-select: none;
-            animation: floatGlyph 9s ease-in-out infinite alternate;
-        .floating-glyph.g1 { top: 22%; left: 5%; animation-duration: 10s; }
-        .floating-glyph.g2 { top: 30%; right: 7%; font-size: 2.4rem; animation-duration: 12s; }
-        .floating-glyph.g3 { top: 64%; left: 8%; font-size: 1.9rem; animation-duration: 8.5s; }
-        .floating-glyph.g4 { top: 72%; right: 6%; font-size: 2.2rem; animation-duration: 11s; }
-        .floating-glyph.g5 { top: 48%; left: 48%; font-size: 1.8rem; animation-duration: 13s; }
-        @keyframes driftBlob {
-            0% { transform: translate3d(0, 0, 0) scale(1); }
-            100% { transform: translate3d(28px, 22px, 0) scale(1.08); }
-        @keyframes floatGlyph {
-            0% { transform: translate3d(0, 0, 0) rotate(-6deg); }
-            100% { transform: translate3d(0, -18px, 0) rotate(8deg); }
-        @media (prefers-reduced-motion: reduce) {
-            .bg-blob, .floating-glyph, .hero-mascot, .live-dot {
-                animation: none !important;
-            }
         }
 
         header {
-            position: relative;
-            z-index: 2;
-            background: linear-gradient(125deg, var(--primary) 0%, var(--accent) 100%);
+            background: linear-gradient(135deg, var(--primary), var(--accent));
             color: white;
-            padding: 34px 5% 42px 5%;
+            padding: 40px 5%;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            box-shadow: 0 12px 32px rgba(15, 23, 42, 0.14);
-            gap: 22px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            gap: 20px;
             flex-wrap: wrap;
-            overflow: hidden;
-        header::before, header::after {
-            content: "";
-            position: absolute;
-            border-radius: 50%;
-            background: rgba(255, 255, 255, 0.1);
-            pointer-events: none;
-        header::before {
-            width: 280px;
-            height: 280px;
-            top: -120px;
-            right: 22%;
-        header::after {
-            width: 200px;
-            height: 200px;
-            bottom: -95px;
-            left: 12%;
-        .logo-wrap {
-            gap: 18px;
-            position: relative;
-            z-index: 1;
-        .hero-mascot {
-            width: 78px;
-            height: 78px;
-            border-radius: 24px;
-            background: rgba(255, 255, 255, 0.22);
-            border: 2.5px solid rgba(255, 255, 255, 0.75);
-            justify-content: center;
-            box-shadow: 0 10px 24px rgba(15, 23, 42, 0.15);
-            backdrop-filter: blur(6px);
-            animation: mascotBob 3.4s ease-in-out infinite alternate;
-            flex-shrink: 0;
-        @keyframes mascotBob {
-            0% { transform: translateY(0) rotate(-2deg); }
-            100% { transform: translateY(-6px) rotate(3deg); }
-        .logo h1 {
-            font-size: 2.35rem;
-            font-weight: 800;
-            margin-bottom: 6px;
-            letter-spacing: -0.02em;
-            text-shadow: 0 2px 10px rgba(15, 23, 42, 0.15);
-        .logo p {
-            font-size: 1.12rem;
-            font-weight: 600;
-            opacity: 0.95;
-        .header-tags {
-            gap: 8px;
-            flex-wrap: wrap;
-            margin-top: 10px;
         }
 
-        .header-chip {
-            background: rgba(255, 255, 255, 0.2);
-            border: 1px solid rgba(255, 255, 255, 0.45);
-            padding: 4px 12px;
-            border-radius: 999px;
-            font-size: 0.85rem;
-            font-weight: 700;
-        }
+        .logo h1 { font-size: 2.5rem; margin-bottom: 8px; }
+        .logo p { font-size: 1.2rem; opacity: 0.9; }
 
         .header-right {
             display: flex;
             align-items: center;
-            gap: 16px;
+            gap: 20px;
             flex-wrap: wrap;
-            position: relative;
-            z-index: 1;
         .stats-bar {
             flex-direction: column;
             gap: 10px;
@@ -242,15 +95,15 @@
 
         .account-badge {
             background: rgba(255, 255, 255, 0.22);
-            border: 2px solid rgba(255, 255, 255, 0.72);
+            border: 2px solid rgba(255, 255, 255, 0.7);
             border-radius: 18px;
-            padding: 12px 18px;
+            padding: 12px 20px;
             text-align: right;
-            backdrop-filter: blur(6px);
+            backdrop-filter: blur(4px);
         }
 
         .account-badge.vip-active {
-            background: rgba(16, 185, 129, 0.28);
+            background: rgba(16, 185, 129, 0.25);
             border-color: #6ee7b7;
         }
 
@@ -258,11 +111,11 @@
             display: inline-block;
             background: #f59e0b;
             color: #0f172a;
-            font-weight: 800;
-            font-size: 0.84rem;
-            padding: 3px 11px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            padding: 3px 10px;
             border-radius: 999px;
-            margin-bottom: 7px;
+            margin-bottom: 6px;
         }
 
         .account-badge.vip-active .role-tag {
@@ -288,27 +141,22 @@
             font-size: 0.92rem;
             cursor: pointer;
             transition: var(--transition);
-            box-shadow: 0 4px 10px rgba(15, 23, 42, 0.12);
         }
 
         .account-badge .login-prompt-btn:hover {
             background: #fef08a;
-            transform: translateY(-2px);
+            transform: translateY(-1px);
         }
 
         #calendar-widget {
-            min-width: 132px;
+            min-width: 140px;
             background: var(--white);
             border-radius: 24px;
             overflow: hidden;
-            box-shadow: 0 12px 25px rgba(15, 23, 42, 0.16);
+            box-shadow: 0 12px 25px rgba(0,0,0,0.15);
             text-align: center;
             border: 4px solid var(--white);
         }
-
-        .cal-header { background: var(--danger); color: white; padding: 7px; font-weight: 800; font-size: 0.9rem; }
-        .cal-date { font-size: 2.5rem; font-weight: 800; color: var(--dark); display: block; line-height: 1.1; padding-top: 4px; }
-        .cal-year { font-size: 0.92rem; font-weight: 700; color: #64748b; display: block; padding-bottom: 6px; }
 
         @media (max-width: 680px) {
             .stats-bar {
@@ -322,22 +170,24 @@
                 padding-left: 12px;
                 border-left: 1px dashed rgba(255, 255, 255, 0.45);
         }
+        .cal-header { background: var(--danger); color: white; padding: 8px; font-weight: 700; }
+        .cal-date { font-size: 2.6rem; font-weight: 800; color: var(--dark); display: block; line-height: 1.1; padding-top: 4px; }
+        .cal-year { font-size: 0.95rem; color: #999; display: block; padding-bottom: 6px; }
 
         nav {
-            background: rgba(255, 255, 255, 0.9);
-            backdrop-filter: blur(10px);
-            padding: 16px 0;
+            background: var(--white);
+            padding: 20px 0;
             position: sticky;
             top: 0;
             z-index: 1000;
-            box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
         }
 
         .nav-links {
             display: flex;
             justify-content: center;
             list-style: none;
-            gap: 16px;
+            gap: 20px;
             flex-wrap: wrap;
         }
 
@@ -345,201 +195,97 @@
             text-decoration: none;
             color: var(--primary);
             font-weight: 700;
-            font-size: 1.2rem;
-            padding: 10px 28px;
+            font-size: 1.3rem;
+            padding: 12px 30px;
             border: 2px solid var(--primary);
             border-radius: 50px;
             transition: var(--transition);
             display: inline-flex;
             align-items: center;
             gap: 8px;
-            background: #ffffff;
         }
 
         .nav-links li a:hover, .nav-links li a.active {
-            background: linear-gradient(135deg, var(--primary), var(--accent));
-            border-color: transparent;
+            background: var(--primary);
             color: white;
-            box-shadow: 0 8px 18px rgba(14, 165, 233, 0.25);
-            transform: translateY(-1px);
         }
 
-        main {
-            z-index: 1;
-            max-width: 1400px;
-            margin: 36px auto 64px auto;
-            padding: 0 28px;
-        .hero-showcase {
-            background: linear-gradient(135deg, rgba(255, 255, 255, 0.94) 0%, rgba(240, 249, 255, 0.96) 100%);
-            border: 2.5px solid rgba(14, 165, 233, 0.22);
-            border-radius: 30px;
-            padding: 28px 34px;
-            margin-bottom: 36px;
-            grid-template-columns: 1.35fr 0.95fr;
-            gap: 28px;
-            box-shadow: 0 16px 40px rgba(15, 23, 42, 0.06);
-            overflow: hidden;
-        @media (max-width: 900px) {
-            .hero-showcase {
-                grid-template-columns: 1fr;
-                padding: 24px;
-            }
-        .hero-kicker {
-            display: inline-flex;
-            gap: 8px;
-            background: #e0f2fe;
-            color: #0369a1;
-            font-size: 0.9rem;
-            padding: 6px 14px;
-            border-radius: 999px;
-            margin-bottom: 12px;
-        .hero-showcase h2 {
-            font-size: 2rem;
-            line-height: 1.25;
-            margin-bottom: 10px;
-        .hero-showcase p {
-            font-size: 1.06rem;
-            line-height: 1.6;
-            margin-bottom: 18px;
-        .hero-cta-group {
-            flex-wrap: wrap;
-        .btn-hero-main {
-            padding: 13px 24px;
-            border: none;
-            background: linear-gradient(135deg, var(--primary), var(--accent));
-            color: #ffffff;
-            box-shadow: 0 10px 22px rgba(14, 165, 233, 0.28);
-        .btn-hero-main:hover {
-            box-shadow: 0 14px 28px rgba(14, 165, 233, 0.36);
-        .btn-hero-sub {
-            padding: 13px 20px;
-            border: 2px solid #cbd5e1;
-            font-size: 1.02rem;
-            font-weight: 700;
-        .btn-hero-sub:hover {
-            color: var(--primary);
-        .hero-visual-panel {
-            grid-template-columns: repeat(2, 1fr);
-        .skill-tile {
-            border-radius: 20px;
-            padding: 16px;
-            border: 2px solid #e2e8f0;
-            box-shadow: 0 8px 20px rgba(15, 23, 42, 0.04);
-        .skill-tile:hover {
-            transform: translateY(-3px);
-        .skill-tile-icon {
-            width: 44px;
-            height: 44px;
-            border-radius: 14px;
-            justify-content: center;
-            font-size: 1.45rem;
-            flex-shrink: 0;
-        .skill-tile h4 {
-            font-size: 1rem;
-        .skill-tile span {
-            font-size: 0.84rem;
-            color: #64748b;
-        .section-heading {
-            text-align: center;
-            margin-bottom: 26px;
-        .section-heading h2 {
-            font-size: 2.25rem;
-            margin-bottom: 6px;
-        .section-heading p {
+        main { max-width: 1400px; margin: 50px auto; padding: 0 30px; }
 
         .unit-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
-            gap: 28px;
+            grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+            gap: 35px;
         }
 
         .unit-card {
-            background: rgba(255, 255, 255, 0.96);
-            border-radius: 28px;
-            padding: 28px;
-            box-shadow: var(--card-shadow);
-            border: 2px solid rgba(226, 232, 240, 0.9);
+            background: var(--white);
+            border-radius: 30px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.04);
             border-bottom: 8px solid var(--primary);
             transition: var(--transition);
             display: flex;
             flex-direction: column;
             justify-content: space-between;
             position: relative;
-            animation: cardFadeUp 0.45s ease both;
         }
 
-        @keyframes cardFadeUp {
-            from { opacity: 0; transform: translateY(14px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        .unit-card:hover {
-            transform: translateY(-7px);
-            box-shadow: 0 22px 42px rgba(15, 23, 42, 0.11);
-        }
+        .unit-card:hover { transform: translateY(-8px); box-shadow: 0 18px 36px rgba(0,0,0,0.08); }
 
         .unit-card h3 {
-            font-size: 1.45rem;
-            font-weight: 800;
-            margin-bottom: 16px;
+            font-size: 1.5rem;
+            margin-bottom: 15px;
             color: var(--dark);
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 10px;
         }
 
         .free-tag {
-            font-size: 0.82rem;
+            font-size: 0.85rem;
             background: #d1fae5;
             color: #065f46;
-            padding: 5px 11px;
+            padding: 4px 10px;
             border-radius: 999px;
-            font-weight: 800;
-            white-space: nowrap;
+            font-weight: 700;
         }
 
         .unit-card.semester-card {
-            border-color: #fde68a;
             border-bottom: 8px solid #f59e0b;
             background: linear-gradient(180deg, #ffffff 0%, #fffbeb 100%);
-            box-shadow: 0 16px 38px rgba(245, 158, 11, 0.18);
+            box-shadow: 0 14px 34px rgba(245, 158, 11, 0.16);
         }
 
         .topic-btn {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            background: #f8fafc;
-            padding: 14px 16px;
-            border-radius: 16px;
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 15px;
             margin-bottom: 10px;
             cursor: pointer;
-            font-weight: 700;
-            border: 1.5px solid #e2e8f0;
+            font-weight: 600;
+            border: 1.5px solid transparent;
             transition: var(--transition);
         }
 
-        .topic-btn:hover {
-            background: #fffbeb;
-            border-color: #f59e0b;
-            color: #92400e;
-            transform: translateX(4px);
-        }
+        .topic-btn:hover { background: #fffbeb; border-color: #f59e0b; color: #92400e; }
 
         .card-btn {
-            padding: 13px;
+            padding: 12px;
             color: white;
             border: none;
-            border-radius: 14px;
+            border-radius: 12px;
             font-family: 'Quicksand', sans-serif;
-            font-size: 1.02rem;
-            font-weight: 800;
+            font-size: 1rem;
+            font-weight: 700;
             cursor: pointer;
             transition: var(--transition);
         }
 
-        .card-btn:hover { opacity: 0.94; transform: translateY(-2px); }
+        .card-btn:hover { opacity: 0.92; transform: translateY(-2px); }
 
         .custom-modal {
             display: none;
@@ -550,7 +296,7 @@
             align-items: center;
             justify-content: center;
             padding: 16px;
-            backdrop-filter: blur(4px);
+            backdrop-filter: blur(3px);
             overflow-y: auto;
         }
 
@@ -578,7 +324,7 @@
             border-radius: 28px;
             padding: 28px 30px;
             box-shadow: 0 25px 60px rgba(0, 0, 0, 0.38);
-            border: 4px solid #2563eb;
+            border: 4px solid #ef4444;
             text-align: center;
             animation: popIn 0.25s ease;
             position: relative;
@@ -605,27 +351,26 @@
         }
 
         .paywall-icon {
-            width: 64px;
-            height: 64px;
+            width: 66px;
+            height: 66px;
             margin: 0 auto 12px auto;
             border-radius: 50%;
-            background: #dbeafe;
-            color: #1d4ed8;
-            font-size: 30px;
+            background: #fee2e2;
+            color: #dc2626;
+            font-size: 32px;
             display: flex;
             align-items: center;
             justify-content: center;
         }
 
         .paywall-box h2 {
-            font-size: 1.58rem;
-            font-weight: 800;
+            font-size: 1.6rem;
             color: #0f172a;
             margin-bottom: 8px;
         }
 
         .paywall-box p.subtitle {
-            font-size: 1.02rem;
+            font-size: 1.05rem;
             color: #475569;
             line-height: 1.5;
             margin-bottom: 18px;
@@ -792,7 +537,7 @@
             border: 2px solid #cbd5e1;
             border-radius: 16px;
             padding: 16px;
-            margin-bottom: 14px;
+            margin-bottom: 16px;
             text-align: left;
         }
 
@@ -1067,36 +812,10 @@
 </head>
 <body id="main-body">
 
-    <div class="ambient-bg" aria-hidden="true">
-        <div class="bg-blob b1"></div>
-        <div class="bg-blob b2"></div>
-        <div class="bg-blob b3"></div>
-        <span class="floating-glyph g1">ABC</span>
-        <span class="floating-glyph g2">⭐</span>
-        <span class="floating-glyph g3">🎧</span>
-        <span class="floating-glyph g4">🚀</span>
-        <span class="floating-glyph g5">📚</span>
-    </div>
-
     <header>
-        <div class="logo-wrap">
-            <div class="hero-mascot" aria-hidden="true">
-                <svg width="46" height="46" viewBox="0 0 64 64" fill="none">
-                    <circle cx="32" cy="34" r="22" fill="#FEF08A" stroke="#FFFFFF" stroke-width="3"/>
-                    <circle cx="24" cy="31" r="3.2" fill="#0F172A"/>
-                    <circle cx="40" cy="31" r="3.2" fill="#0F172A"/>
-                    <path d="M24 41C26.5 44.5 37.5 44.5 40 41" stroke="#0F172A" stroke-width="3.2" stroke-linecap="round"/>
-                    <path d="M16 18L32 9L48 18L32 25L16 18Z" fill="#1E293B" stroke="#FFFFFF" stroke-width="2"/>
-                    <path d="M48 18V27" stroke="#F59E0B" stroke-width="2.6" stroke-linecap="round"/>
-                </svg>
-            <div class="logo">
-                <h1>Global Success Online</h1>
-                <p>Học tập thông minh - Kết nối thành công</p>
-                <div class="header-tags">
-                    <span class="header-chip">🎯 Chuẩn Global Success 1–5</span>
-                    <span class="header-chip">🔊 Audio Giọng Chuẩn</span>
-                    <span class="header-chip">🎮 Tương Tác 4 Kỹ Năng</span>
-                </div>
+        <div class="logo">
+            <h1>Global Success Online</h1>
+            <p>Học tập thông minh - Kết nối thành công</p>
         </div>
 
         <div class="header-right">
@@ -1659,34 +1378,7 @@
 
         function loadGradeContent(grade) {
             const app = document.getElementById('app-content');
-            let html = `
-                <section class="hero-showcase" aria-label="Giới thiệu chương trình">
-                    <div>
-                        <div class="hero-kicker">✨ Nền Tảng Luyện Tiếng Anh Tiểu Học Trực Tuyến</div>
-                        <h2>Học Vui Như Chơi — Nắm Vững Kiến Thức Global Success Lớp ${grade}</h2>
-                        <p>Hệ thống bài tập tương tác trực quan kết hợp phát âm chuẩn bản xứ, trò chơi lật thẻ, ghép câu và thử thách tổng hợp giúp học sinh tự tin chinh phục mọi bài kiểm tra.</p>
-                        <div class="hero-cta-group">
-                            <button type="button" class="btn-hero-main" onclick="openExercise('${REVIEW_GAME_FILE}?mode=challenge')">🚀 Bắt đầu Thử thách ngay</button>
-                            <button type="button" class="btn-hero-sub" onclick="openMarathonSelector()">📚 Chọn Đề Ôn Tập</button>
-                    <div class="hero-visual-panel">
-                            <div class="skill-tile-icon" style="background:#dbeafe; color:#1d4ed8;">🎧</div>
-                                <h4>Listening</h4>
-                                <span>Giọng đọc chuẩn xác</span>
-                            <div class="skill-tile-icon" style="background:#dcfce7; color:#15803d;">🗣️</div>
-                                <h4>Speaking</h4>
-                                <span>Luyện phản xạ tự tin</span>
-                            <div class="skill-tile-icon" style="background:#fef3c7; color:#b45309;">📖</div>
-                                <h4>Reading</h4>
-                                <span>Hình ảnh sinh động</span>
-                            <div class="skill-tile-icon" style="background:#f3e8ff; color:#7e22ce;">✍️</div>
-                                <h4>Writing</h4>
-                                <span>Ghép từ &amp; câu thông minh</span>
-                </section>
-                <div class="section-heading">
-                    <h2>Chương trình Lớp ${grade}</h2>
-                    <p>Chọn chủ đề bên dưới để mở giao diện luyện tập toàn màn hình</p>
-                </div>
-            `;
+            let html = `<h2 style="text-align:center; margin-bottom:24px; font-size:2.5rem;">Chương trình Lớp ${grade}</h2>`;
 
             html += `<div class="unit-grid">`;
 
@@ -1707,8 +1399,8 @@
                                 </div>
                             </div>
                             <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:15px;">
-                                <button class="card-btn" onclick="openExercise('${path}-review.html')" style="background:#10b981;">Ôn tập</button>
-                                <button class="card-btn" onclick="openExercise('${path}-hard.html')" style="background:#1e293b;">Thử thách</button>
+                                <button class="card-btn" onclick="openExercise('${path}-review.html')" style="background:#4cd137;">Ôn tập</button>
+                                <button class="card-btn" onclick="openExercise('${path}-hard.html')" style="background:#2f3640;">Thử thách</button>
                             </div>
                         </div>`;
                 }
