@@ -827,13 +827,13 @@
             <div class="account-badge" id="account-badge">
                 <span class="role-tag" id="role-tag">👤 Chế độ Khách (Guest)</span>
                 <div class="btn-row">
-                    <button class="login-prompt-btn" id="auth-action-btn" onclick="showPaywall('Tài khoản VIP & Toàn bộ kho bài tập', 'register')">🔑 Đăng nhập / Mua tài khoản</button>
+                    <button type="button" class="login-prompt-btn" id="auth-action-btn" onclick="showPaywall('Tài khoản VIP & Toàn bộ kho bài tập', 'login')">🔑 Đăng nhập / Mua tài khoản</button>
                 </div>
             </div>
             <div id="calendar-widget">
-                <div class="cal-header" id="cal-month">THÁNG ...</div>
+                <div class="cal-header" id="cal-month">THÁNG 12</div>
                 <div class="cal-body">
-                    <span class="cal-date" id="cal-day">00</span>
+                    <span class="cal-date" id="cal-day">16</span>
                     <span class="cal-year" id="cal-year">2026</span>
                 </div>
             </div>
@@ -850,46 +850,43 @@
         <div class="selector-box" onclick="event.stopPropagation()">
             <div class="selector-header">
                 <h2>🏆 First Semester Review — Chọn Đề Ôn Tập</h2>
-                <button class="selector-close" onclick="closeMarathonSelector()" title="Đóng">×</button>
             </div>
+            <button type="button" class="modal-close-btn" onclick="closeMarathonSelector()" title="Đóng">×</button>
             <div class="marathon-list" id="marathon-list-container"></div>
         </div>
     </div>
 
     <div id="paywall-modal" class="custom-modal" onclick="closePaywall()">
         <div class="paywall-box" onclick="event.stopPropagation()">
-            <button class="paywall-top-close" onclick="closePaywall()" title="Đóng">×</button>
-            <div class="paywall-icon">🔒</div>
-            <h2>Yêu Cầu Đăng Nhập &amp; Mua Tài Khoản</h2>
+            <button type="button" class="modal-close-btn" onclick="closePaywall()" title="Đóng">×</button>
+            <div class="paywall-icon">🔐</div>
+            <h2>Đăng Nhập Hệ Thống &amp; Kích Hoạt Tài Khoản</h2>
             <p class="subtitle" id="paywall-message">
-                Nội dung này chỉ dành cho thành viên đã đăng ký.<br>
-                Vui lòng <strong>đăng nhập</strong> hoặc <strong>đăng ký mua tài khoản VIP</strong> bên dưới!
+                Vui lòng <strong>đăng nhập bằng mã kích hoạt</strong> hoặc <strong>đăng ký tài khoản</strong> để mở khóa đầy đủ nội dung!
             </p>
 
             <div class="modal-tabs">
-                <button type="button" class="modal-tab-btn active" id="tab-btn-register" onclick="switchPaywallTab('register')">
+                <button type="button" class="modal-tab-btn" id="tab-btn-register" onclick="switchPaywallTab('register')">
                     📝 Đăng ký &amp; Mua tài khoản
                 </button>
-                <button type="button" class="modal-tab-btn" id="tab-btn-login" onclick="switchPaywallTab('login')">
+                <button type="button" class="modal-tab-btn active" id="tab-btn-login" onclick="switchPaywallTab('login')">
                     🔑 Đã có tài khoản (Đăng nhập)
                 </button>
             </div>
 
-            <div class="tab-panel active" id="tab-panel-register">
-                <div class="pricing-grid">
-                    <div class="plan-card selected" onclick="selectPlan(this, 'Gói Tài Khoản VIP (49.000đ)')">
-                        <span class="plan-badge">Ưu đãi</span>
-                        <h4>Gói Tài Khoản VIP</h4>
-                        <div class="plan-price">49.000đ</div>
-                        <div class="plan-desc">Mở khóa đầy đủ các Unit, Đề ôn tập &amp; Bản V1, V2, V3</div>
-                    </div>
+            <div class="tab-panel" id="tab-panel-register">
+                <div class="plan-card">
+                    <span class="plan-badge">Ưu đãi</span>
+                    <h4>Gói Tài Khoản VIP</h4>
+                    <div class="plan-price">49.000đ</div>
+                    <div class="plan-desc">Mở khóa đầy đủ các Unit, Đề ôn tập &amp; Toàn bộ kho bài</div>
                 </div>
 
                 <div class="payment-info-box">
                     <strong>💳 Thông tin thanh toán &amp; kích hoạt tài khoản:</strong><br>
                     • <strong>Chuyển khoản Ngân hàng / Ví điện tử:</strong> [Tên Ngân Hàng] — STK: <code>0123456789</code> — Chủ TK: <strong>NGUYEN QUOC ANH</strong><br>
                     • <strong>Nội dung chuyển khoản:</strong> <code>VIP [Số điện thoại] [Họ tên]</code><br>
-                    • <strong>Zalo / Hotline hỗ trợ cấp mã ngay:</strong> <code>090x.xxx.xxx</code> (Kích hoạt trong 5 phút)
+                    • <strong>Zalo / Hotline hỗ trợ cấp mã ngay:</strong> <code>090x.xxx.xxx</code>
                 </div>
 
                 <div class="reg-success-box" id="reg-success-box"></div>
@@ -897,7 +894,7 @@
                 <form id="vip-register-form" onsubmit="submitRegistrationForm(event)">
                     <div class="reg-form-grid">
                         <div class="form-group">
-                            <label for="reg-fullname">Họ và tên Phụ huynh / Học sinh *</label>
+                            <label for="reg-fullname">Họ và tên Giáo viên / Phụ huynh *</label>
                             <input type="text" id="reg-fullname" required placeholder="VD: Nguyễn Minh Anh">
                         </div>
                         <div class="form-group">
@@ -923,25 +920,26 @@
                         </div>
                     </div>
                     <div class="form-group">
-                        <label for="reg-note">Ghi chú / Mã giao dịch chuyển khoản (nếu đã thanh toán)</label>
-                        <input type="text" id="reg-note" placeholder="VD: Đã chuyển khoản VCB lúc 20:30...">
+                        <label for="reg-note">Ghi chú / Mã giao dịch chuyển khoản</label>
+                        <input type="text" id="reg-note" placeholder="VD: Đã chuyển khoản lúc 20:30...">
                     </div>
                     <button type="submit" class="btn-paywall-primary">
-                        ✅ Gửi đăng ký &amp; Nhận mã kích hoạt VIP
+                        ✅ Gửi đăng ký &amp; Nhận mã kích hoạt
                     </button>
                 </form>
             </div>
 
-            <div class="tab-panel" id="tab-panel-login">
+            <div class="tab-panel active" id="tab-panel-login">
                 <div class="vip-login-box">
                     <label for="vip-code-input">Nhập mã kích hoạt tài khoản đã được cấp:</label>
                     <div class="vip-login-row">
-                        <input type="password" id="vip-code-input" placeholder="Nhập mã tài khoản..." onkeydown="if(event.key==='Enter'){unlockVipSession();}">
-                        <button type="button" onclick="unlockVipSession()">Đăng nhập</button>
+                        <input type="password" id="vip-code-input" autocomplete="off" placeholder="Nhập mã tài khoản..." onkeydown="if(event.key==='Enter'){unlockVipSession();}">
+                        <button type="button" id="login-submit-btn" onclick="unlockVipSession()">Đăng nhập</button>
                     </div>
-                    <p style="font-size: 0.9rem; color: #64748b; margin-top: 10px; margin-bottom: 0;">
-                        * Nếu bạn chưa có mã đăng nhập, vui lòng chuyển sang tab <strong>"Đăng ký &amp; Mua tài khoản"</strong> để đăng ký.
-                    </p>
+                    <div class="auth-status-msg" id="auth-status-msg"></div>
+                </div>
+                <div class="security-note-box">
+                    🛡️ Xác thực bằng băm SHA-256 có muối trực tiếp trên trình duyệt, giới hạn 5 lần nhập sai và tự động hết hạn phiên sau 4 giờ.
                 </div>
             </div>
 
@@ -956,8 +954,8 @@
 
     <div id="exercise-overlay">
         <div class="overlay-controls">
-            <button class="ctrl-btn" id="fs-btn" onclick="toggleFullscreen()">⛶ Toàn màn hình</button>
-            <button class="ctrl-btn close-btn" onclick="closeExercise()" title="Đóng">×</button>
+            <button type="button" class="ctrl-btn" id="fs-btn" onclick="toggleFullscreen()">⛶ Toàn màn hình</button>
+            <button type="button" class="ctrl-btn close-btn" onclick="closeExercise()" title="Đóng">×</button>
         </div>
         <div class="modal-container">
             <iframe id="exercise-frame" src="" allowfullscreen></iframe>
@@ -965,104 +963,355 @@
     </div>
 
     <script>
-        // accessRole: 'guest' | 'v2_v3' (VAN2026, HIEN2026) | 'vip' (VIP2026)
-        let accessRole = 'guest';
-        let currentGrade = 5;
-        let pendingProtectedAction = null;
-
-        const REVIEW_GAME_FILE = "Global%20Success%205%20First%20Semester%20Review.html";
-        const V2_FILE = "First_Semester_Global_Success_5_Mega_Marathon_v2.html";
-        const V3_FILE = "First_Semester_Global_Success_5_Mega_Marathon-v3.html";
-
-        const V2_V3_CODES = new Set(["VAN2026", "HIEN2026"]);
-        const VIP_CODES = new Set(["VIP2026"]);
-
-        const GRADE_5_MARATHON_VERSIONS = [
-            {
-                title: "🎮 Global Success 5 - First Semester Review (Interactive Game)",
-                desc: "Chế độ Từ vựng, Ngữ pháp, Tổ hợp kiến thức & Thử thách (Units 1–10): Trắc nghiệm, Ghép chữ/câu, Nối cặp, Lật thẻ, Đúng/Sai & Speaking.",
-                url: `${REVIEW_GAME_FILE}?mode=challenge`,
-                allowedForGuest: true,
-                requiresRole: null,
-                isV3: true
-            },
-            {
-                title: "🔥 Global Success 5 - Mega Marathon (Bản 1)",
-                desc: "93 câu hỏi 4 kỹ năng (Listening, Reading, Writing, Speaking) + Random Test 30 câu.",
-                url: "First_Semester_Global_Success_5_Mega_Marathon.html",
-                allowedForGuest: false,
-                requiresRole: "vip",
-                isV3: false
-            },
-            {
-                title: "⚡ Global Success 5 - Mega Marathon (Bản 2)",
-                desc: "93 câu hỏi soạn mới hoàn toàn 4 kỹ năng (Listening, Reading, Writing, Speaking) + Random Test 30 câu.",
-                url: V2_FILE,
-                allowedForGuest: false,
-                requiresRole: "v2_v3",
-                isV3: false
-            },
-            {
-                title: "🚀 Global Success 5 - Mega Marathon (Bản 3 - V3 Nâng cấp)",
-                desc: "93 câu hỏi 4 kỹ năng tích hợp hình ảnh PNG sắc nét (thư mục images) + Chế độ Đấu đôi 2 Đội + Random Test 30 câu.",
-                url: V3_FILE,
-                allowedForGuest: false,
-                requiresRole: "v2_v3",
-                isV3: false
-            }
-        ];
-
-        /**
-         * AnalyticsTracker:
-         * - Theo dõi tổng lượt xem (localStorage) và khách đang online (heartbeat + BroadcastChannel).
-         * - Có thể cắm thêm backend/Firebase ở hook `onSync` nếu cần đếm toàn cầu đa thiết bị.
-         */
-        const AnalyticsTracker = (() => {
-            const TOTAL_VIEWS_KEY = "gs_total_views_v1";
-            const PRESENCE_MAP_KEY = "gs_live_presence_v1";
-            const SESSION_COUNTED_KEY = "gs_session_counted_v1";
-            const CHANNEL_NAME = "gs_presence_channel_v1";
-            const HEARTBEAT_MS = 4000;
-            const TTL_MS = 10000;
-
-            let clientId = null;
-            let channel = null;
-            let heartbeatTimer = null;
-            let onUpdateCallback = null;
-
-            function safeGetStorage(storage, key) {
+        // Safe storage wrapper for strict/sandboxed/Zalo WebViews
+        const SafeStore = (() => {
+            const mem = new Map();
+            function get(store, key) {
                 try {
-                    return storage.getItem(key);
+                    if (store) return store.getItem(key);
+                } catch (_) {}
+                return mem.has(key) ? mem.get(key) : null;
+            }
+            function set(store, key, val) {
+                try {
+                    if (store) {
+                        store.setItem(key, val);
+                        return;
+                    }
+                } catch (_) {}
+                mem.set(key, String(val));
+            }
+            function remove(store, key) {
+                try {
+                    if (store) store.removeItem(key);
+                } catch (_) {}
+                mem.delete(key);
+            }
+            return {
+                localGet: (k) => get(window.localStorage, k),
+                localSet: (k, v) => set(window.localStorage, k, v),
+                sessionGet: (k) => get(window.sessionStorage, k),
+                sessionSet: (k, v) => set(window.sessionStorage, k, v),
+                sessionRemove: (k) => remove(window.sessionStorage, k)
+            };
+        })();
+
+        const SecurityConfig = Object.freeze({
+            SESSION_TTL_MS: 4 * 60 * 60 * 1000,
+            MAX_LOGIN_ATTEMPTS: 5,
+            LOCKOUT_MS: 60 * 1000
+        });
+
+        const StaticAuthService = (() => {
+            const SESSION_KEY = "gs_auth_session_v2";
+            const ATTEMPT_KEY = "gs_auth_attempts_v2";
+            const HASH_SALT = "GS_THMH_2026_SALT::";
+
+            const HASH_ROLE_TABLE = Object.freeze({
+                "b8fdca6ddcf6405700845f42eebe684c8d9d60c2fc1b036d3fc97e4a827f4c13": {
+                    role: "v2_v3",
+                    resources: {
+                        v2: "First_Semester_Global_Success_5_Mega_Marathon_v2.html",
+                        v3: "First_Semester_Global_Success_5_Mega_Marathon-v3.html"
+                    }
+                },
+                "0b2b02c468f6d6dbe3f1ebac9f2e6b416e17bec902eed942394598f9892fbbaf": {
+                    role: "v2_v3",
+                    resources: {
+                        v2: "First_Semester_Global_Success_5_Mega_Marathon_v2.html",
+                        v3: "First_Semester_Global_Success_5_Mega_Marathon-v3.html"
+                    }
+                },
+                "97c6c27ada83989142fcd8a9af924d4e6b8c6e6f900209efc3c5945ebb6aee8b": {
+                    role: "vip",
+                    resources: {
+                        v1: "First_Semester_Global_Success_5_Mega_Marathon.html",
+                        v2: "First_Semester_Global_Success_5_Mega_Marathon_v2.html",
+                        v3: "First_Semester_Global_Success_5_Mega_Marathon-v3.html"
+                    }
+                }
+            });
+
+            function readAttempts() {
+                try {
+                    const raw = SafeStore.sessionGet(ATTEMPT_KEY);
+                    if (!raw) return { count: 0, lockedUntil: 0 };
+                    const parsed = JSON.parse(raw);
+                    return {
+                        count: Number(parsed.count) || 0,
+                        lockedUntil: Number(parsed.lockedUntil) || 0
+                    };
+                } catch (_) {
+                    return { count: 0, lockedUntil: 0 };
+                }
+            }
+
+            function writeAttempts(state) {
+                SafeStore.sessionSet(ATTEMPT_KEY, JSON.stringify(state));
+            }
+
+            function checkRateLimit() {
+                const now = Date.now();
+                const state = readAttempts();
+                if (state.lockedUntil > now) {
+                    return { allowed: false, waitSec: Math.ceil((state.lockedUntil - now) / 1000) };
+                }
+                if (state.lockedUntil !== 0 && state.lockedUntil <= now) {
+                    writeAttempts({ count: 0, lockedUntil: 0 });
+                }
+                return { allowed: true, waitSec: 0 };
+            }
+
+            function recordFailedAttempt() {
+                const state = readAttempts();
+                const nextCount = state.count + 1;
+                if (nextCount >= SecurityConfig.MAX_LOGIN_ATTEMPTS) {
+                    const lockedUntil = Date.now() + SecurityConfig.LOCKOUT_MS;
+                    writeAttempts({ count: nextCount, lockedUntil });
+                    return { locked: true, remaining: 0, waitSec: Math.ceil(SecurityConfig.LOCKOUT_MS / 1000) };
+                }
+                writeAttempts({ count: nextCount, lockedUntil: 0 });
+                return { locked: false, remaining: SecurityConfig.MAX_LOGIN_ATTEMPTS - nextCount, waitSec: 0 };
+            }
+
+            function resetAttempts() {
+                writeAttempts({ count: 0, lockedUntil: 0 });
+            }
+
+            // Pure JS SHA-256 fallback so older/Zalo WebViews without crypto.subtle still work smoothly
+            function pureSha256Hex(ascii) {
+                function rightRotate(value, amount) {
+                    return (value >>> amount) | (value << (32 - amount));
+                }
+                let mathPow = Math.pow;
+                let maxWord = mathPow(2, 32);
+                let lengthProperty = "length";
+                let i, j;
+                let result = "";
+                let words = [];
+                let asciiBitLength = ascii[lengthProperty] * 8;
+                let hash = pureSha256Hex.h = pureSha256Hex.h || [];
+                let k = pureSha256Hex.k = pureSha256Hex.k || [];
+                let primeCounter = k[lengthProperty];
+                let isComposite = {};
+
+                for (let candidate = 2; primeCounter < 64; candidate++) {
+                    if (!isComposite[candidate]) {
+                        for (i = 0; i < 313; i += candidate) {
+                            isComposite[i] = candidate;
+                        }
+                        hash[primeCounter] = (mathPow(candidate, 0.5) * maxWord) | 0;
+                        k[primeCounter++] = (mathPow(candidate, 1 / 3) * maxWord) | 0;
+                    }
+                }
+
+                const utf8Bytes = new TextEncoder().encode(ascii);
+                ascii = "";
+                for (i = 0; i < utf8Bytes.length; i++) {
+                    ascii += String.fromCharCode(utf8Bytes[i]);
+                }
+                asciiBitLength = ascii[lengthProperty] * 8;
+
+                ascii += "\x80";
+                while (ascii[lengthProperty] % 64 - 56) ascii += "\x00";
+                for (i = 0; i < ascii[lengthProperty]; i++) {
+                    j = ascii.charCodeAt(i);
+                    if (j >> 8) return "";
+                    words[i >> 2] |= j << ((3 - i) % 4) * 8;
+                }
+                words[words[lengthProperty]] = ((asciiBitLength / maxWord) | 0);
+                words[words[lengthProperty]] = (asciiBitLength);
+
+                for (j = 0; j < words[lengthProperty];) {
+                    let w = words.slice(j, j += 16);
+                    let oldHash = hash;
+                    hash = hash.slice(0, 8);
+
+                    for (i = 0; i < 64; i++) {
+                        let w15 = w[i - 15], w2 = w[i - 2];
+                        let a = hash[0], e = hash[4];
+                        let temp1 = hash[7]
+                            + (rightRotate(e, 6) ^ rightRotate(e, 11) ^ rightRotate(e, 25))
+                            + ((e & hash[5]) ^ ((~e) & hash[6]))
+                            + k[i]
+                            + (w[i] = (i < 16) ? w[i] : (
+                                w[i - 16]
+                                + (rightRotate(w15, 7) ^ rightRotate(w15, 18) ^ (w15 >>> 3))
+                                + w[i - 7]
+                                + (rightRotate(w2, 17) ^ rightRotate(w2, 19) ^ (w2 >>> 10))
+                            ) | 0);
+                        let temp2 = (rightRotate(a, 2) ^ rightRotate(a, 13) ^ rightRotate(a, 22))
+                            + ((a & hash[1]) ^ (a & hash[2]) ^ (hash[1] & hash[2]));
+
+                        hash = [((temp1 + temp2) | 0)].concat(hash);
+                        hash[4] = (hash[4] + temp1) | 0;
+                        hash.pop();
+                    }
+
+                    for (i = 0; i < 8; i++) {
+                        hash[i] = (hash[i] + oldHash[i]) | 0;
+                    }
+                }
+
+                for (i = 0; i < 8; i++) {
+                    for (j = 3; j + 1; j--) {
+                        let b = (hash[i] >> (j * 8)) & 255;
+                        result += ((b < 16) ? 0 : "") + b.toString(16);
+                    }
+                }
+                return result;
+            }
+
+            async function sha256Hex(message) {
+                try {
+                    if (window.crypto && window.crypto.subtle) {
+                        const data = new TextEncoder().encode(message);
+                        const hashBuffer = await window.crypto.subtle.digest("SHA-256", data);
+                        return Array.from(new Uint8Array(hashBuffer))
+                            .map(b => b.toString(16).padStart(2, "0"))
+                            .join("");
+                    }
+                } catch (_) {}
+                return pureSha256Hex(message);
+            }
+
+            async function verifyCode(rawCode) {
+                const limit = checkRateLimit();
+                if (!limit.allowed) {
+                    return {
+                        ok: false,
+                        reason: `Bạn đã nhập sai quá số lần quy định. Vui lòng thử lại sau ${limit.waitSec} giây.`
+                    };
+                }
+
+                const normalized = String(rawCode || "").trim().toUpperCase();
+                if (!normalized) {
+                    return { ok: false, reason: "Vui lòng nhập mã kích hoạt tài khoản." };
+                }
+
+                const digest = await sha256Hex(HASH_SALT + normalized);
+                const matched = HASH_ROLE_TABLE[digest];
+                if (matched) {
+                    resetAttempts();
+                    const session = {
+                        role: matched.role,
+                        token: digest.slice(0, 16),
+                        resources: { ...matched.resources },
+                        expiresAt: Date.now() + SecurityConfig.SESSION_TTL_MS
+                    };
+                    saveSession(session);
+                    return { ok: true, session };
+                }
+
+                const failInfo = recordFailedAttempt();
+                return {
+                    ok: false,
+                    reason: failInfo.locked
+                        ? `Tạm khóa đăng nhập ${failInfo.waitSec}s do nhập sai nhiều lần.`
+                        : `Mã tài khoản không đúng (còn ${failInfo.remaining} lần thử).`
+                };
+            }
+
+            function saveSession(session) {
+                SafeStore.sessionSet(SESSION_KEY, JSON.stringify(session));
+            }
+
+            function restoreSession() {
+                try {
+                    const raw = SafeStore.sessionGet(SESSION_KEY);
+                    if (!raw) return null;
+                    const session = JSON.parse(raw);
+                    if (!session || !session.role || (session.expiresAt && session.expiresAt < Date.now())) {
+                        clearSession();
+                        return null;
+                    }
+                    return session;
                 } catch (_) {
                     return null;
                 }
             }
 
-            function safeSetStorage(storage, key, val) {
-                try {
-                    storage.setItem(key, val);
-                } catch (_) {}
+            function clearSession() {
+                SafeStore.sessionRemove(SESSION_KEY);
             }
 
-            function readTotalViews() {
-                const raw = safeGetStorage(window.localStorage, TOTAL_VIEWS_KEY);
+            return { verifyCode, restoreSession, clearSession };
+        })();
+
+        let currentSession = StaticAuthService.restoreSession();
+        let accessRole = currentSession ? currentSession.role : "guest";
+        let unlockedResources = currentSession ? (currentSession.resources || {}) : {};
+        let currentGrade = 5;
+        let pendingProtectedAction = null;
+
+        const REVIEW_GAME_FILE = "Global%20Success%205%20First%20Semester%20Review.html";
+
+        const GRADE_5_MARATHON_VERSIONS = [
+            {
+                key: "game",
+                title: "🎮 Global Success 5 - First Semester Review (Interactive Game)",
+                desc: "Chế độ Từ vựng, Ngữ pháp, Tổ hợp kiến thức & Thử thách (Units 1–10): Trắc nghiệm, Ghép chữ/câu, Nối cặp, Lật thẻ, Đúng/Sai & Speaking.",
+                url: `${REVIEW_GAME_FILE}?mode=challenge`,
+                allowedForGuest: true,
+                requiresRole: null,
+                isHighlight: true
+            },
+            {
+                key: "v1",
+                title: "🔥 Global Success 5 - Mega Marathon (Bộ Đề 1)",
+                desc: "93 câu hỏi 4 kỹ năng (Listening, Reading, Writing, Speaking) + Random Test 30 câu.",
+                allowedForGuest: false,
+                requiresRole: "vip",
+                isHighlight: false
+            },
+            {
+                key: "v2",
+                title: "⚡ Global Success 5 - Mega Marathon (Bộ Đề 2)",
+                desc: "93 câu hỏi soạn mới hoàn toàn 4 kỹ năng (Listening, Reading, Writing, Speaking) + Random Test 30 câu.",
+                allowedForGuest: false,
+                requiresRole: "v2_v3",
+                isHighlight: false
+            },
+            {
+                key: "v3",
+                title: "🚀 Global Success 5 - Mega Marathon (Bộ Đề 3 Nâng Cao)",
+                desc: "93 câu hỏi 4 kỹ năng tích hợp hình ảnh PNG sắc nét (thư mục images) + Chế độ Đấu đôi 2 Đội + Random Test 30 câu.",
+                allowedForGuest: false,
+                requiresRole: "v2_v3",
+                isHighlight: false
+            }
+        ];
+
+        const AnalyticsTracker = (() => {
+            const TOTAL_VIEWS_KEY = "gs_total_views_v1";
+            const PRESENCE_MAP_KEY = "gs_live_presence_v1";
+            const SESSION_COUNTED_KEY = "gs_session_counted_v1";
+            const CHANNEL_NAME = "gs_presence_channel_v1";
+            const HEARTBEAT_MS = 5000;
+            const TTL_MS = 14000;
+
+            let clientId = null;
+            let channel = null;
+            let onUpdateCallback = null;
+
+            function readLocalTotalViews() {
+                const raw = SafeStore.localGet(TOTAL_VIEWS_KEY);
                 const parsed = Number.parseInt(raw || "0", 10);
                 return Number.isFinite(parsed) && parsed >= 0 ? parsed : 0;
             }
 
-            function incrementTotalViewsOncePerSession() {
-                let total = readTotalViews();
-                const alreadyCounted = safeGetStorage(window.sessionStorage, SESSION_COUNTED_KEY) === "1";
-                if (!alreadyCounted) {
+            function incrementLocalTotalViewsOnce() {
+                let total = readLocalTotalViews();
+                if (SafeStore.sessionGet(SESSION_COUNTED_KEY) !== "1") {
                     total += 1;
-                    safeSetStorage(window.localStorage, TOTAL_VIEWS_KEY, String(total));
-                    safeSetStorage(window.sessionStorage, SESSION_COUNTED_KEY, "1");
+                    SafeStore.localSet(TOTAL_VIEWS_KEY, String(total));
+                    SafeStore.sessionSet(SESSION_COUNTED_KEY, "1");
                 }
                 return total;
             }
 
             function readPresenceMap() {
-                const raw = safeGetStorage(window.localStorage, PRESENCE_MAP_KEY);
+                const raw = SafeStore.localGet(PRESENCE_MAP_KEY);
                 if (!raw) return {};
                 try {
                     const obj = JSON.parse(raw);
@@ -1073,29 +1322,36 @@
             }
 
             function writePresenceMap(map) {
-                safeSetStorage(window.localStorage, PRESENCE_MAP_KEY, JSON.stringify(map));
+                SafeStore.localSet(PRESENCE_MAP_KEY, JSON.stringify(map));
             }
 
-            function pruneAndCountOnline(now = Date.now()) {
+            function pruneAndCountLocalOnline(now = Date.now()) {
                 const map = readPresenceMap();
                 const activeMap = {};
-                let onlineCount = 0;
+                let count = 0;
 
-                for (const [id, lastSeen] of Object.entries(map)) {
-                    if (typeof lastSeen === "number" && (now - lastSeen) <= TTL_MS) {
-                        activeMap[id] = lastSeen;
-                        onlineCount += 1;
+                for (const [id, ts] of Object.entries(map)) {
+                    if (typeof ts === "number" && (now - ts) <= TTL_MS) {
+                        activeMap[id] = ts;
+                        count += 1;
                     }
                 }
 
                 if (clientId) {
-                    const currentTs = activeMap[clientId] || now;
-                    activeMap[clientId] = currentTs;
-                    if (onlineCount === 0) onlineCount = 1;
+                    activeMap[clientId] = activeMap[clientId] || now;
+                    if (count === 0) count = 1;
                 }
 
                 writePresenceMap(activeMap);
-                return Math.max(1, onlineCount);
+                return Math.max(1, count);
+            }
+
+            function emitLocalSnapshot() {
+                if (typeof onUpdateCallback !== "function") return;
+                onUpdateCallback({
+                    onlineCount: pruneAndCountLocalOnline(Date.now()),
+                    totalViews: readLocalTotalViews()
+                });
             }
 
             function pingHeartbeat() {
@@ -1110,7 +1366,7 @@
                         channel.postMessage({ type: "heartbeat", id: clientId, ts: now });
                     } catch (_) {}
                 }
-                emitSnapshot();
+                emitLocalSnapshot();
             }
 
             function handleLeave() {
@@ -1125,22 +1381,15 @@
                 }
             }
 
-            function emitSnapshot() {
-                if (typeof onUpdateCallback !== "function") return;
-                onUpdateCallback({
-                    onlineCount: pruneAndCountOnline(Date.now()),
-                    totalViews: readTotalViews()
-                });
-            }
-
             function init(options = {}) {
                 onUpdateCallback = options.onUpdate || null;
-                clientId = "guest_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 7);
+                clientId = "u_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 7);
 
-                incrementTotalViewsOncePerSession();
+                incrementLocalTotalViewsOnce();
+                emitLocalSnapshot();
 
-                if ("BroadcastChannel" in window) {
-                    try {
+                try {
+                    if ("BroadcastChannel" in window) {
                         channel = new BroadcastChannel(CHANNEL_NAME);
                         channel.onmessage = (event) => {
                             const data = event && event.data;
@@ -1154,50 +1403,33 @@
                                 delete map[data.id];
                                 writePresenceMap(map);
                             }
-                            emitSnapshot();
+                            emitLocalSnapshot();
                         };
-                    } catch (_) {
-                        channel = null;
                     }
+                } catch (_) {
+                    channel = null;
                 }
 
                 window.addEventListener("storage", (e) => {
                     if (e.key === PRESENCE_MAP_KEY || e.key === TOTAL_VIEWS_KEY) {
-                        emitSnapshot();
+                        emitLocalSnapshot();
                     }
                 });
-
                 window.addEventListener("pagehide", handleLeave);
                 window.addEventListener("beforeunload", handleLeave);
 
                 pingHeartbeat();
-                heartbeatTimer = window.setInterval(pingHeartbeat, HEARTBEAT_MS);
+                window.setInterval(pingHeartbeat, HEARTBEAT_MS);
             }
 
-            function destroy() {
-                if (heartbeatTimer) {
-                    window.clearInterval(heartbeatTimer);
-                    heartbeatTimer = null;
-                }
-                handleLeave();
-                if (channel) {
-                    try { channel.close(); } catch (_) {}
-                    channel = null;
-                }
-            }
-
-            return { init, destroy, readTotalViews, pruneAndCountOnline };
+            return { init };
         })();
 
         function renderAccessStats({ onlineCount, totalViews }) {
             const onlineEl = document.getElementById("online-count");
             const viewsEl = document.getElementById("total-views");
-            if (onlineEl) {
-                onlineEl.textContent = Number(onlineCount || 1).toLocaleString("vi-VN");
-            }
-            if (viewsEl) {
-                viewsEl.textContent = Number(totalViews || 0).toLocaleString("vi-VN");
-            }
+            if (onlineEl) onlineEl.textContent = Number(onlineCount || 1).toLocaleString("vi-VN");
+            if (viewsEl) viewsEl.textContent = Number(totalViews || 1).toLocaleString("vi-VN");
         }
 
         function isVip() {
@@ -1209,13 +1441,14 @@
         }
 
         function initApp() {
-            AnalyticsTracker.init({ onUpdate: renderAccessStats });
-
             const now = new Date();
             const months = ["THÁNG 1","THÁNG 2","THÁNG 3","THÁNG 4","THÁNG 5","THÁNG 6","THÁNG 7","THÁNG 8","THÁNG 9","THÁNG 10","THÁNG 11","THÁNG 12"];
-            document.getElementById('cal-month').innerText = months[now.getMonth()];
-            document.getElementById('cal-day').innerText = now.getDate();
-            document.getElementById('cal-year').innerText = now.getFullYear();
+            const mEl = document.getElementById('cal-month');
+            const dEl = document.getElementById('cal-day');
+            const yEl = document.getElementById('cal-year');
+            if (mEl) mEl.textContent = months[now.getMonth()];
+            if (dEl) dEl.textContent = String(now.getDate());
+            if (yEl) yEl.textContent = String(now.getFullYear());
 
             const month = now.getMonth() + 1;
             const body = document.getElementById('main-body');
@@ -1224,6 +1457,7 @@
             else if (month >= 8 && month <= 10) body.className = 'autumn';
             else body.className = 'winter';
 
+            AnalyticsTracker.init({ onUpdate: renderAccessStats });
             renderHeaderAndNav();
             loadGradeContent(5);
         }
@@ -1235,13 +1469,6 @@
             document.getElementById('tab-panel-login').classList.toggle('active', tabName === 'login');
         }
 
-        function selectPlan(cardEl, planText) {
-            document.querySelectorAll('.plan-card').forEach(el => el.classList.remove('selected'));
-            cardEl.classList.add('selected');
-            const planInput = document.getElementById('reg-plan');
-            if (planInput) planInput.value = planText;
-        }
-
         function submitRegistrationForm(event) {
             event.preventDefault();
             const name = document.getElementById('reg-fullname').value.trim();
@@ -1250,12 +1477,15 @@
             const plan = document.getElementById('reg-plan').value;
             const note = document.getElementById('reg-note').value.trim();
 
-            const pendingList = JSON.parse(localStorage.getItem('gs_vip_registrations') || '[]');
+            let pendingList = [];
+            try {
+                pendingList = JSON.parse(SafeStore.localGet('gs_vip_registrations') || '[]');
+            } catch (_) {}
             pendingList.push({
                 name, phone, grade, plan, note,
                 createdAt: new Date().toLocaleString('vi-VN')
             });
-            localStorage.setItem('gs_vip_registrations', JSON.stringify(pendingList));
+            SafeStore.localSet('gs_vip_registrations', JSON.stringify(pendingList));
 
             const successBox = document.getElementById('reg-success-box');
             successBox.style.display = 'block';
@@ -1263,41 +1493,59 @@
                 <strong>🎉 Đã ghi nhận thông tin đăng ký của ${name}!</strong><br>
                 • <strong>SĐT nhận mã:</strong> ${phone} | <strong>Khối:</strong> ${grade}<br>
                 • <strong>Gói đăng ký:</strong> ${plan}<br>
-                • Sau khi hoàn tất chuyển khoản theo thông tin phía trên, hệ thống / giáo viên sẽ gửi <strong>Mã kích hoạt</strong> qua Zalo số <strong>${phone}</strong>. Khi nhận được mã, bạn bấm sang tab <strong>"Đã có tài khoản (Đăng nhập)"</strong> để mở khóa ngay!
+                • Sau khi chuyển khoản theo hướng dẫn, hệ thống sẽ gửi mã kích hoạt qua Zalo số <strong>${phone}</strong>.
             `;
         }
 
-        function unlockVipSession() {
+        function setAuthStatus(message, type = "error") {
+            const box = document.getElementById("auth-status-msg");
+            if (!box) return;
+            if (!message) {
+                box.className = "auth-status-msg";
+                box.textContent = "";
+                return;
+            }
+            box.className = `auth-status-msg ${type}`;
+            box.textContent = message;
+        }
+
+        async function unlockVipSession() {
             const codeInput = document.getElementById('vip-code-input');
-            const code = (codeInput ? codeInput.value : '').trim().toUpperCase();
+            const submitBtn = document.getElementById('login-submit-btn');
+            const rawCode = codeInput ? codeInput.value : '';
             const cb = pendingProtectedAction;
 
-            if (VIP_CODES.has(code)) {
-                accessRole = "vip";
-                codeInput.value = "";
-                pendingProtectedAction = null;
-                closePaywall();
-                renderHeaderAndNav();
-                loadGradeContent(currentGrade);
-                if (typeof cb === "function") cb();
-                alert('✅ Đã đăng nhập tài khoản VIP! Toàn bộ các Unit, khối lớp và Bản V1/V2/V3 đã được mở khóa.');
-            } else if (V2_V3_CODES.has(code)) {
-                accessRole = "v2_v3";
-                currentGrade = 5;
-                codeInput.value = "";
-                pendingProtectedAction = null;
-                closePaywall();
-                renderHeaderAndNav();
-                loadGradeContent(5);
-                if (typeof cb === "function") cb();
-                alert('✅ Đã kích hoạt quyền truy cập Bản V2 & V3!');
-            } else {
-                alert('❌ Mã tài khoản không đúng. Vui lòng kiểm tra lại hoặc đăng ký mua tài khoản ở tab bên cạnh.');
+            if (submitBtn) submitBtn.disabled = true;
+            setAuthStatus("⏳ Đang xác thực phiên đăng nhập...", "info");
+
+            const result = await StaticAuthService.verifyCode(rawCode);
+
+            if (submitBtn) submitBtn.disabled = false;
+
+            if (!result.ok) {
+                setAuthStatus(result.reason, "error");
+                return;
             }
+
+            currentSession = result.session;
+            accessRole = result.session.role;
+            unlockedResources = result.session.resources || {};
+            if (codeInput) codeInput.value = "";
+            setAuthStatus("", "info");
+            pendingProtectedAction = null;
+
+            closePaywall();
+            renderHeaderAndNav();
+            loadGradeContent(currentGrade);
+
+            if (typeof cb === "function") cb();
         }
 
         function logoutVipSession() {
+            StaticAuthService.clearSession();
+            currentSession = null;
             accessRole = "guest";
+            unlockedResources = {};
             currentGrade = 5;
             pendingProtectedAction = null;
             renderHeaderAndNav();
@@ -1311,18 +1559,18 @@
 
             if (isVip()) {
                 badge.classList.add('vip-active');
-                roleTag.innerText = '⭐ Tài khoản VIP (Đã đăng nhập)';
-                authBtn.innerText = '🚪 Đăng xuất';
+                roleTag.textContent = '⭐ Tài khoản VIP (Đã xác thực)';
+                authBtn.textContent = '🚪 Đăng xuất';
                 authBtn.onclick = logoutVipSession;
             } else if (hasV2V3Access()) {
                 badge.classList.add('vip-active');
-                roleTag.innerText = '🔓 Đã mở khóa V2 & V3';
-                authBtn.innerText = '🚪 Đăng xuất';
+                roleTag.textContent = '🔓 Tài khoản Giáo viên (Đã mở khóa)';
+                authBtn.textContent = '🚪 Đăng xuất';
                 authBtn.onclick = logoutVipSession;
             } else {
                 badge.classList.remove('vip-active');
-                roleTag.innerText = '👤 Chế độ Khách (Guest)';
-                authBtn.innerText = '🔑 Đăng nhập / Mua tài khoản';
+                roleTag.textContent = '👤 Chế độ Khách (Guest)';
+                authBtn.textContent = '🔑 Đăng nhập / Mua tài khoản';
                 authBtn.onclick = () => showPaywall('Tài khoản VIP & Toàn bộ kho bài tập', 'login');
             }
 
@@ -1352,30 +1600,6 @@
             currentGrade = grade;
             renderHeaderAndNav();
             loadGradeContent(grade);
-        }
-
-        function openProtectedVersion(versionKey, url, labelText) {
-            if (versionKey === "v2" || versionKey === "v3") {
-                if (hasV2V3Access()) {
-                    openExercise(url);
-                } else {
-                    pendingProtectedAction = () => {
-                        if (hasV2V3Access()) openExercise(url);
-                    };
-                    showPaywall(labelText, "login");
-                }
-                return;
-            }
-            if (versionKey === "v1") {
-                if (isVip()) {
-                    openExercise(url);
-                } else {
-                    pendingProtectedAction = () => {
-                        if (isVip()) openExercise(url);
-                    };
-                    showPaywall(labelText, "login");
-                }
-            }
         }
 
         function loadGradeContent(grade) {
@@ -1440,6 +1664,7 @@
             if (msg) {
                 msg.innerHTML = `Bạn đang truy cập mục <strong>"${featureName}"</strong>.<br>Vui lòng <strong>đăng nhập</strong> hoặc <strong>đăng ký mua tài khoản</strong> để mở khóa!`;
             }
+            setAuthStatus("", "info");
             switchPaywallTab(defaultTab);
             document.getElementById('paywall-modal').classList.add('open');
         }
@@ -1455,24 +1680,20 @@
 
         function openMarathonSelector() {
             const container = document.getElementById('marathon-list-container');
-            const availableItems = GRADE_5_MARATHON_VERSIONS.filter(item => isVip() || hasV2V3Access() || item.allowedForGuest);
+            const availableItems = GRADE_5_MARATHON_VERSIONS.filter(item => {
+                if (item.allowedForGuest) return true;
+                return Boolean(unlockedResources[item.key]);
+            });
+
             container.innerHTML = availableItems.map(item => {
-                const needCodeForV2V3 = (item.requiresRole === "v2_v3" && !hasV2V3Access());
-                const needCodeForVip = (item.requiresRole === "vip" && !isVip());
-                const locked = needCodeForV2V3 || needCodeForVip;
-                const versionKey = item.url === V2_FILE ? "v2" : (item.url === V3_FILE ? "v3" : (item.requiresRole === "vip" ? "v1" : ""));
-
-                const clickHandler = versionKey
-                    ? `openProtectedVersion('${versionKey}', '${item.url}', '${item.title.replace(/'/g, "\'")}')`
-                    : `launchMarathon('${item.url}')`;
-
+                const targetUrl = item.url || unlockedResources[item.key] || "";
                 return `
-                    <div class="marathon-item ${item.isV3 ? 'v3-item' : ''}">
-                        <div style="flex:1; min-width:260px;">
-                            <h4>${locked ? '🔒 ' : ''}${item.title}</h4>
+                    <div class="marathon-item ${item.isHighlight ? 'v3-item' : ''}">
+                        <div style="flex:1; min-width:220px;">
+                            <h4>${item.title}</h4>
                             <p>${item.desc}</p>
                         </div>
-                        <button class="marathon-launch-btn" onclick="${clickHandler}">${locked ? '🔑 Nhập mã' : '▶ Bắt đầu'}</button>
+                        <button type="button" class="marathon-launch-btn" onclick="launchMarathon('${targetUrl}')">▶ Bắt đầu</button>
                     </div>
                 `;
             }).join('');
@@ -1484,6 +1705,7 @@
         }
 
         function launchMarathon(url) {
+            if (!url) return;
             closeMarathonSelector();
             openExercise(url);
         }
@@ -1521,7 +1743,11 @@
             }
         });
 
-        initApp();
+        if (document.readyState === "loading") {
+            document.addEventListener("DOMContentLoaded", initApp);
+        } else {
+            initApp();
+        }
     </script>
 </body>
 </html>
