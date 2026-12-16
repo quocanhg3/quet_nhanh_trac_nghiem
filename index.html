@@ -1049,7 +1049,7 @@
                 badge.classList.remove('vip-active');
                 roleTag.innerText = '👤 Chế độ Khách (Guest)';
                 authBtn.innerText = '🔑 Đăng nhập / Mua tài khoản';
-                authBtn.onclick = () => showPaywall('Tài khoản VIP & Toàn bộ kho bài tập', 'register');
+                authBtn.onclick = () => showPaywall('Tài khoản VIP & Toàn bộ kho bài tập', 'login');
             }
 
             const navList = document.getElementById('nav-links-list');
@@ -1161,7 +1161,7 @@
             app.innerHTML = html;
         }
 
-        function showPaywall(featureName, defaultTab = 'register') {
+        function showPaywall(featureName, defaultTab = 'login') {
             const msg = document.getElementById('paywall-message');
             if (msg) {
                 msg.innerHTML = `Bạn đang truy cập mục <strong>"${featureName}"</strong>.<br>Vui lòng <strong>đăng nhập</strong> hoặc <strong>đăng ký mua tài khoản</strong> để mở khóa!`;
