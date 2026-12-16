@@ -161,100 +161,6 @@
 
         main { max-width: 1400px; margin: 50px auto; padding: 0 30px; }
 
-        .guest-notice-banner {
-            background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
-            border: 2.5px solid #f59e0b;
-            border-radius: 22px;
-            padding: 18px 26px;
-            margin-bottom: 24px;
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: space-between;
-            gap: 16px;
-            box-shadow: 0 8px 22px rgba(245, 158, 11, 0.14);
-        }
-
-        .guest-notice-banner.vip-banner {
-            background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
-            border-color: #10b981;
-        }
-
-        .guest-notice-banner p {
-            font-size: 1.12rem;
-            font-weight: 700;
-            color: #78350f;
-        }
-
-        .guest-notice-banner.vip-banner p {
-            color: #065f46;
-        }
-
-        .guest-notice-banner span.free-pill {
-            background: #10b981;
-            color: #fff;
-            padding: 4px 12px;
-            border-radius: 999px;
-            font-size: 0.92rem;
-            margin-right: 8px;
-        }
-
-        .center-version-bar {
-            background: #ffffff;
-            border: 2.5px solid #f59e0b;
-            border-radius: 22px;
-            padding: 18px 24px;
-            margin: 0 auto 32px auto;
-            max-width: 920px;
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: center;
-            gap: 14px;
-            box-shadow: 0 10px 26px rgba(245, 158, 11, 0.14);
-        }
-
-        .center-version-title {
-            font-size: 1.1rem;
-            font-weight: 700;
-            color: #0f172a;
-            margin-right: 6px;
-        }
-
-        .version-link-btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 11px 20px;
-            border-radius: 14px;
-            border: 2px solid #f59e0b;
-            background: #fffbeb;
-            color: #78350f;
-            font-family: 'Quicksand', sans-serif;
-            font-size: 1.02rem;
-            font-weight: 700;
-            cursor: pointer;
-            transition: var(--transition);
-        }
-
-        .version-link-btn:hover {
-            background: #f59e0b;
-            color: #0f172a;
-            transform: translateY(-2px);
-        }
-
-        .version-link-btn.v3-btn {
-            background: #fef3c7;
-            border-color: #d97706;
-            color: #0f172a;
-        }
-
-        .version-link-btn.unlocked {
-            background: #ecfdf5;
-            border-color: #10b981;
-            color: #065f46;
-        }
-
         .unit-grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
@@ -957,7 +863,7 @@
 
             <div class="paywall-actions">
                 <button type="button" class="btn-paywall-free" onclick="goToFreeMarathon()">
-                    🎁 Dùng thử miễn phí: First Semester Review (Game &amp; V2/V3)
+                    🎁 Dùng thử: First Semester Review
                 </button>
                 <button type="button" class="btn-paywall-close" onclick="closePaywall()">Đóng thông báo</button>
             </div>
@@ -1008,7 +914,7 @@
                 title: "⚡ Global Success 5 - Mega Marathon (Bản 2)",
                 desc: "93 câu hỏi soạn mới hoàn toàn 4 kỹ năng (Listening, Reading, Writing, Speaking) + Random Test 30 câu.",
                 url: V2_FILE,
-                allowedForGuest: true,
+                allowedForGuest: false,
                 requiresRole: "v2_v3",
                 isV3: false
             },
@@ -1016,7 +922,7 @@
                 title: "🚀 Global Success 5 - Mega Marathon (Bản 3 - V3 Nâng cấp)",
                 desc: "93 câu hỏi 4 kỹ năng tích hợp hình ảnh PNG sắc nét (thư mục images) + Chế độ Đấu đôi 2 Đội + Random Test 30 câu.",
                 url: V3_FILE,
-                allowedForGuest: true,
+                allowedForGuest: false,
                 requiresRole: "v2_v3",
                 isV3: false
             }
@@ -1110,7 +1016,7 @@
                 renderHeaderAndNav();
                 loadGradeContent(5);
                 if (typeof cb === "function") cb();
-                alert('✅ Đã kích hoạt quyền truy cập phần ôn tập & Bản V2, V3!');
+                alert('✅ Đã kích hoạt quyền truy cập Bản V2 & V3!');
             } else {
                 alert('❌ Mã tài khoản không đúng. Vui lòng kiểm tra lại hoặc đăng ký mua tài khoản ở tab bên cạnh.');
             }
@@ -1202,40 +1108,6 @@
             const app = document.getElementById('app-content');
             let html = `<h2 style="text-align:center; margin-bottom:24px; font-size:2.5rem;">Chương trình Lớp ${grade}</h2>`;
 
-            if (!isVip() && !hasV2V3Access()) {
-                html += `
-                    <div class="guest-notice-banner">
-                        <p><span class="free-pill">MIỄN PHÍ TRẢI NGHIỆM</span> Trang chủ đang hiển thị các chế độ của <strong>First Semester Review</strong>. Đăng nhập VIP để mở khóa toàn bộ các Unit.</p>
-                        <button class="login-prompt-btn" style="background:#f59e0b; color:#0f172a; border:none; padding:10px 18px; border-radius:12px; font-weight:700; cursor:pointer;" onclick="openExercise('${REVIEW_GAME_FILE}?mode=challenge')">▶ Vào ôn tập ngay</button>
-                    </div>
-                `;
-            } else {
-                html += `
-                    <div class="guest-notice-banner vip-banner">
-                        <p><span class="free-pill">ĐÃ KÍCH HOẠT</span> ${isVip() ? 'Tài khoản VIP — toàn bộ Unit, First Semester Review và Bản V1/V2/V3 đã mở khóa.' : 'Đã kích hoạt quyền truy cập phần ôn tập và Bản V2, V3.'}</p>
-                    </div>
-                `;
-            }
-
-            if (grade === 5) {
-                const unlockedV2V3 = hasV2V3Access();
-                html += `
-                    <div class="center-version-bar" id="center-v2-v3-bar">
-                        <span class="center-version-title">📚 Đề ôn tập:</span>
-                        <button type="button"
-                                class="version-link-btn ${unlockedV2V3 ? 'unlocked' : ''}"
-                                onclick="openProtectedVersion('v2', '${V2_FILE}', 'Bản V2')">
-                            ${unlockedV2V3 ? '🔓' : '🔒'} Bản V2
-                        </button>
-                        <button type="button"
-                                class="version-link-btn v3-btn ${unlockedV2V3 ? 'unlocked' : ''}"
-                                onclick="openProtectedVersion('v3', '${V3_FILE}', 'Bản V3')">
-                            ${unlockedV2V3 ? '🔓' : '🔒'} Bản V3
-                        </button>
-                    </div>
-                `;
-            }
-
             html += `<div class="unit-grid">`;
 
             if (isVip()) {
@@ -1309,7 +1181,7 @@
 
         function openMarathonSelector() {
             const container = document.getElementById('marathon-list-container');
-            const availableItems = GRADE_5_MARATHON_VERSIONS.filter(item => isVip() || item.allowedForGuest);
+            const availableItems = GRADE_5_MARATHON_VERSIONS.filter(item => isVip() || hasV2V3Access() || item.allowedForGuest);
             container.innerHTML = availableItems.map(item => {
                 const needCodeForV2V3 = (item.requiresRole === "v2_v3" && !hasV2V3Access());
                 const needCodeForVip = (item.requiresRole === "vip" && !isVip());
