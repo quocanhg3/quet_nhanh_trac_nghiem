@@ -259,6 +259,7 @@
     .speak-unit { font-size: 1.15rem; font-weight: 700; color: var(--primary-dark); }
     .speak-q { font-size: 1.45rem; font-weight: 700; line-height: 1.4; }
     .speak-a { font-size: 1.22rem; font-weight: 600; color: var(--teal); line-height: 1.45; }
+    .rec-btn.recording { background: #dc2626; border-color: #991b1b; color: #fff; }
 
     .duo-result {
       background: #fff; border: 2px solid #cbd5e1; border-radius: 14px; padding: 14px;
@@ -1123,32 +1124,125 @@
         });
       }
 
-      function startSpeechRecognition(cardId, targetPhrase, onDone) {
-        const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
-        if (!SpeechRec) {
-          onDone(null, "Trình duyệt chưa hỗ trợ SpeechRecognition trực tiếp. Bạn có thể nhập câu thử bên dưới để kiểm tra.");
+      let activeRecognizer = null;
+      let activeRecCardId = null;
+
+      function stopActiveRecognition() {
+        if (activeRecognizer) {
+          try { activeRecognizer.abort(); } catch (_) {}
+          activeRecognizer = null;
+        }
+        if (activeRecCardId) {
+          const prevBtn = stage.querySelector(`.rec-btn[data-id="${activeRecCardId}"]`);
+          if (prevBtn) {
+            prevBtn.classList.remove("recording");
+            prevBtn.textContent = "🎙 Ghi âm";
+          }
+          activeRecCardId = null;
+        }
+      }
+
+      function startSpeechRecognition(cardId, targetPhrase, onDone, onStateChange) {
+        try {
+          if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+        } catch (_) {}
+
+        if (activeRecognizer && activeRecCardId === cardId) {
+          stopActiveRecognition();
+          if (typeof onStateChange === "function") onStateChange(false);
+          if (typeof onDone === "function") onDone(null, "Đã dừng ghi âm.");
           return;
         }
-        try {
-          const rec = new SpeechRec();
-          rec.lang = "en-US";
-          rec.interimResults = false;
-          rec.maxAlternatives = 1;
-          rec.onresult = (event) => {
-            const transcript = event.results[0][0].transcript || "";
-            const colored = scoreSpokenPhrase(targetPhrase, transcript);
-            state.speechResults[cardId] = colored;
-            feedbackTouch("ok", 16);
-            onDone(colored, `Đã nghe: "${transcript}"`);
-          };
-          rec.onerror = () => {
-            feedbackTouch("err", [20, 40, 20]);
-            onDone(null, "Không nhận diện được giọng nói hoặc micro bị từ chối. Hãy thử lại hoặc nhập câu bên dưới.");
-          };
-          rec.start();
-        } catch (_) {
-          onDone(null, "Không thể khởi động micro trên thiết bị này.");
+
+        stopActiveRecognition();
+
+        const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (!SpeechRec) {
+          if (typeof onStateChange === "function") onStateChange(false);
+          onDone(null, "Trình duyệt chưa hỗ trợ ghi âm giọng nói trực tiếp. Hãy dùng ô nhập câu thử bên cạnh để chấm.");
+          return;
         }
+
+        const runWithMicCheck = async () => {
+          if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+            try {
+              const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+              stream.getTracks().forEach((t) => t.stop());
+            } catch (micErr) {
+              if (typeof onStateChange === "function") onStateChange(false);
+              const reason = micErr && micErr.name === "NotAllowedError"
+                ? "Quyền micro đang bị chặn. Hãy bấm biểu tượng ổ khóa/micro trên thanh địa chỉ để cho phép (Allow)."
+                : "Không truy cập được micro. Hãy kiểm tra thiết bị micro hoặc dùng ô nhập câu thử bên cạnh.";
+              onDone(null, reason);
+              return;
+            }
+          }
+
+          try {
+            const rec = new SpeechRec();
+            rec.lang = "en-US";
+            rec.interimResults = true;
+            rec.maxAlternatives = 1;
+            activeRecognizer = rec;
+            activeRecCardId = cardId;
+            if (typeof onStateChange === "function") onStateChange(true);
+
+            let finalized = false;
+
+            rec.onresult = (event) => {
+              let transcript = "";
+              for (let i = event.resultIndex; i < event.results.length; i++) {
+                transcript += `${event.results[i][0].transcript} `;
+              }
+              transcript = transcript.trim();
+              if (!transcript) return;
+              const isFinal = event.results[event.results.length - 1].isFinal;
+              const colored = scoreSpokenPhrase(targetPhrase, transcript);
+              if (isFinal) {
+                finalized = true;
+                state.speechResults[cardId] = colored;
+                feedbackTouch("ok", 16);
+              }
+              onDone(colored, isFinal ? `Đã nghe: "${transcript}"` : `Đang nghe: "${transcript}"...`);
+            };
+
+            rec.onerror = (ev) => {
+              finalized = true;
+              feedbackTouch("err", [20, 40, 20]);
+              const errCode = ev && ev.error ? ev.error : "";
+              let msg = "Không nhận diện được giọng nói. Hãy thử nói lại gần micro hơn hoặc nhập câu thử.";
+              if (errCode === "not-allowed" || errCode === "service-not-allowed") {
+                msg = "Trình duyệt chưa cấp quyền micro cho trang/khung này. Hãy kiểm tra quyền Micro hoặc nhập câu thử.";
+              } else if (errCode === "no-speech") {
+                msg = "Chưa nghe thấy tiếng nói. Hãy bấm Ghi âm và nói rõ câu tiếng Anh.";
+              } else if (errCode === "audio-capture") {
+                msg = "Không tìm thấy micro hoạt động trên thiết bị.";
+              } else if (errCode === "network") {
+                msg = "Lỗi kết nối dịch vụ nhận diện giọng nói. Hãy kiểm tra mạng hoặc nhập câu thử.";
+              }
+              onDone(null, msg);
+            };
+
+            rec.onend = () => {
+              const wasId = activeRecCardId;
+              activeRecognizer = null;
+              activeRecCardId = null;
+              if (typeof onStateChange === "function") onStateChange(false);
+              if (!finalized && wasId === cardId) {
+                onDone(null, "Đã kết thúc phiên nghe. Nếu chưa có kết quả, hãy bấm Ghi âm lại hoặc nhập câu thử.");
+              }
+            };
+
+            rec.start();
+          } catch (_) {
+            activeRecognizer = null;
+            activeRecCardId = null;
+            if (typeof onStateChange === "function") onStateChange(false);
+            onDone(null, "Không thể khởi động ghi âm trên trình duyệt này. Hãy dùng ô nhập câu thử bên cạnh.");
+          }
+        };
+
+        runWithMicCheck();
       }
 
       // ==================== 5. POOL & MINI-GAME BUILDERS ====================
@@ -1231,6 +1325,7 @@
       }
 
       function startGameSession(customPool = null) {
+        stopActiveRecognition();
         state.step = "GAME";
         if (state.gameTypeFilter === "matching") {
           initMatchingRound();
@@ -1291,6 +1386,7 @@
 
       function bindCommonControls() {
         document.getElementById("modeSelect").addEventListener("change", (e) => {
+          stopActiveRecognition();
           feedbackTouch("click", 10);
           state.activityMode = e.target.value;
           state.step = state.activityMode === "challenge" ? "GAME" : "LEARN";
@@ -1301,6 +1397,7 @@
         });
 
         document.getElementById("unitSelect").addEventListener("change", (e) => {
+          stopActiveRecognition();
           feedbackTouch("click", 10);
           state.unit = e.target.value;
           if (state.gameTypeFilter === "matching") initMatchingRound();
@@ -1311,6 +1408,7 @@
         });
 
         document.getElementById("gameTypeSelect").addEventListener("change", (e) => {
+          stopActiveRecognition();
           feedbackTouch("click", 10);
           state.gameTypeFilter = e.target.value;
           state.step = "GAME";
@@ -1318,8 +1416,8 @@
         });
 
         const tabLearn = document.getElementById("tabLearn");
-        if (tabLearn) tabLearn.addEventListener("click", () => { feedbackTouch("click", 12); state.step = "LEARN"; render(); });
-        document.getElementById("tabGame").addEventListener("click", () => { feedbackTouch("click", 12); startGameSession(); });
+        if (tabLearn) tabLearn.addEventListener("click", () => { stopActiveRecognition(); feedbackTouch("click", 12); state.step = "LEARN"; render(); });
+        document.getElementById("tabGame").addEventListener("click", () => { stopActiveRecognition(); feedbackTouch("click", 12); startGameSession(); });
         document.getElementById("tabSpeak").addEventListener("click", () => { feedbackTouch("click", 12); state.step = "SPEAKING"; render(); });
       }
 
@@ -1480,6 +1578,7 @@
 
         stage.querySelectorAll(".unit-chip-btn").forEach((chip) => {
           chip.addEventListener("click", () => {
+            stopActiveRecognition();
             feedbackTouch("click", 12);
             state.unit = chip.dataset.unit;
             renderSpeakingSection();
@@ -1493,18 +1592,27 @@
             const target = btn.dataset.target;
             const stEl = document.getElementById(`st-${cid}`);
             const boxEl = document.getElementById(`duo-${cid}`);
-            stEl.textContent = "Đang nghe... hãy nói rõ từng từ tiếng Anh.";
-            startSpeechRecognition(cid, target, (colored, msg) => {
-              stEl.textContent = msg;
-              if (colored) {
-                boxEl.innerHTML = colored.map((w) => `<span class="duo-word duo-${w.level}">${w.word}</span>`).join("");
+            if (stEl) stEl.textContent = "Đang chuẩn bị micro / nghe... hãy nói rõ từng từ tiếng Anh (bấm lại để dừng).";
+            startSpeechRecognition(
+              cid,
+              target,
+              (colored, msg) => {
+                if (stEl) stEl.textContent = msg;
+                if (colored && boxEl) {
+                  boxEl.innerHTML = colored.map((w) => `<span class="duo-word duo-${w.level}">${w.word}</span>`).join("");
+                }
+              },
+              (isRecording) => {
+                btn.classList.toggle("recording", Boolean(isRecording));
+                btn.textContent = isRecording ? "⏹ Dừng ghi" : "🎙 Ghi âm";
               }
-            });
+            );
           });
         });
 
         stage.querySelectorAll(".sim-btn").forEach((btn) => {
           btn.addEventListener("click", () => {
+            stopActiveRecognition();
             feedbackTouch("ok", 14);
             const cid = btn.dataset.id;
             const input = stage.querySelector(`.sim-input[data-id="${cid}"]`);
@@ -1518,8 +1626,8 @@
         });
 
         const backBtn = document.getElementById("backLearnBtn");
-        if (backBtn) backBtn.addEventListener("click", () => { feedbackTouch("click", 12); state.step = "LEARN"; render(); });
-        document.getElementById("toGameFromSpeakBtn").addEventListener("click", () => { feedbackTouch("click", 12); startGameSession(); });
+        if (backBtn) backBtn.addEventListener("click", () => { stopActiveRecognition(); feedbackTouch("click", 12); state.step = "LEARN"; render(); });
+        document.getElementById("toGameFromSpeakBtn").addEventListener("click", () => { stopActiveRecognition(); feedbackTouch("click", 12); startGameSession(); });
       }
 
       function renderMatchingGame() {
