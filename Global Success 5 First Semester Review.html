@@ -334,8 +334,10 @@
 
       // ==================== 1. CURRICULUM DATA (GLOBAL SUCCESS 5 - 10 UNITS) ====================
       const VOCAB_LIST = [
-        { word: "hello / hi", pos: "interj", unit: "Starter", meaning: "xin chào", ex: "Hello! Nice to see you again." },
-        { word: "school / grade", pos: "n", unit: "Starter", meaning: "trường học / khối lớp", ex: "I study in Grade 5." },
+        { word: "hello", pos: "interj", unit: "Starter", meaning: "xin chào", ex: "Hello! Nice to see you again." },
+        { word: "hi", pos: "interj", unit: "Starter", meaning: "chào (thân mật)", ex: "Hi, Nam! How are you today?" },
+        { word: "school", pos: "n", unit: "Starter", meaning: "trường học", ex: "I go to school every morning." },
+        { word: "grade", pos: "n", unit: "Starter", meaning: "khối lớp", ex: "I study in Grade 5." },
 
         { word: "city", pos: "n", unit: "Unit 1", meaning: "thành phố", ex: "I live in a big city." },
         { word: "class", pos: "n", unit: "Unit 1", meaning: "lớp học", ex: "I'm in Class 5A." },
@@ -350,7 +352,8 @@
         { word: "house", pos: "n", unit: "Unit 2", meaning: "ngôi nhà", ex: "We live in a small house." },
         { word: "tower", pos: "n", unit: "Unit 2", meaning: "tòa tháp", ex: "They live in a tall tower in the city." },
         { word: "address", pos: "n", unit: "Unit 2", meaning: "địa chỉ", ex: "What's your address? – It's 50 Hoa Binh Street." },
-        { word: "fifteen / sixteen", pos: "num", unit: "Unit 2", meaning: "số 15 / số 16", ex: "I live at fifteen Ba Dinh Street." },
+        { word: "fifteen", pos: "num", unit: "Unit 2", meaning: "số 15", ex: "I live at fifteen Ba Dinh Street." },
+        { word: "sixteen", pos: "num", unit: "Unit 2", meaning: "số 16", ex: "My house number is sixteen." },
 
         { word: "American", pos: "adj / n", unit: "Unit 3", meaning: "người Mỹ / thuộc Mỹ", ex: "She is American." },
         { word: "Australian", pos: "adj / n", unit: "Unit 3", meaning: "người Úc / thuộc Úc", ex: "Mr. Smith is Australian. He comes from Sydney." },
@@ -365,8 +368,10 @@
         { word: "play the violin", pos: "v phrase", unit: "Unit 4", meaning: "chơi đàn vĩ cầm", ex: "She often plays the violin at the weekend." },
         { word: "surf the Internet", pos: "v phrase", unit: "Unit 4", meaning: "lướt mạng", ex: "I sometimes surf the Internet in my free time." },
         { word: "water the flowers", pos: "v phrase", unit: "Unit 4", meaning: "tưới hoa", ex: "I usually water the flowers at the weekend." },
-        { word: "always / usually", pos: "adv", unit: "Unit 4", meaning: "luôn luôn / thường xuyên", ex: "We usually go to the park on Sunday." },
-        { word: "often / sometimes", pos: "adv", unit: "Unit 4", meaning: "hay, thường / thỉnh thoảng", ex: "I sometimes ride my bike on Saturdays." },
+        { word: "always", pos: "adv", unit: "Unit 4", meaning: "luôn luôn", ex: "I always brush my teeth in the morning." },
+        { word: "usually", pos: "adv", unit: "Unit 4", meaning: "thường xuyên", ex: "We usually go to the park on Sunday." },
+        { word: "often", pos: "adv", unit: "Unit 4", meaning: "hay, thường", ex: "She often reads books after school." },
+        { word: "sometimes", pos: "adv", unit: "Unit 4", meaning: "thỉnh thoảng", ex: "I sometimes ride my bike on Saturdays." },
 
         { word: "firefighter", pos: "n", unit: "Unit 5", meaning: "lính cứu hỏa", ex: "A firefighter helps put out fires." },
         { word: "gardener", pos: "n", unit: "Unit 5", meaning: "người làm vườn", ex: "I'd like to be a gardener and grow flowers." },
@@ -383,7 +388,8 @@
         { word: "third floor", pos: "n phrase", unit: "Unit 6", meaning: "tầng ba", ex: "The art room is on the third floor." },
         { word: "go along", pos: "v phrase", unit: "Unit 6", meaning: "đi dọc theo", ex: "Go along the corridor and turn left." },
         { word: "go past", pos: "v phrase", unit: "Unit 6", meaning: "đi ngang qua", ex: "Go past the library and turn right." },
-        { word: "go upstairs / downstairs", pos: "v phrase", unit: "Unit 6", meaning: "lên lầu / xuống lầu", ex: "Go upstairs. It's on the first floor." },
+        { word: "go upstairs", pos: "v phrase", unit: "Unit 6", meaning: "lên lầu", ex: "Go upstairs. It's on the first floor." },
+        { word: "go downstairs", pos: "v phrase", unit: "Unit 6", meaning: "xuống lầu", ex: "Go downstairs. The gym is on the ground floor." },
         { word: "corridor", pos: "n", unit: "Unit 6", meaning: "hành lang", ex: "Go along the corridor and turn left." },
 
         { word: "do projects", pos: "v phrase", unit: "Unit 7", meaning: "làm dự án", ex: "She likes doing projects." },
@@ -392,7 +398,8 @@
         { word: "solve maths problems", pos: "v phrase", unit: "Unit 7", meaning: "giải bài toán", ex: "Solving maths problems is useful." },
         { word: "interesting", pos: "adj", unit: "Unit 7", meaning: "thú vị", ex: "He likes reading books because it's interesting." },
         { word: "useful", pos: "adj", unit: "Unit 7", meaning: "hữu ích", ex: "Solving maths problems is useful." },
-        { word: "easy / difficult", pos: "adj", unit: "Unit 7", meaning: "dễ / khó", ex: "She thinks reading books is easy." },
+        { word: "easy", pos: "adj", unit: "Unit 7", meaning: "dễ", ex: "She thinks reading books is easy." },
+        { word: "difficult", pos: "adj", unit: "Unit 7", meaning: "khó", ex: "He thinks solving maths problems is not difficult." },
         { word: "fun", pos: "adj / n", unit: "Unit 7", meaning: "vui nhộn / niềm vui", ex: "He thinks playing games is fun." },
         { word: "good for group work", pos: "adj phrase", unit: "Unit 7", meaning: "tốt cho làm việc nhóm", ex: "Doing projects is good for group work." },
 
@@ -422,7 +429,8 @@
         { word: "plant trees", pos: "v phrase", unit: "Unit 10", meaning: "trồng cây", ex: "We planted trees at Bai Dinh Pagoda." },
         { word: "play games", pos: "v phrase", unit: "Unit 10", meaning: "chơi trò chơi", ex: "They played games in the afternoon." },
         { word: "walk around the lake", pos: "v phrase", unit: "Unit 10", meaning: "đi dạo quanh hồ", ex: "They walked around the lake in the morning." },
-        { word: "November / December", pos: "n", unit: "Unit 10", meaning: "tháng 11 / tháng 12", ex: "They visited Da Lat last December." }
+        { word: "November", pos: "n", unit: "Unit 10", meaning: "tháng 11", ex: "Our school trip was in November." },
+        { word: "December", pos: "n", unit: "Unit 10", meaning: "tháng 12", ex: "They visited Da Lat last December." }
       ];
 
       const GRAMMAR_PATTERNS = [
