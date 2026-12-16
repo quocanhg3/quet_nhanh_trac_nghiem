@@ -1189,7 +1189,7 @@
                 const versionKey = item.url === V2_FILE ? "v2" : (item.url === V3_FILE ? "v3" : (item.requiresRole === "vip" ? "v1" : ""));
 
                 const clickHandler = versionKey
-                    ? `openProtectedVersion('${versionKey}', '${item.url}', '${item.title.replace(/'/g, "\\'")}')`
+                    ? `openProtectedVersion('${versionKey}', '${item.url}', '${item.title.replace(/'/g, "\'")}')`
                     : `launchMarathon('${item.url}')`;
 
                 return `
