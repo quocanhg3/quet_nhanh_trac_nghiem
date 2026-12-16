@@ -166,7 +166,7 @@
             border: 2.5px solid #f59e0b;
             border-radius: 22px;
             padding: 18px 26px;
-            margin-bottom: 32px;
+            margin-bottom: 24px;
             display: flex;
             flex-wrap: wrap;
             align-items: center;
@@ -197,6 +197,62 @@
             border-radius: 999px;
             font-size: 0.92rem;
             margin-right: 8px;
+        }
+
+        .center-version-bar {
+            background: #ffffff;
+            border: 2.5px solid #f59e0b;
+            border-radius: 22px;
+            padding: 18px 24px;
+            margin: 0 auto 32px auto;
+            max-width: 920px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            box-shadow: 0 10px 26px rgba(245, 158, 11, 0.14);
+        }
+
+        .center-version-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #0f172a;
+            margin-right: 6px;
+        }
+
+        .version-link-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 11px 20px;
+            border-radius: 14px;
+            border: 2px solid #f59e0b;
+            background: #fffbeb;
+            color: #78350f;
+            font-family: 'Quicksand', sans-serif;
+            font-size: 1.02rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .version-link-btn:hover {
+            background: #f59e0b;
+            color: #0f172a;
+            transform: translateY(-2px);
+        }
+
+        .version-link-btn.v3-btn {
+            background: #fef3c7;
+            border-color: #d97706;
+            color: #0f172a;
+        }
+
+        .version-link-btn.unlocked {
+            background: #ecfdf5;
+            border-color: #10b981;
+            color: #065f46;
         }
 
         .unit-grid {
@@ -888,10 +944,10 @@
 
             <div class="tab-panel" id="tab-panel-login">
                 <div class="vip-login-box">
-                    <label for="vip-code-input">Nhập mã kích hoạt tài khoản VIP đã được cấp:</label>
+                    <label for="vip-code-input">Nhập mã kích hoạt tài khoản đã được cấp:</label>
                     <div class="vip-login-row">
-                        <input type="password" id="vip-code-input" placeholder="Nhập mã tài khoản VIP...">
-                        <button type="button" onclick="unlockVipSession()">Đăng nhập VIP</button>
+                        <input type="password" id="vip-code-input" placeholder="Nhập mã tài khoản..." onkeydown="if(event.key==='Enter'){unlockVipSession();}">
+                        <button type="button" onclick="unlockVipSession()">Đăng nhập</button>
                     </div>
                     <p style="font-size: 0.9rem; color: #64748b; margin-top: 10px; margin-bottom: 0;">
                         * Nếu bạn chưa có mã đăng nhập, vui lòng chuyển sang tab <strong>"Đăng ký &amp; Mua tài khoản"</strong> để đăng ký.
@@ -919,16 +975,25 @@
     </div>
 
     <script>
-        let isVipAuthenticated = false;
+        // accessRole: 'guest' | 'v2_v3' (VAN2026, HIEN2026) | 'vip' (VIP2026)
+        let accessRole = 'guest';
         let currentGrade = 5;
+        let pendingProtectedAction = null;
+
         const REVIEW_GAME_FILE = "Global%20Success%205%20First%20Semester%20Review.html";
-		
+        const V2_FILE = "First_Semester_Global_Success_5_Mega_Marathon_v2.html";
+        const V3_FILE = "First_Semester_Global_Success_5_Mega_Marathon-v3.html";
+
+        const V2_V3_CODES = new Set(["VAN2026", "HIEN2026"]);
+        const VIP_CODES = new Set(["VIP2026"]);
+
         const GRADE_5_MARATHON_VERSIONS = [
             {
                 title: "🎮 Global Success 5 - First Semester Review (Interactive Game)",
-                desc: "Game tương tác theo đề cương HK1 (Units 1–10): Trắc nghiệm, Kéo-thả & Ghép từ, Đúng/Sai, Điền từ & Speaking.",
+                desc: "Chế độ Từ vựng, Ngữ pháp, Tổ hợp kiến thức & Thử thách (Units 1–10): Trắc nghiệm, Ghép chữ/câu, Nối cặp, Lật thẻ, Đúng/Sai & Speaking.",
                 url: `${REVIEW_GAME_FILE}?mode=challenge`,
                 allowedForGuest: true,
+                requiresRole: null,
                 isV3: true
             },
             {
@@ -936,23 +1001,34 @@
                 desc: "93 câu hỏi 4 kỹ năng (Listening, Reading, Writing, Speaking) + Random Test 30 câu.",
                 url: "First_Semester_Global_Success_5_Mega_Marathon.html",
                 allowedForGuest: false,
+                requiresRole: "vip",
                 isV3: false
             },
             {
-                title: "⚡ Global Success 5 - Mega Marathon (Bản 2 - Miễn phí cho Khách)",
+                title: "⚡ Global Success 5 - Mega Marathon (Bản 2)",
                 desc: "93 câu hỏi soạn mới hoàn toàn 4 kỹ năng (Listening, Reading, Writing, Speaking) + Random Test 30 câu.",
-                url: "First_Semester_Global_Success_5_Mega_Marathon_v2.html",
+                url: V2_FILE,
                 allowedForGuest: true,
+                requiresRole: "v2_v3",
                 isV3: false
             },
             {
-                title: "🚀 Global Success 5 - Mega Marathon (Bản 3 - V3 Nâng cấp • Miễn phí)",
+                title: "🚀 Global Success 5 - Mega Marathon (Bản 3 - V3 Nâng cấp)",
                 desc: "93 câu hỏi 4 kỹ năng tích hợp hình ảnh PNG sắc nét (thư mục images) + Chế độ Đấu đôi 2 Đội + Random Test 30 câu.",
-                url: "First_Semester_Global_Success_5_Mega_Marathon-v3.html",
+                url: V3_FILE,
                 allowedForGuest: true,
+                requiresRole: "v2_v3",
                 isV3: false
             }
         ];
+
+        function isVip() {
+            return accessRole === "vip";
+        }
+
+        function hasV2V3Access() {
+            return accessRole === "v2_v3" || accessRole === "vip";
+        }
 
         function initApp() {
             const now = new Date();
@@ -1007,27 +1083,43 @@
                 <strong>🎉 Đã ghi nhận thông tin đăng ký của ${name}!</strong><br>
                 • <strong>SĐT nhận mã:</strong> ${phone} | <strong>Khối:</strong> ${grade}<br>
                 • <strong>Gói đăng ký:</strong> ${plan}<br>
-                • Sau khi hoàn tất chuyển khoản theo thông tin phía trên, hệ thống / giáo viên sẽ gửi <strong>Mã kích hoạt VIP</strong> qua Zalo số <strong>${phone}</strong>. Khi nhận được mã, bạn bấm sang tab <strong>"Đã có tài khoản (Đăng nhập)"</strong> để mở khóa ngay!
+                • Sau khi hoàn tất chuyển khoản theo thông tin phía trên, hệ thống / giáo viên sẽ gửi <strong>Mã kích hoạt</strong> qua Zalo số <strong>${phone}</strong>. Khi nhận được mã, bạn bấm sang tab <strong>"Đã có tài khoản (Đăng nhập)"</strong> để mở khóa ngay!
             `;
         }
 
         function unlockVipSession() {
             const codeInput = document.getElementById('vip-code-input');
             const code = (codeInput ? codeInput.value : '').trim().toUpperCase();
-            if (code === 'VIP2026') {
-                isVipAuthenticated = true;
+            const cb = pendingProtectedAction;
+
+            if (VIP_CODES.has(code)) {
+                accessRole = "vip";
+                codeInput.value = "";
+                pendingProtectedAction = null;
                 closePaywall();
                 renderHeaderAndNav();
                 loadGradeContent(currentGrade);
-                alert('✅ Đã đăng nhập tài khoản VIP! Toàn bộ các Unit, khối lớp và Bản V1 đã được mở khóa.');
+                if (typeof cb === "function") cb();
+                alert('✅ Đã đăng nhập tài khoản VIP! Toàn bộ các Unit, khối lớp và Bản V1/V2/V3 đã được mở khóa.');
+            } else if (V2_V3_CODES.has(code)) {
+                accessRole = "v2_v3";
+                currentGrade = 5;
+                codeInput.value = "";
+                pendingProtectedAction = null;
+                closePaywall();
+                renderHeaderAndNav();
+                loadGradeContent(5);
+                if (typeof cb === "function") cb();
+                alert('✅ Đã kích hoạt quyền truy cập phần ôn tập & Bản V2, V3!');
             } else {
-                alert('❌ Mã tài khoản VIP không đúng. Vui lòng kiểm tra lại hoặc đăng ký mua tài khoản ở tab bên cạnh.');
+                alert('❌ Mã tài khoản không đúng. Vui lòng kiểm tra lại hoặc đăng ký mua tài khoản ở tab bên cạnh.');
             }
         }
 
         function logoutVipSession() {
-            isVipAuthenticated = false;
+            accessRole = "guest";
             currentGrade = 5;
+            pendingProtectedAction = null;
             renderHeaderAndNav();
             loadGradeContent(5);
         }
@@ -1037,9 +1129,14 @@
             const roleTag = document.getElementById('role-tag');
             const authBtn = document.getElementById('auth-action-btn');
 
-            if (isVipAuthenticated) {
+            if (isVip()) {
                 badge.classList.add('vip-active');
                 roleTag.innerText = '⭐ Tài khoản VIP (Đã đăng nhập)';
+                authBtn.innerText = '🚪 Đăng xuất';
+                authBtn.onclick = logoutVipSession;
+            } else if (hasV2V3Access()) {
+                badge.classList.add('vip-active');
+                roleTag.innerText = '🔓 Đã mở khóa V2 & V3';
                 authBtn.innerText = '🚪 Đăng xuất';
                 authBtn.onclick = logoutVipSession;
             } else {
@@ -1051,7 +1148,7 @@
 
             const navList = document.getElementById('nav-links-list');
             let navHtml = '';
-            const visibleGrades = isVipAuthenticated ? [1, 2, 3, 4, 5] : [5];
+            const visibleGrades = isVip() ? [1, 2, 3, 4, 5] : [5];
             for (const g of visibleGrades) {
                 const isActive = (currentGrade === g);
                 navHtml += `
@@ -1068,7 +1165,7 @@
         }
 
         function selectGrade(grade) {
-            if (!isVipAuthenticated && grade !== 5) {
+            if (!isVip() && grade !== 5) {
                 showPaywall(`Chương trình Tiếng Anh Lớp ${grade}`);
                 return;
             }
@@ -1077,28 +1174,71 @@
             loadGradeContent(grade);
         }
 
+        function openProtectedVersion(versionKey, url, labelText) {
+            if (versionKey === "v2" || versionKey === "v3") {
+                if (hasV2V3Access()) {
+                    openExercise(url);
+                } else {
+                    pendingProtectedAction = () => {
+                        if (hasV2V3Access()) openExercise(url);
+                    };
+                    showPaywall(labelText, "login");
+                }
+                return;
+            }
+            if (versionKey === "v1") {
+                if (isVip()) {
+                    openExercise(url);
+                } else {
+                    pendingProtectedAction = () => {
+                        if (isVip()) openExercise(url);
+                    };
+                    showPaywall(labelText, "login");
+                }
+            }
+        }
+
         function loadGradeContent(grade) {
             const app = document.getElementById('app-content');
             let html = `<h2 style="text-align:center; margin-bottom:24px; font-size:2.5rem;">Chương trình Lớp ${grade}</h2>`;
 
-            if (!isVipAuthenticated) {
+            if (!isVip() && !hasV2V3Access()) {
                 html += `
                     <div class="guest-notice-banner">
-                        <p><span class="free-pill">MIỄN PHÍ TRẢI NGHIỆM</span> Trang chủ đang hiển thị các nội dung miễn phí đã mở khóa (<strong>First Semester Review</strong>). Đăng nhập VIP để mở khóa toàn bộ các Unit.</p>
+                        <p><span class="free-pill">MIỄN PHÍ TRẢI NGHIỆM</span> Trang chủ đang hiển thị các chế độ của <strong>First Semester Review</strong>. Đăng nhập VIP để mở khóa toàn bộ các Unit.</p>
                         <button class="login-prompt-btn" style="background:#f59e0b; color:#0f172a; border:none; padding:10px 18px; border-radius:12px; font-weight:700; cursor:pointer;" onclick="openExercise('${REVIEW_GAME_FILE}?mode=challenge')">▶ Vào ôn tập ngay</button>
                     </div>
                 `;
             } else {
                 html += `
                     <div class="guest-notice-banner vip-banner">
-                        <p><span class="free-pill">VIP ĐÃ KÍCH HOẠT</span> Bạn đang đăng nhập tài khoản VIP — toàn bộ Unit, First Semester Review và Bản V1/V2/V3 đã mở khóa.</p>
+                        <p><span class="free-pill">ĐÃ KÍCH HOẠT</span> ${isVip() ? 'Tài khoản VIP — toàn bộ Unit, First Semester Review và Bản V1/V2/V3 đã mở khóa.' : 'Đã kích hoạt quyền truy cập phần ôn tập và Bản V2, V3.'}</p>
+                    </div>
+                `;
+            }
+
+            if (grade === 5) {
+                const unlockedV2V3 = hasV2V3Access();
+                html += `
+                    <div class="center-version-bar" id="center-v2-v3-bar">
+                        <span class="center-version-title">📚 Đề ôn tập:</span>
+                        <button type="button"
+                                class="version-link-btn ${unlockedV2V3 ? 'unlocked' : ''}"
+                                onclick="openProtectedVersion('v2', '${V2_FILE}', 'Bản V2')">
+                            ${unlockedV2V3 ? '🔓' : '🔒'} Bản V2
+                        </button>
+                        <button type="button"
+                                class="version-link-btn v3-btn ${unlockedV2V3 ? 'unlocked' : ''}"
+                                onclick="openProtectedVersion('v3', '${V3_FILE}', 'Bản V3')">
+                            ${unlockedV2V3 ? '🔓' : '🔒'} Bản V3
+                        </button>
                     </div>
                 `;
             }
 
             html += `<div class="unit-grid">`;
 
-            if (isVipAuthenticated) {
+            if (isVip()) {
                 for (let i = 1; i <= 10; i++) {
                     const path = `exercises/lop${grade}/u${i}`;
                     html += `
@@ -1122,23 +1262,23 @@
                 }
             }
 
-            const canUseReview = (grade === 5 || isVipAuthenticated);
+            const canUseReview = (grade === 5 || isVip());
             if (canUseReview) {
                 html += `
                     <div class="unit-card semester-card" id="first-semester-card">
                         <div>
                             <h3>
                                 <span>🏆 First Semester Review</span>
-                                <span class="free-tag">✅ Miễn phí / Đã mở khóa</span>
+                                <span class="free-tag">✅ Đã mở khóa</span>
                             </h3>
                             <div class="topic-list">
                                 <div class="topic-btn" onclick="openExercise('${REVIEW_GAME_FILE}?mode=vocab')"><span>📖 Từ vựng Học kỳ 1</span><span>▶</span></div>
                                 <div class="topic-btn" onclick="openExercise('${REVIEW_GAME_FILE}?mode=grammar')"><span>💡 Ngữ pháp Học kỳ 1</span><span>▶</span></div>
-                                <div class="topic-btn" onclick="openExercise('${REVIEW_GAME_FILE}?mode=lesson')"><span>📝 Tổng hợp kiến thức</span><span>▶</span></div>
+                                <div class="topic-btn" onclick="openExercise('${REVIEW_GAME_FILE}?mode=lesson')"><span>📝 Tổ hợp kiến thức</span><span>▶</span></div>
                             </div>
                         </div>
                         <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:15px;">
-                            <button class="card-btn" onclick="openMarathonSelector()" style="background:#f59e0b; color:#0f172a;">▶ Ôn tập ${isVipAuthenticated ? '(V1–V3)' : '(V2 &amp; V3)'}</button>
+                            <button class="card-btn" onclick="openMarathonSelector()" style="background:#f59e0b; color:#0f172a;">▶ Ôn tập</button>
                             <button class="card-btn" onclick="openExercise('${REVIEW_GAME_FILE}?mode=challenge')" style="background:#1e293b;">▶ Thử thách</button>
                         </div>
                     </div>
@@ -1152,7 +1292,7 @@
         function showPaywall(featureName, defaultTab = 'register') {
             const msg = document.getElementById('paywall-message');
             if (msg) {
-                msg.innerHTML = `Bạn đang truy cập mục <strong>"${featureName}"</strong>.<br>Tài khoản Khách chưa được phép truy cập mục này. Vui lòng <strong>đăng ký mua tài khoản</strong> hoặc <strong>đăng nhập VIP</strong>!`;
+                msg.innerHTML = `Bạn đang truy cập mục <strong>"${featureName}"</strong>.<br>Vui lòng <strong>đăng nhập</strong> hoặc <strong>đăng ký mua tài khoản</strong> để mở khóa!`;
             }
             switchPaywallTab(defaultTab);
             document.getElementById('paywall-modal').classList.add('open');
@@ -1169,16 +1309,27 @@
 
         function openMarathonSelector() {
             const container = document.getElementById('marathon-list-container');
-            const availableItems = GRADE_5_MARATHON_VERSIONS.filter(item => isVipAuthenticated || item.allowedForGuest);
-            container.innerHTML = availableItems.map(item => `
-                <div class="marathon-item ${item.isV3 ? 'v3-item' : ''}">
-                    <div style="flex:1; min-width:260px;">
-                        <h4>${item.title}</h4>
-                        <p>${item.desc}</p>
+            const availableItems = GRADE_5_MARATHON_VERSIONS.filter(item => isVip() || item.allowedForGuest);
+            container.innerHTML = availableItems.map(item => {
+                const needCodeForV2V3 = (item.requiresRole === "v2_v3" && !hasV2V3Access());
+                const needCodeForVip = (item.requiresRole === "vip" && !isVip());
+                const locked = needCodeForV2V3 || needCodeForVip;
+                const versionKey = item.url === V2_FILE ? "v2" : (item.url === V3_FILE ? "v3" : (item.requiresRole === "vip" ? "v1" : ""));
+
+                const clickHandler = versionKey
+                    ? `openProtectedVersion('${versionKey}', '${item.url}', '${item.title.replace(/'/g, "\\'")}')`
+                    : `launchMarathon('${item.url}')`;
+
+                return `
+                    <div class="marathon-item ${item.isV3 ? 'v3-item' : ''}">
+                        <div style="flex:1; min-width:260px;">
+                            <h4>${locked ? '🔒 ' : ''}${item.title}</h4>
+                            <p>${item.desc}</p>
+                        </div>
+                        <button class="marathon-launch-btn" onclick="${clickHandler}">${locked ? '🔑 Nhập mã' : '▶ Bắt đầu'}</button>
                     </div>
-                    <button class="marathon-launch-btn" onclick="launchMarathon('${item.url}')">▶ Bắt đầu</button>
-                </div>
-            `).join('');
+                `;
+            }).join('');
             document.getElementById('marathon-selector-modal').classList.add('open');
         }
 
