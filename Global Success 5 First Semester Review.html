@@ -163,11 +163,18 @@
     }
     .unit-badge { font-size: 1.08rem; font-weight: 700; color: var(--teal); }
     .vocab-meaning { font-size: 1.3rem; font-weight: 700; color: var(--text); }
-    .vocab-ex { font-size: 1.15rem; color: var(--muted); font-style: italic; line-height: 1.45; }
+    .vocab-ex-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      margin-top: 2px;
+    }
+    .vocab-ex { font-size: 1.15rem; color: var(--muted); font-style: italic; line-height: 1.45; flex: 1; }
     .mini-speak-btn {
       align-self: flex-start; margin-top: 6px; padding: 9px 15px; border-radius: 12px;
       border: 2px solid var(--border); background: #fff; font-family: inherit; font-size: 1.08rem;
       font-weight: 700; cursor: pointer; color: var(--primary-dark); transition: transform 0.1s ease, background 0.14s ease;
+    }
+    .mini-speak-btn.ex-speak-btn {
+      margin-top: 0; padding: 6px 10px; font-size: 1rem; flex-shrink: 0; border-radius: 10px;
     }
     .mini-speak-btn:active { transform: scale(0.95); }
     .mini-speak-btn:hover { background: #eff6ff; border-color: var(--primary); }
@@ -284,6 +291,7 @@
       <div class="menu-topic-body">
         <button type="button" class="btn primary" id="menuFullscreenBtn">⛶ Bật / Tắt Full Screen</button>
         <button type="button" class="btn" id="menuSoundBtn">🔊 Hiệu ứng âm thanh: Bật</button>
+        <button type="button" class="btn" id="menuVoiceBtn">👧 Giọng đọc: Bé gái năng động</button>
         <button type="button" class="btn" id="menuHapticBtn">📳 Phản hồi cảm ứng (Rung): Bật</button>
       </div>
     </div>
@@ -746,6 +754,7 @@
         wrongRecords: [],
         picked: [],
         soundOn: true,
+        voicePersona: "girl",
         hapticOn: true,
         finished: false,
         speechResults: {},
@@ -834,14 +843,90 @@
         setTimeout(() => dot.remove(), 480);
       });
 
-      function speakEnglish(text) {
-        if (!state.soundOn || !("speechSynthesis" in window)) return;
+      let cachedVoices = [];
+      function refreshVoices() {
+        if (!("speechSynthesis" in window)) return;
+        try {
+          const list = window.speechSynthesis.getVoices();
+          if (list && list.length) cachedVoices = list;
+        } catch (_) {}
+      }
+      if ("speechSynthesis" in window) {
+        refreshVoices();
+        window.speechSynthesis.onvoiceschanged = refreshVoices;
+      }
+
+      function pickExpressiveEnglishVoice(persona) {
+        refreshVoices();
+        const enVoices = cachedVoices.filter((v) => /^en(-|_)(US|GB|AU)/i.test(v.lang || ""));
+        if (!enVoices.length) return null;
+
+        const girlPrefs = [
+          /ana.*natural/i,
+          /maisie.*natural/i,
+          /jenny.*natural/i,
+          /aria.*natural/i,
+          /sonia.*natural/i,
+          /libby.*natural/i,
+          /google us english/i,
+          /samantha/i,
+          /zira/i,
+          /hazel/i,
+          /female|woman|girl/i
+        ];
+        const boyPrefs = [
+          /christopher.*natural/i,
+          /eric.*natural/i,
+          /guy.*natural/i,
+          /ryan.*natural/i,
+          /thomas.*natural/i,
+          /google uk english male/i,
+          /daniel/i,
+          /david/i,
+          /mark/i,
+          /male|man|boy/i
+        ];
+
+        const prefs = persona === "boy" ? boyPrefs : girlPrefs;
+        for (const rx of prefs) {
+          const hit = enVoices.find((v) => rx.test(v.name || ""));
+          if (hit) return hit;
+        }
+        return enVoices.find((v) => /natural|online|google/i.test(v.name || "")) || enVoices[0];
+      }
+
+      function speakEnglish(text, isSentence = false) {
+        if (!("speechSynthesis" in window)) return;
         try {
           window.speechSynthesis.cancel();
-          const utter = new SpeechSynthesisUtterance(text);
-          utter.lang = "en-GB";
-          utter.rate = 0.92;
-          window.speechSynthesis.speak(utter);
+          const cleanText = String(text || "")
+            .replace(/\s*–\s*/g, ". ")
+            .replace(/\s*\/\s*/g, ", ")
+            .trim();
+          if (!cleanText) return;
+
+          const parts = isSentence
+            ? cleanText.split(/(?<=[.!?])\s+/).filter(Boolean)
+            : [cleanText];
+
+          const selectedVoice = pickExpressiveEnglishVoice(state.voicePersona);
+          const hasChildVoice = selectedVoice && /ana|maisie/i.test(selectedVoice.name || "");
+          const basePitch = state.voicePersona === "boy"
+            ? (hasChildVoice ? 1.02 : 1.15)
+            : (hasChildVoice ? 1.05 : 1.24);
+          const baseRate = isSentence ? 0.90 : 0.86;
+
+          parts.forEach((segment, idx) => {
+            const utter = new SpeechSynthesisUtterance(segment);
+            if (selectedVoice) utter.voice = selectedVoice;
+            utter.lang = (selectedVoice && selectedVoice.lang) || "en-US";
+            const isQuestion = /\?$/.test(segment);
+            const isExclaim = /!$/.test(segment);
+            utter.pitch = isQuestion ? Math.min(basePitch + 0.06, 1.38) : (isExclaim ? Math.min(basePitch + 0.04, 1.35) : basePitch);
+            utter.rate = idx > 0 ? Math.min(baseRate + 0.02, 0.96) : baseRate;
+            utter.volume = 1.0;
+            window.speechSynthesis.speak(utter);
+          });
         } catch (_) {}
       }
 
@@ -849,6 +934,12 @@
         soundBtn.textContent = state.soundOn ? "🔊 Âm thanh: Bật" : "🔇 Âm thanh: Tắt";
         const mSound = document.getElementById("menuSoundBtn");
         if (mSound) mSound.textContent = state.soundOn ? "🔊 Hiệu ứng âm thanh: Bật" : "🔇 Hiệu ứng âm thanh: Tắt";
+        const mVoice = document.getElementById("menuVoiceBtn");
+        if (mVoice) {
+          mVoice.textContent = state.voicePersona === "boy"
+            ? "👦 Giọng đọc: Bé trai năng động"
+            : "👧 Giọng đọc: Bé gái năng động";
+        }
         const mHaptic = document.getElementById("menuHapticBtn");
         if (mHaptic) mHaptic.textContent = state.hapticOn ? "📳 Phản hồi cảm ứng (Rung): Bật" : "📴 Phản hồi cảm ứng (Rung): Tắt";
         const isFs = Boolean(document.fullscreenElement);
@@ -904,6 +995,17 @@
         state.soundOn = !state.soundOn;
         syncSettingsButtons();
         if (state.soundOn) feedbackTouch("click", 12);
+      });
+      document.getElementById("menuVoiceBtn").addEventListener("click", () => {
+        state.voicePersona = state.voicePersona === "girl" ? "boy" : "girl";
+        syncSettingsButtons();
+        feedbackTouch("flip", 12);
+        speakEnglish(
+          state.voicePersona === "boy"
+            ? "Hi! Let's practice English together!"
+            : "Hello! Let's practice English together!",
+          true
+        );
       });
       document.getElementById("menuHapticBtn").addEventListener("click", () => {
         state.hapticOn = !state.hapticOn;
@@ -1243,7 +1345,10 @@
                   </div>
                   <div class="unit-badge">${v.unit}</div>
                   <div class="vocab-meaning">${v.meaning}</div>
-                  <div class="vocab-ex">"${v.ex}"</div>
+                  <div class="vocab-ex-row">
+                    <span class="vocab-ex">"${v.ex}"</span>
+                    <button type="button" class="mini-speak-btn ex-speak-btn" data-say-ex="${v.ex.replace(/"/g, "&quot;")}" title="Nghe câu ví dụ">🔊</button>
+                  </div>
                   <button type="button" class="mini-speak-btn" data-say="${v.word.replace(/"/g, "&quot;")}" id="say-v-${idx}">🔊 Nghe từ</button>
                 </article>
               `).join("")}
@@ -1284,8 +1389,11 @@
         `;
 
         bindCommonControls();
-        stage.querySelectorAll(".mini-speak-btn").forEach((b) => {
-          b.addEventListener("click", () => { feedbackTouch("flip", 10); speakEnglish(b.dataset.say); });
+        stage.querySelectorAll(".mini-speak-btn[data-say]").forEach((b) => {
+          b.addEventListener("click", () => { feedbackTouch("flip", 10); speakEnglish(b.dataset.say, false); });
+        });
+        stage.querySelectorAll(".mini-speak-btn[data-say-ex]").forEach((b) => {
+          b.addEventListener("click", () => { feedbackTouch("flip", 10); speakEnglish(b.dataset.sayEx, true); });
         });
         document.getElementById("goToGameBtn").addEventListener("click", () => { feedbackTouch("click", 12); startGameSession(); });
         document.getElementById("goToSpeakBtn").addEventListener("click", () => { feedbackTouch("click", 12); state.step = "SPEAKING"; render(); });
@@ -1367,7 +1475,7 @@
           </div>
         `;
 
-        window.__speakText = (txt) => { feedbackTouch("flip", 10); speakEnglish(txt); };
+        window.__speakText = (txt) => { feedbackTouch("flip", 10); speakEnglish(txt, true); };
         bindCommonControls();
 
         stage.querySelectorAll(".unit-chip-btn").forEach((chip) => {
@@ -1466,7 +1574,7 @@
             const doneAll = state.matchMatchedIds.length === state.matchPairs.length;
             feedbackTouch(doneAll ? "complete" : "ok", doneAll ? [20, 40, 30] : 16);
             const pairObj = state.matchPairs.find((x) => x.id === lId);
-            if (pairObj) speakEnglish(pairObj.en.split("/")[0].trim());
+            if (pairObj) speakEnglish(pairObj.en.split("/")[0].trim(), false);
             renderMatchingGame();
           } else {
             feedbackTouch("err", [25, 45, 25]);
@@ -1564,7 +1672,7 @@
             feedbackTouch("flip", 10);
             state.memoryFlipped.push(uid);
             const cardObj = state.memoryCards.find((c) => c.uid === uid);
-            if (cardObj && cardObj.say) speakEnglish(cardObj.say);
+            if (cardObj && cardObj.say) speakEnglish(cardObj.say, false);
             renderMemoryGame();
 
             if (state.memoryFlipped.length === 2) {
