@@ -830,6 +830,33 @@
             cursor: pointer;
         }
 
+        .vip-login-row button:disabled {
+            opacity: 0.55;
+            cursor: not-allowed;
+        .auth-status-msg {
+            margin-top: 10px;
+            font-size: 0.92rem;
+            font-weight: 700;
+            padding: 9px 12px;
+            border-radius: 10px;
+            display: none;
+        .auth-status-msg.error {
+            background: #fef2f2;
+            color: #b91c1c;
+            border: 1px solid #fecaca;
+        .auth-status-msg.info {
+            background: #eff6ff;
+            color: #1d4ed8;
+            border: 1px solid #bfdbfe;
+        .security-note-box {
+            background: #f1f5f9;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 14px;
+            padding: 12px 14px;
+            font-size: 0.88rem;
+            color: #334155;
+            line-height: 1.5;
+            margin-bottom: 14px;
         .paywall-actions {
             display: flex;
             flex-direction: column;
@@ -1084,7 +1111,7 @@
             <div class="account-badge" id="account-badge">
                 <span class="role-tag" id="role-tag">👤 Chế độ Khách (Guest)</span>
                 <div class="btn-row">
-                    <button class="login-prompt-btn" id="auth-action-btn" onclick="showPaywall('Tài khoản VIP & Toàn bộ kho bài tập', 'register')">🔑 Đăng nhập / Mua tài khoản</button>
+                    <button class="login-prompt-btn" id="auth-action-btn" onclick="showPaywall('Tài khoản VIP & Toàn bộ kho bài tập', 'login')">🔑 Đăng nhập / Mua tài khoản</button>
                 </div>
             </div>
             <div id="calendar-widget">
@@ -1116,29 +1143,28 @@
     <div id="paywall-modal" class="custom-modal" onclick="closePaywall()">
         <div class="paywall-box" onclick="event.stopPropagation()">
             <button class="paywall-top-close" onclick="closePaywall()" title="Đóng">×</button>
-            <div class="paywall-icon">🔒</div>
-            <h2>Yêu Cầu Đăng Nhập &amp; Mua Tài Khoản</h2>
+            <div class="paywall-icon">🔐</div>
+            <h2>Đăng Nhập Hệ Thống &amp; Kích Hoạt Tài Khoản</h2>
             <p class="subtitle" id="paywall-message">
-                Nội dung này chỉ dành cho thành viên đã đăng ký.<br>
-                Vui lòng <strong>đăng nhập</strong> hoặc <strong>đăng ký mua tài khoản VIP</strong> bên dưới!
+                Vui lòng <strong>đăng nhập bằng mã kích hoạt</strong> hoặc <strong>đăng ký tài khoản</strong> để mở khóa đầy đủ nội dung!
             </p>
 
             <div class="modal-tabs">
-                <button type="button" class="modal-tab-btn active" id="tab-btn-register" onclick="switchPaywallTab('register')">
+                <button type="button" class="modal-tab-btn" id="tab-btn-register" onclick="switchPaywallTab('register')">
                     📝 Đăng ký &amp; Mua tài khoản
                 </button>
-                <button type="button" class="modal-tab-btn" id="tab-btn-login" onclick="switchPaywallTab('login')">
+                <button type="button" class="modal-tab-btn active" id="tab-btn-login" onclick="switchPaywallTab('login')">
                     🔑 Đã có tài khoản (Đăng nhập)
                 </button>
             </div>
 
-            <div class="tab-panel active" id="tab-panel-register">
+            <div class="tab-panel" id="tab-panel-register">
                 <div class="pricing-grid">
                     <div class="plan-card selected" onclick="selectPlan(this, 'Gói Tài Khoản VIP (49.000đ)')">
                         <span class="plan-badge">Ưu đãi</span>
                         <h4>Gói Tài Khoản VIP</h4>
                         <div class="plan-price">49.000đ</div>
-                        <div class="plan-desc">Mở khóa đầy đủ các Unit, Đề ôn tập &amp; Bản V1, V2, V3</div>
+                        <div class="plan-desc">Mở khóa đầy đủ các Unit, Đề ôn tập &amp; Toàn bộ kho bài</div>
                     </div>
                 </div>
 
@@ -1154,7 +1180,7 @@
                 <form id="vip-register-form" onsubmit="submitRegistrationForm(event)">
                     <div class="reg-form-grid">
                         <div class="form-group">
-                            <label for="reg-fullname">Họ và tên Phụ huynh / Học sinh *</label>
+                            <label for="reg-fullname">Họ và tên Giáo viên / Phụ huynh *</label>
                             <input type="text" id="reg-fullname" required placeholder="VD: Nguyễn Minh Anh">
                         </div>
                         <div class="form-group">
@@ -1184,21 +1210,25 @@
                         <input type="text" id="reg-note" placeholder="VD: Đã chuyển khoản VCB lúc 20:30...">
                     </div>
                     <button type="submit" class="btn-paywall-primary">
-                        ✅ Gửi đăng ký &amp; Nhận mã kích hoạt VIP
+                        ✅ Gửi đăng ký &amp; Nhận mã kích hoạt
                     </button>
                 </form>
             </div>
 
-            <div class="tab-panel" id="tab-panel-login">
+            <div class="tab-panel active" id="tab-panel-login">
                 <div class="vip-login-box">
                     <label for="vip-code-input">Nhập mã kích hoạt tài khoản đã được cấp:</label>
                     <div class="vip-login-row">
-                        <input type="password" id="vip-code-input" placeholder="Nhập mã tài khoản..." onkeydown="if(event.key==='Enter'){unlockVipSession();}">
-                        <button type="button" onclick="unlockVipSession()">Đăng nhập</button>
+                        <input type="password" id="vip-code-input" autocomplete="off" placeholder="Nhập mã tài khoản..." onkeydown="if(event.key==='Enter'){unlockVipSession();}">
+                        <button type="button" id="login-submit-btn" onclick="unlockVipSession()">Đăng nhập</button>
                     </div>
+                    <div class="auth-status-msg" id="auth-status-msg"></div>
                     <p style="font-size: 0.9rem; color: #64748b; margin-top: 10px; margin-bottom: 0;">
                         * Nếu bạn chưa có mã đăng nhập, vui lòng chuyển sang tab <strong>"Đăng ký &amp; Mua tài khoản"</strong> để đăng ký.
                     </p>
+                </div>
+                <div class="security-note-box">
+                    🛡️ <strong>Cơ chế bảo mật phiên:</strong> Mã không lưu trực tiếp dưới dạng chữ rõ trong mã nguồn; xác thực bằng băm SHA-256 có muối và giới hạn số lần nhập sai để chống dò mã tự động.
                 </div>
             </div>
 
@@ -1222,50 +1252,148 @@
     </div>
 
     <script>
-        // accessRole: 'guest' | 'v2_v3' (VAN2026, HIEN2026) | 'vip' (VIP2026)
-        let accessRole = 'guest';
+        /**
+         * STANDALONE SHA-256 SECURITY LAYER (GitHub Pages Static Mode)
+         * - Zero plaintext access codes in source code
+         * - Salted WebCrypto SHA-256 verification
+         * - Anti-brute-force rate limiting + 4-hour session expiration
+         */
+        const SecurityConfig = Object.freeze({
+            SESSION_TTL_MS: 4 * 60 * 60 * 1000,
+            MAX_LOGIN_ATTEMPTS: 5,
+            LOCKOUT_MS: 60 * 1000
+        });
+        const StaticAuthService = (() => {
+            const SESSION_KEY = "gs_auth_session_v2";
+            const ATTEMPT_KEY = "gs_auth_attempts_v2";
+            const HASH_SALT = "GS_THMH_2026_SALT::";
+            // SHA-256(HASH_SALT + normalizedCode)
+            const HASH_ROLE_TABLE = Object.freeze({
+                "b8fdca6ddcf6405700845f42eebe684c8d9d60c2fc1b036d3fc97e4a827f4c13": {
+                "0b2b02c468f6d6dbe3f1ebac9f2e6b416e17bec902eed942394598f9892fbbaf": {
+                "97c6c27ada83989142fcd8a9af924d4e6b8c6e6f900209efc3c5945ebb6aee8b": {
+                    role: "vip",
+                        v1: "First_Semester_Global_Success_5_Mega_Marathon.html",
+            });
+            function readAttempts() {
+                    const raw = sessionStorage.getItem(ATTEMPT_KEY);
+                    if (!raw) return { count: 0, lockedUntil: 0 };
+                    const parsed = JSON.parse(raw);
+                        count: Number(parsed.count) || 0,
+                        lockedUntil: Number(parsed.lockedUntil) || 0
+                    return { count: 0, lockedUntil: 0 };
+            function writeAttempts(state) {
+                    sessionStorage.setItem(ATTEMPT_KEY, JSON.stringify(state));
+            function checkRateLimit() {
+                const now = Date.now();
+                if (state.lockedUntil > now) {
+                    const waitSec = Math.ceil((state.lockedUntil - now) / 1000);
+                    return { allowed: false, waitSec };
+                if (state.lockedUntil !== 0 && state.lockedUntil <= now) {
+                    writeAttempts({ count: 0, lockedUntil: 0 });
+                return { allowed: true, waitSec: 0 };
+            function recordFailedAttempt() {
+                const nextCount = state.count + 1;
+                if (nextCount >= SecurityConfig.MAX_LOGIN_ATTEMPTS) {
+                    const lockedUntil = Date.now() + SecurityConfig.LOCKOUT_MS;
+                    writeAttempts({ count: nextCount, lockedUntil });
+                    return { locked: true, remaining: 0, waitSec: Math.ceil(SecurityConfig.LOCKOUT_MS / 1000) };
+                writeAttempts({ count: nextCount, lockedUntil: 0 });
+                return { locked: false, remaining: SecurityConfig.MAX_LOGIN_ATTEMPTS - nextCount, waitSec: 0 };
+            function resetAttempts() {
+                writeAttempts({ count: 0, lockedUntil: 0 });
+            async function sha256Hex(message) {
+                if (!window.crypto || !window.crypto.subtle) {
+                    throw new Error("WebCrypto unavailable");
+                const data = new TextEncoder().encode(message);
+                const hashBuffer = await window.crypto.subtle.digest("SHA-256", data);
+                return Array.from(new Uint8Array(hashBuffer))
+                    .map(b => b.toString(16).padStart(2, "0"))
+                    .join("");
+            async function verifyCode(rawCode) {
+                const limit = checkRateLimit();
+                if (!limit.allowed) {
+                        ok: false,
+                        reason: `Bạn đã nhập sai quá số lần quy định. Vui lòng thử lại sau ${limit.waitSec} giây.`
+                const normalized = String(rawCode || "").trim().toUpperCase();
+                if (!normalized) {
+                    return { ok: false, reason: "Vui lòng nhập mã kích hoạt tài khoản." };
+                    const digest = await sha256Hex(HASH_SALT + normalized);
+                    const matched = HASH_ROLE_TABLE[digest];
+                    if (matched) {
+                        resetAttempts();
+                        const session = {
+                            role: matched.role,
+                            token: digest.slice(0, 16),
+                            resources: { ...matched.resources },
+                            expiresAt: Date.now() + SecurityConfig.SESSION_TTL_MS
+                        };
+                        saveSession(session);
+                        return { ok: true, session };
+                    return { ok: false, reason: "Trình duyệt không hỗ trợ mã hóa WebCrypto (cần mở qua HTTPS)." };
+                const failInfo = recordFailedAttempt();
+                return {
+                    ok: false,
+                    reason: failInfo.locked
+                        ? `Tạm khóa đăng nhập ${failInfo.waitSec}s do nhập sai nhiều lần.`
+                        : `Mã tài khoản không đúng (còn ${failInfo.remaining} lần thử).`
+                };
+            function saveSession(session) {
+                    sessionStorage.setItem(SESSION_KEY, JSON.stringify(session));
+            function restoreSession() {
+                    const raw = sessionStorage.getItem(SESSION_KEY);
+                    if (!raw) return null;
+                    const session = JSON.parse(raw);
+                    if (!session || !session.role || (session.expiresAt && session.expiresAt < Date.now())) {
+                        clearSession();
+                        return null;
+                    return session;
+                    return null;
+            function clearSession() {
+                    sessionStorage.removeItem(SESSION_KEY);
+            return { verifyCode, restoreSession, clearSession, checkRateLimit };
+        })();
+        let currentSession = StaticAuthService.restoreSession();
+        let accessRole = currentSession ? currentSession.role : "guest";
+        let unlockedResources = currentSession ? (currentSession.resources || {}) : {};
         let currentGrade = 5;
         let pendingProtectedAction = null;
 
         const REVIEW_GAME_FILE = "Global%20Success%205%20First%20Semester%20Review.html";
-        const V2_FILE = "First_Semester_Global_Success_5_Mega_Marathon_v2.html";
-        const V3_FILE = "First_Semester_Global_Success_5_Mega_Marathon-v3.html";
-
-        const V2_V3_CODES = new Set(["VAN2026", "HIEN2026"]);
-        const VIP_CODES = new Set(["VIP2026"]);
 
         const GRADE_5_MARATHON_VERSIONS = [
             {
+                key: "game",
                 title: "🎮 Global Success 5 - First Semester Review (Interactive Game)",
                 desc: "Chế độ Từ vựng, Ngữ pháp, Tổ hợp kiến thức & Thử thách (Units 1–10): Trắc nghiệm, Ghép chữ/câu, Nối cặp, Lật thẻ, Đúng/Sai & Speaking.",
                 url: `${REVIEW_GAME_FILE}?mode=challenge`,
                 allowedForGuest: true,
                 requiresRole: null,
-                isV3: true
+                isHighlight: true
             },
             {
-                title: "🔥 Global Success 5 - Mega Marathon (Bản 1)",
+                key: "v1",
+                title: "🔥 Global Success 5 - Mega Marathon (Bộ Đề 1)",
                 desc: "93 câu hỏi 4 kỹ năng (Listening, Reading, Writing, Speaking) + Random Test 30 câu.",
-                url: "First_Semester_Global_Success_5_Mega_Marathon.html",
                 allowedForGuest: false,
                 requiresRole: "vip",
-                isV3: false
+                isHighlight: false
             },
             {
-                title: "⚡ Global Success 5 - Mega Marathon (Bản 2)",
+                key: "v2",
+                title: "⚡ Global Success 5 - Mega Marathon (Bộ Đề 2)",
                 desc: "93 câu hỏi soạn mới hoàn toàn 4 kỹ năng (Listening, Reading, Writing, Speaking) + Random Test 30 câu.",
-                url: V2_FILE,
                 allowedForGuest: false,
                 requiresRole: "v2_v3",
-                isV3: false
+                isHighlight: false
             },
             {
-                title: "🚀 Global Success 5 - Mega Marathon (Bản 3 - V3 Nâng cấp)",
+                key: "v3",
+                title: "🚀 Global Success 5 - Mega Marathon (Bộ Đề 3 Nâng Cao)",
                 desc: "93 câu hỏi 4 kỹ năng tích hợp hình ảnh PNG sắc nét (thư mục images) + Chế độ Đấu đôi 2 Đội + Random Test 30 câu.",
-                url: V3_FILE,
                 allowedForGuest: false,
                 requiresRole: "v2_v3",
-                isV3: false
+                isHighlight: false
             }
         ];
 
@@ -1430,37 +1558,49 @@
             `;
         }
 
-        function unlockVipSession() {
+        function setAuthStatus(message, type = "error") {
+            const box = document.getElementById("auth-status-msg");
+            if (!box) return;
+            if (!message) {
+                box.className = "auth-status-msg";
+                box.textContent = "";
+                return;
+            }
+            box.className = `auth-status-msg ${type}`;
+            box.textContent = message;
+        }
+
+        async function unlockVipSession() {
             const codeInput = document.getElementById('vip-code-input');
-            const code = (codeInput ? codeInput.value : '').trim().toUpperCase();
+            const submitBtn = document.getElementById('login-submit-btn');
+            const rawCode = codeInput ? codeInput.value : '';
             const cb = pendingProtectedAction;
 
-            if (VIP_CODES.has(code)) {
-                accessRole = "vip";
-                codeInput.value = "";
-                pendingProtectedAction = null;
-                closePaywall();
-                renderHeaderAndNav();
-                loadGradeContent(currentGrade);
-                if (typeof cb === "function") cb();
-                alert('✅ Đã đăng nhập tài khoản VIP! Toàn bộ các Unit, khối lớp và Bản V1/V2/V3 đã được mở khóa.');
-            } else if (V2_V3_CODES.has(code)) {
-                accessRole = "v2_v3";
-                currentGrade = 5;
-                codeInput.value = "";
-                pendingProtectedAction = null;
-                closePaywall();
-                renderHeaderAndNav();
-                loadGradeContent(5);
-                if (typeof cb === "function") cb();
-                alert('✅ Đã kích hoạt quyền truy cập Bản V2 & V3!');
-            } else {
-                alert('❌ Mã tài khoản không đúng. Vui lòng kiểm tra lại hoặc đăng ký mua tài khoản ở tab bên cạnh.');
+            if (submitBtn) submitBtn.disabled = true;
+            setAuthStatus("⏳ Đang xác thực phiên đăng nhập...", "info");
+            const result = await StaticAuthService.verifyCode(rawCode);
+            if (submitBtn) submitBtn.disabled = false;
+            if (!result.ok) {
+                setAuthStatus(result.reason, "error");
+                return;
             }
+            currentSession = result.session;
+            accessRole = result.session.role;
+            unlockedResources = result.session.resources || {};
+            if (codeInput) codeInput.value = "";
+            setAuthStatus("", "info");
+            pendingProtectedAction = null;
+            closePaywall();
+            renderHeaderAndNav();
+            loadGradeContent(currentGrade);
+            if (typeof cb === "function") cb();
         }
 
         function logoutVipSession() {
+            StaticAuthService.clearSession();
+            currentSession = null;
             accessRole = "guest";
+            unlockedResources = {};
             currentGrade = 5;
             pendingProtectedAction = null;
             renderHeaderAndNav();
@@ -1474,19 +1614,19 @@
 
             if (isVip()) {
                 badge.classList.add('vip-active');
-                roleTag.innerText = '⭐ Tài khoản VIP (Đã đăng nhập)';
+                roleTag.innerText = '⭐ Tài khoản VIP (Đã xác thực)';
                 authBtn.innerText = '🚪 Đăng xuất';
                 authBtn.onclick = logoutVipSession;
             } else if (hasV2V3Access()) {
                 badge.classList.add('vip-active');
-                roleTag.innerText = '🔓 Đã mở khóa V2 & V3';
+                roleTag.innerText = '🔓 Tài khoản Giáo viên (Đã mở khóa)';
                 authBtn.innerText = '🚪 Đăng xuất';
                 authBtn.onclick = logoutVipSession;
             } else {
                 badge.classList.remove('vip-active');
                 roleTag.innerText = '👤 Chế độ Khách (Guest)';
                 authBtn.innerText = '🔑 Đăng nhập / Mua tài khoản';
-                authBtn.onclick = () => showPaywall('Tài khoản VIP & Toàn bộ kho bài tập', 'login');
+                authBtn.onclick = () => showPaywall('Kho bài tập & Đề ôn tập nâng cao', 'login');
             }
 
             const navList = document.getElementById('nav-links-list');
@@ -1515,30 +1655,6 @@
             currentGrade = grade;
             renderHeaderAndNav();
             loadGradeContent(grade);
-        }
-
-        function openProtectedVersion(versionKey, url, labelText) {
-            if (versionKey === "v2" || versionKey === "v3") {
-                if (hasV2V3Access()) {
-                    openExercise(url);
-                } else {
-                    pendingProtectedAction = () => {
-                        if (hasV2V3Access()) openExercise(url);
-                    };
-                    showPaywall(labelText, "login");
-                }
-                return;
-            }
-            if (versionKey === "v1") {
-                if (isVip()) {
-                    openExercise(url);
-                } else {
-                    pendingProtectedAction = () => {
-                        if (isVip()) openExercise(url);
-                    };
-                    showPaywall(labelText, "login");
-                }
-            }
         }
 
         function loadGradeContent(grade) {
@@ -1630,6 +1746,7 @@
             if (msg) {
                 msg.innerHTML = `Bạn đang truy cập mục <strong>"${featureName}"</strong>.<br>Vui lòng <strong>đăng nhập</strong> hoặc <strong>đăng ký mua tài khoản</strong> để mở khóa!`;
             }
+            setAuthStatus("", "info");
             switchPaywallTab(defaultTab);
             document.getElementById('paywall-modal').classList.add('open');
         }
@@ -1645,24 +1762,20 @@
 
         function openMarathonSelector() {
             const container = document.getElementById('marathon-list-container');
-            const availableItems = GRADE_5_MARATHON_VERSIONS.filter(item => isVip() || hasV2V3Access() || item.allowedForGuest);
+            const availableItems = GRADE_5_MARATHON_VERSIONS.filter(item => {
+                if (item.allowedForGuest) return true;
+                return Boolean(unlockedResources[item.key]);
+            });
+
             container.innerHTML = availableItems.map(item => {
-                const needCodeForV2V3 = (item.requiresRole === "v2_v3" && !hasV2V3Access());
-                const needCodeForVip = (item.requiresRole === "vip" && !isVip());
-                const locked = needCodeForV2V3 || needCodeForVip;
-                const versionKey = item.url === V2_FILE ? "v2" : (item.url === V3_FILE ? "v3" : (item.requiresRole === "vip" ? "v1" : ""));
-
-                const clickHandler = versionKey
-                    ? `openProtectedVersion('${versionKey}', '${item.url}', '${item.title.replace(/'/g, "\'")}')`
-                    : `launchMarathon('${item.url}')`;
-
+                const targetUrl = item.url || unlockedResources[item.key] || "";
                 return `
-                    <div class="marathon-item ${item.isV3 ? 'v3-item' : ''}">
+                    <div class="marathon-item ${item.isHighlight ? 'v3-item' : ''}">
                         <div style="flex:1; min-width:260px;">
-                            <h4>${locked ? '🔒 ' : ''}${item.title}</h4>
+                            <h4>${item.title}</h4>
                             <p>${item.desc}</p>
                         </div>
-                        <button class="marathon-launch-btn" onclick="${clickHandler}">${locked ? '🔑 Nhập mã' : '▶ Bắt đầu'}</button>
+                        <button class="marathon-launch-btn" onclick="launchMarathon('${targetUrl}')">▶ Bắt đầu</button>
                     </div>
                 `;
             }).join('');
@@ -1674,6 +1787,7 @@
         }
 
         function launchMarathon(url) {
+            if (!url) return;
             closeMarathonSelector();
             openExercise(url);
         }
