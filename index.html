@@ -52,45 +52,6 @@
             align-items: center;
             gap: 20px;
             flex-wrap: wrap;
-        .stats-bar {
-            flex-direction: column;
-            gap: 10px;
-            background: rgba(255, 255, 255, 0.2);
-            border: 2px solid rgba(255, 255, 255, 0.65);
-            border-radius: 18px;
-            padding: 12px 16px;
-            min-width: 182px;
-            backdrop-filter: blur(6px);
-        .stat-pill {
-            justify-content: space-between;
-            gap: 12px;
-            font-size: 0.95rem;
-            font-weight: 700;
-        .stat-pill + .stat-pill {
-            padding-top: 8px;
-            border-top: 1px dashed rgba(255, 255, 255, 0.45);
-        .stat-label {
-            display: inline-flex;
-            gap: 7px;
-            opacity: 0.95;
-        .live-dot {
-            width: 9px;
-            height: 9px;
-            border-radius: 50%;
-            background: #4ade80;
-            box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.85);
-            animation: pulseLive 1.8s infinite;
-            flex-shrink: 0;
-        @keyframes pulseLive {
-            0% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.8); }
-            70% { box-shadow: 0 0 0 7px rgba(74, 222, 128, 0); }
-            100% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0); }
-        .stat-value {
-            background: rgba(15, 23, 42, 0.24);
-            padding: 2px 10px;
-            border-radius: 999px;
-            font-weight: 800;
-            font-variant-numeric: tabular-nums;
         }
 
         .account-badge {
@@ -158,18 +119,6 @@
             border: 4px solid var(--white);
         }
 
-        @media (max-width: 680px) {
-            .stats-bar {
-                flex-direction: row;
-                align-items: center;
-                width: 100%;
-                justify-content: space-between;
-            .stat-pill + .stat-pill {
-                padding-top: 0;
-                border-top: none;
-                padding-left: 12px;
-                border-left: 1px dashed rgba(255, 255, 255, 0.45);
-        }
         .cal-header { background: var(--danger); color: white; padding: 8px; font-weight: 700; }
         .cal-date { font-size: 2.6rem; font-weight: 800; color: var(--dark); display: block; line-height: 1.1; padding-top: 4px; }
         .cal-year { font-size: 0.95rem; color: #999; display: block; padding-bottom: 6px; }
@@ -817,16 +766,7 @@
             <h1>Global Success Online</h1>
             <p>Học tập thông minh - Kết nối thành công</p>
         </div>
-
         <div class="header-right">
-            <div class="stats-bar" aria-label="Thống kê truy cập">
-                <div class="stat-pill" title="Số khách đang truy cập trực tuyến">
-                    <span class="stat-label"><span class="live-dot" aria-hidden="true"></span>Đang online</span>
-                    <span class="stat-value" id="online-count">1</span>
-                <div class="stat-pill" title="Tổng số lượt xem trang">
-                    <span class="stat-label">👁️ Tổng lượt xem</span>
-                    <span class="stat-value" id="total-views">0</span>
-            </div>
             <div class="account-badge" id="account-badge">
                 <span class="role-tag" id="role-tag">👤 Chế độ Khách (Guest)</span>
                 <div class="btn-row">
@@ -1116,100 +1056,6 @@
             }
         ];
 
-        const AnalyticsTracker = (() => {
-            const TOTAL_VIEWS_KEY = "gs_total_views_v1";
-            const PRESENCE_MAP_KEY = "gs_live_presence_v1";
-            const SESSION_COUNTED_KEY = "gs_session_counted_v1";
-            const CHANNEL_NAME = "gs_presence_channel_v1";
-            const HEARTBEAT_MS = 5000;
-            const TTL_MS = 14000;
-            let clientId = null;
-            let channel = null;
-            let heartbeatTimer = null;
-            let onUpdateCallback = null;
-            function safeGet(storage, key) {
-                try { return storage.getItem(key); } catch (_) { return null; }
-            function safeSet(storage, key, val) {
-                try { storage.setItem(key, val); } catch (_) {}
-            function readLocalTotalViews() {
-                const raw = safeGet(window.localStorage, TOTAL_VIEWS_KEY);
-                const parsed = Number.parseInt(raw || "0", 10);
-                return Number.isFinite(parsed) && parsed >= 0 ? parsed : 0;
-            function incrementLocalTotalViewsOnce() {
-                let total = readLocalTotalViews();
-                if (safeGet(window.sessionStorage, SESSION_COUNTED_KEY) !== "1") {
-                    total += 1;
-                    safeSet(window.localStorage, TOTAL_VIEWS_KEY, String(total));
-                    safeSet(window.sessionStorage, SESSION_COUNTED_KEY, "1");
-                return total;
-            function readPresenceMap() {
-                const raw = safeGet(window.localStorage, PRESENCE_MAP_KEY);
-                if (!raw) return {};
-                try {
-                    const obj = JSON.parse(raw);
-                    return obj && typeof obj === "object" ? obj : {};
-                } catch (_) {
-                    return {};
-            function writePresenceMap(map) {
-                safeSet(window.localStorage, PRESENCE_MAP_KEY, JSON.stringify(map));
-            function pruneAndCountLocalOnline(now = Date.now()) {
-                const activeMap = {};
-                let count = 0;
-                for (const [id, ts] of Object.entries(map)) {
-                    if (typeof ts === "number" && (now - ts) <= TTL_MS) {
-                        activeMap[id] = ts;
-                        count += 1;
-                if (clientId) {
-                    activeMap[clientId] = activeMap[clientId] || now;
-                    if (count === 0) count = 1;
-                writePresenceMap(activeMap);
-                return Math.max(1, count);
-            function pingHeartbeat() {
-                const now = Date.now();
-                map[clientId] = now;
-                        channel.postMessage({ type: "heartbeat", id: clientId, ts: now });
-                emitLocalSnapshot();
-            function handleLeave() {
-                delete map[clientId];
-                        channel.postMessage({ type: "leave", id: clientId });
-            function emitLocalSnapshot() {
-                if (typeof onUpdateCallback !== "function") return;
-                onUpdateCallback({
-                    onlineCount: pruneAndCountLocalOnline(Date.now()),
-                    totalViews: readLocalTotalViews()
-            function init(options = {}) {
-                onUpdateCallback = options.onUpdate || null;
-                clientId = "u_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 7);
-                incrementLocalTotalViewsOnce();
-                if ("BroadcastChannel" in window) {
-                        channel = new BroadcastChannel(CHANNEL_NAME);
-                        channel.onmessage = (event) => {
-                            const data = event && event.data;
-                            if (!data) return;
-                            if (data.type === "heartbeat" && data.id) {
-                                map[data.id] = data.ts || Date.now();
-                            } else if (data.type === "leave" && data.id) {
-                                delete map[data.id];
-                            }
-                            emitLocalSnapshot();
-                        };
-                    } catch (_) {
-                        channel = null;
-                window.addEventListener("storage", (e) => {
-                    if (e.key === PRESENCE_MAP_KEY || e.key === TOTAL_VIEWS_KEY) {
-                        emitLocalSnapshot();
-                window.addEventListener("pagehide", handleLeave);
-                window.addEventListener("beforeunload", handleLeave);
-                pingHeartbeat();
-                heartbeatTimer = window.setInterval(pingHeartbeat, HEARTBEAT_MS);
-            return { init };
-        })();
-        function renderAccessStats({ onlineCount, totalViews }) {
-            const onlineEl = document.getElementById("online-count");
-            const viewsEl = document.getElementById("total-views");
-            if (onlineEl) onlineEl.textContent = Number(onlineCount || 1).toLocaleString("vi-VN");
-            if (viewsEl) viewsEl.textContent = Number(totalViews || 0).toLocaleString("vi-VN");
-        }
         function isVip() {
             return accessRole === "vip";
         }
@@ -1219,8 +1065,6 @@
         }
 
         function initApp() {
-            AnalyticsTracker.init({ onUpdate: renderAccessStats });
-
             const now = new Date();
             const months = ["THÁNG 1","THÁNG 2","THÁNG 3","THÁNG 4","THÁNG 5","THÁNG 6","THÁNG 7","THÁNG 8","THÁNG 9","THÁNG 10","THÁNG 11","THÁNG 12"];
             document.getElementById('cal-month').innerText = months[now.getMonth()];
