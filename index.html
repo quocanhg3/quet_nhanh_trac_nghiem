@@ -1447,7 +1447,6 @@
                 writeAttempts({ count: 0, lockedUntil: 0 });
             }
 
-            // Pure JS SHA-256 fallback so older/Zalo WebViews without crypto.subtle still work smoothly
             function pureSha256Hex(ascii) {
                 function rightRotate(value, amount) {
                     return (value >>> amount) | (value << (32 - amount));
