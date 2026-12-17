@@ -85,6 +85,7 @@
             min-height: 100vh;
         }
 
+        /* Decorative background layers kept strictly below interactive elements */
         .ambient-bg {
             position: fixed;
             inset: 0;
@@ -652,6 +653,7 @@
             opacity: 0.92;
         }
 
+        /* Modals */
         .custom-modal {
             display: none;
             position: fixed;
@@ -1110,6 +1112,7 @@
             border: none;
         }
 
+        /* Mobile / Zalo WebView responsive rules */
         @media (max-width: 860px) {
             .hero-showcase {
                 grid-template-columns: 1fr;
@@ -1209,7 +1212,7 @@
                 </div>
             </div>
             <div class="account-badge" id="account-badge">
-                <span class="role-tag" id="role-tag">Chế độ Khách</span>
+                <span class="role-tag" id="role-tag">👤 Chế độ Khách (Guest)</span>
                 <div class="btn-row">
                     <button type="button" class="login-prompt-btn" id="auth-action-btn" onclick="showPaywall('Tài khoản VIP & Toàn bộ kho bài tập', 'login')">🔑 Đăng nhập / Mua tài khoản</button>
                 </div>
@@ -1632,7 +1635,7 @@
         const GRADE_5_MARATHON_VERSIONS = [
             {
                 key: "game",
-                title: "Global Success 5 - First Semester Review (Interactive Game)",
+                title: "🎮 Global Success 5 - First Semester Review (Interactive Game)",
                 desc: "Chế độ Từ vựng, Ngữ pháp, Tổ hợp kiến thức & Thử thách (Units 1–10): Trắc nghiệm, Ghép chữ/câu, Nối cặp, Lật thẻ, Đúng/Sai & Speaking.",
                 url: `${REVIEW_GAME_FILE}?mode=challenge`,
                 allowedForGuest: true,
@@ -1641,7 +1644,7 @@
             },
             {
                 key: "v1",
-                title: "Global Success 5 - Mega Marathon (Bộ Đề 1)",
+                title: "🔥 Global Success 5 - Mega Marathon (Bộ Đề 1)",
                 desc: "93 câu hỏi 4 kỹ năng (Listening, Reading, Writing, Speaking) + Random Test 30 câu.",
                 allowedForGuest: false,
                 requiresRole: "vip",
@@ -1649,7 +1652,7 @@
             },
             {
                 key: "v2",
-                title: "Global Success 5 - Mega Marathon (Bộ Đề 2)",
+                title: "⚡ Global Success 5 - Mega Marathon (Bộ Đề 2)",
                 desc: "93 câu hỏi soạn mới hoàn toàn 4 kỹ năng (Listening, Reading, Writing, Speaking) + Random Test 30 câu.",
                 allowedForGuest: false,
                 requiresRole: "v2_v3",
@@ -1657,7 +1660,7 @@
             },
             {
                 key: "v3",
-                title: "Global Success 5 - Mega Marathon (Bộ Đề 3 Nâng Cao)",
+                title: "🚀 Global Success 5 - Mega Marathon (Bộ Đề 3 Nâng Cao)",
                 desc: "93 câu hỏi 4 kỹ năng tích hợp hình ảnh PNG sắc nét (thư mục images) + Chế độ Đấu đôi 2 Đội + Random Test 30 câu.",
                 allowedForGuest: false,
                 requiresRole: "v2_v3",
@@ -1970,7 +1973,7 @@
             const successBox = document.getElementById('reg-success-box');
             successBox.style.display = 'block';
             successBox.innerHTML = `
-                <strong>Đã ghi nhận thông tin đăng ký của ${name}!</strong><br>
+                <strong>🎉 Đã ghi nhận thông tin đăng ký của ${name}!</strong><br>
                 • <strong>SĐT nhận mã:</strong> ${phone} | <strong>Khối:</strong> ${grade}<br>
                 • <strong>Gói đăng ký:</strong> ${plan}<br>
                 • Sau khi chuyển khoản theo hướng dẫn, hệ thống sẽ gửi mã kích hoạt qua Zalo số <strong>${phone}</strong>.
@@ -1996,7 +1999,7 @@
             const cb = pendingProtectedAction;
 
             if (submitBtn) submitBtn.disabled = true;
-            setAuthStatus("Đang xác thực phiên đăng nhập...", "info");
+            setAuthStatus("⏳ Đang xác thực phiên đăng nhập...", "info");
 
             const result = await StaticAuthService.verifyCode(rawCode);
 
@@ -2039,17 +2042,17 @@
 
             if (isVip()) {
                 badge.classList.add('vip-active');
-                roleTag.textContent = 'Tài khoản VIP (Đã xác thực)';
-                authBtn.textContent = 'Đăng xuất';
+                roleTag.textContent = '⭐ Tài khoản VIP (Đã xác thực)';
+                authBtn.textContent = '🚪 Đăng xuất';
                 authBtn.onclick = logoutVipSession;
             } else if (hasV2V3Access()) {
                 badge.classList.add('vip-active');
-                roleTag.textContent = 'Tài khoản Giáo viên (Đã mở khóa)';
-                authBtn.textContent = 'Đăng xuất';
+                roleTag.textContent = '🔓 Tài khoản Giáo viên (Đã mở khóa)';
+                authBtn.textContent = '🚪 Đăng xuất';
                 authBtn.onclick = logoutVipSession;
             } else {
                 badge.classList.remove('vip-active');
-                roleTag.textContent = 'Chế độ Khách';
+                roleTag.textContent = '👤 Chế độ Khách (Guest)';
                 authBtn.textContent = '🔑 Đăng nhập / Mua tài khoản';
                 authBtn.onclick = () => showPaywall('Tài khoản VIP & Toàn bộ kho bài tập', 'login');
             }
@@ -2088,12 +2091,12 @@
             let html = `
                 <section class="hero-showcase" aria-label="Giới thiệu chương trình">
                     <div>
-                        <div class="hero-kicker">Nền Tảng Luyện Tiếng Anh Tiểu Học Trực Tuyến</div>
+                        <div class="hero-kicker">✨ Nền Tảng Luyện Tiếng Anh Tiểu Học Trực Tuyến</div>
                         <h2>Học Vui Như Chơi — Nắm Vững Kiến Thức Global Success Lớp ${grade}</h2>
                         <p>Hệ thống bài tập tương tác trực quan kết hợp phát âm chuẩn bản xứ, trò chơi lật thẻ, ghép câu và thử thách tổng hợp giúp học sinh tự tin chinh phục mọi bài kiểm tra.</p>
                         <div class="hero-cta-group">
-                            <button type="button" class="btn-hero-main" onclick="openExercise('${REVIEW_GAME_FILE}?mode=challenge')">Bắt đầu Thử thách ngay</button>
-                            <button type="button" class="btn-hero-sub" onclick="openMarathonSelector()">Chọn Đề Ôn Tập</button>
+                            <button type="button" class="btn-hero-main" onclick="openExercise('${REVIEW_GAME_FILE}?mode=challenge')">🚀 Bắt đầu Thử thách ngay</button>
+                            <button type="button" class="btn-hero-sub" onclick="openMarathonSelector()">📚 Chọn Đề Ôn Tập</button>
                         </div>
                     </div>
                     <div class="hero-visual-panel">
@@ -2144,7 +2147,7 @@
                             <div>
                                 <h3>
                                     <span>Unit ${i}</span>
-                                    <span class="free-tag">Đã mở khóa</span>
+                                    <span class="free-tag">✅ Đã mở khóa</span>
                                 </h3>
                                 <div class="topic-list">
                                     <div class="topic-btn" onclick="openExercise('${path}-vocab.html')"><span>📖 Từ vựng</span><span>▶</span></div>
@@ -2166,8 +2169,8 @@
                     <div class="unit-card semester-card" id="first-semester-card">
                         <div>
                             <h3>
-                                <span>First Semester Review</span>
-                                <span class="free-tag">Đã mở khóa</span>
+                                <span>🏆 First Semester Review</span>
+                                <span class="free-tag">✅ Đã mở khóa</span>
                             </h3>
                             <div class="topic-list">
                                 <div class="topic-btn" onclick="openExercise('${REVIEW_GAME_FILE}?mode=vocab')"><span>📖 Từ vựng Học kỳ 1</span><span>▶</span></div>
