@@ -85,7 +85,6 @@
             min-height: 100vh;
         }
 
-        /* Decorative background layers kept strictly below interactive elements */
         .ambient-bg {
             position: fixed;
             inset: 0;
@@ -643,7 +642,6 @@
             opacity: 0.92;
         }
 
-        /* Modals */
         .custom-modal {
             display: none;
             position: fixed;
@@ -1102,7 +1100,6 @@
             border: none;
         }
 
-        /* Mobile / Zalo WebView responsive rules */
         @media (max-width: 860px) {
             .hero-showcase {
                 grid-template-columns: 1fr;
@@ -1332,7 +1329,6 @@
     </div>
 
     <script>
-        // Safe storage wrapper for strict/sandboxed/Zalo WebViews
         const SafeStore = (() => {
             const mem = new Map();
             function get(store, key) {
