@@ -253,16 +253,6 @@
             border-top: 1px dashed rgba(255, 255, 255, 0.35);
         }
 
-        .stat-sub {
-            font-size: 0.78rem;
-            font-weight: 700;
-            color: rgba(255, 255, 255, 0.92);
-            display: flex;
-            justify-content: space-between;
-            gap: 10px;
-            margin-top: -2px;
-        }
-
         .stat-label {
             display: inline-flex;
             align-items: center;
@@ -1202,14 +1192,6 @@
                     <span class="stat-label">👁️ Lượt mở trang</span>
                     <span class="stat-value" id="total-views">0</span>
                 </div>
-                <div class="stat-pill">
-                    <span class="stat-label">📚 Lượt xem tài liệu</span>
-                    <span class="stat-value" id="doc-views-total">0</span>
-                </div>
-                <div class="stat-sub">
-                    <span>👤 Khách: <strong id="doc-views-guest">0</strong></span>
-                    <span>⭐ Tài khoản: <strong id="doc-views-account">0</strong></span>
-                </div>
             </div>
             <div class="account-badge" id="account-badge">
                 <span class="role-tag" id="role-tag">👤 Chế độ Khách (Guest)</span>
@@ -1736,8 +1718,7 @@
                 if (typeof onUpdateCallback !== "function") return;
                 onUpdateCallback({
                     onlineCount: pruneAndCountLocalOnline(Date.now()),
-                    totalViews: readLocalTotalViews(),
-                    docStats: DocViewTracker.getStats()
+                    totalViews: readLocalTotalViews()
                 });
             }
 
@@ -1789,9 +1770,6 @@
                                 const map = readPresenceMap();
                                 delete map[data.id];
                                 writePresenceMap(map);
-                            } else if (data.type === "doc_view") {
-                                emitLocalSnapshot();
-                                return;
                             }
                             emitLocalSnapshot();
                         };
@@ -1801,7 +1779,7 @@
                 }
 
                 window.addEventListener("storage", (e) => {
-                    if (e.key === PRESENCE_MAP_KEY || e.key === TOTAL_VIEWS_KEY || e.key === DocViewTracker.STORAGE_KEY) {
+                    if (e.key === PRESENCE_MAP_KEY || e.key === TOTAL_VIEWS_KEY) {
                         emitLocalSnapshot();
                     }
                 });
@@ -1812,107 +1790,15 @@
                 window.setInterval(pingHeartbeat, HEARTBEAT_MS);
             }
 
-            function notifyDocView() {
-                if (channel) {
-                    try {
-                        channel.postMessage({ type: "doc_view", ts: Date.now() });
-                    } catch (_) {}
-                }
-                emitLocalSnapshot();
-            }
-
-            return { init, notifyDocView };
+            return { init };
         })();
 
-        // Theo dõi lượt xem tài liệu tách riêng Khách (guest) & Tài khoản (vip / v2_v3)
-        const DocViewTracker = (() => {
-            const STORAGE_KEY = "gs_doc_stats_v1";
-            const DEDUPE_MS = 3000;
-            let lastRecord = { key: "", ts: 0 };
-
-            function defaultStats() {
-                return { total: 0, guest: 0, account: 0, byDoc: {} };
-            }
-
-            function getStats() {
-                try {
-                    const raw = SafeStore.localGet(STORAGE_KEY);
-                    if (!raw) return defaultStats();
-                    const parsed = JSON.parse(raw);
-                    if (!parsed || typeof parsed !== "object") return defaultStats();
-                    return {
-                        total: Number(parsed.total) || 0,
-                        guest: Number(parsed.guest) || 0,
-                        account: Number(parsed.account) || 0,
-                        byDoc: parsed.byDoc && typeof parsed.byDoc === "object" ? parsed.byDoc : {}
-                    };
-                } catch (_) {
-                    return defaultStats();
-                }
-            }
-
-            function saveStats(stats) {
-                SafeStore.localSet(STORAGE_KEY, JSON.stringify(stats));
-            }
-
-            function recordView(url, role) {
-                const cleanUrl = String(url || "").trim();
-                if (!cleanUrl) return getStats();
-
-                const isAccount = role === "vip" || role === "v2_v3";
-                const dedupeKey = `${isAccount ? "acc" : "guest"}::${cleanUrl}`;
-                const now = Date.now();
-                if (lastRecord.key === dedupeKey && (now - lastRecord.ts) < DEDUPE_MS) {
-                    return getStats();
-                }
-                lastRecord = { key: dedupeKey, ts: now };
-
-                const stats = getStats();
-                stats.total += 1;
-                if (isAccount) stats.account += 1;
-                else stats.guest += 1;
-
-                const docEntry = stats.byDoc[cleanUrl] || { total: 0, guest: 0, account: 0 };
-                docEntry.total += 1;
-                if (isAccount) docEntry.account += 1;
-                else docEntry.guest += 1;
-                stats.byDoc[cleanUrl] = docEntry;
-
-                saveStats(stats);
-                AnalyticsTracker.notifyDocView();
-
-                // Điểm hook nếu sau này bạn muốn đồng bộ lên Firebase/API
-                if (typeof window.onDocumentViewed === "function") {
-                    try {
-                        window.onDocumentViewed({
-                            url: cleanUrl,
-                            role: isAccount ? role : "guest",
-                            isAccount,
-                            timestamp: now,
-                            stats
-                        });
-                    } catch (_) {}
-                }
-
-                return stats;
-            }
-
-            return { STORAGE_KEY, getStats, recordView };
-        })();
-
-        function renderAccessStats({ onlineCount, totalViews, docStats }) {
+        function renderAccessStats({ onlineCount, totalViews }) {
             const onlineEl = document.getElementById("online-count");
             const viewsEl = document.getElementById("total-views");
-            const docTotalEl = document.getElementById("doc-views-total");
-            const docGuestEl = document.getElementById("doc-views-guest");
-            const docAccountEl = document.getElementById("doc-views-account");
-            const stats = docStats || DocViewTracker.getStats();
 
             if (onlineEl) onlineEl.textContent = Number(onlineCount || 1).toLocaleString("vi-VN");
             if (viewsEl) viewsEl.textContent = Number(totalViews || 1).toLocaleString("vi-VN");
-            if (docTotalEl) docTotalEl.textContent = Number(stats.total || 0).toLocaleString("vi-VN");
-            if (docGuestEl) docGuestEl.textContent = Number(stats.guest || 0).toLocaleString("vi-VN");
-            if (docAccountEl) docAccountEl.textContent = Number(stats.account || 0).toLocaleString("vi-VN");
         }
 
         function isVip() {
@@ -2242,7 +2128,6 @@
         }
 
         function openExercise(url) {
-            DocViewTracker.recordView(url, accessRole);
             const overlay = document.getElementById('exercise-overlay');
             document.getElementById('exercise-frame').src = url;
             overlay.style.display = 'block';
